@@ -1,0 +1,24 @@
+{
+  "version": "V5_温润室内乐版",
+  "bpm": 107.0,
+  "duration_seconds": 60.0,
+  "optimizations": [
+    "音区下移：小提琴旋律下调一个八度至 D4-F#5 黄金歌唱区，彻底消除 D6 尖啸与刺耳塑料感；",
+    "和声对齐：剔除 A7 和弦与 D 的二度摩擦冲突，旋律精准对齐各小节和弦三音、五音与大七度，实现 100% 甜美纯净的室内乐协和度；",
+    "音色加厚：加入中提琴 (Viola) 叠奏，低通滤波降至 3200Hz 滤除弓擦杂音，将增益调回 0.82 完美融入钢琴伴奏；",
+    "钟琴柔化：高音钟琴弱化并降低音区，仅作为微光点缀，绝不抢耳。"
+  ],
+  "track_note_counts": {
+    "Piano_Bass": 103,
+    "Piano_Comp": 265,
+    "Piano_Melody": 66,
+    "Violin_Lead": 46,
+    "Viola_Warmth": 46,
+    "Cello": 18,
+    "Strings_Pad": 24,
+    "Glockenspiel": 6,
+    "Pizzicato": 32
+  },
+  "audio_peak": 0.8600000143051147,
+  "audio_rms": 0.13607549667358398
+}

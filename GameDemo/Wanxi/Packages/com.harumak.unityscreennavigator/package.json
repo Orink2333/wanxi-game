@@ -1,0 +1,16 @@
+{
+  "name": "com.harumak.unityscreennavigator",
+  "displayName": "UnityScreenNavigator",
+  "version": "1.7.5",
+  "unity": "2021.3",
+  "license": "MIT",
+  "dependencies": {
+  },
+  "author": {
+    "name": "Haruki Yano",
+    "url": "https://github.com/Haruma-K"
+  },
+  "type": "tool",
+  "description": "Library for screen transitions, transition animations, transition history stacking, and lifecycle management in Unity's uGUI."
+}
+

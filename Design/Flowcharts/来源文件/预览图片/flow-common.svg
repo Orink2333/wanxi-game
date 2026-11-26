@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="2860" viewBox="0 0 1900 2860" role="img" aria-label="02 通用翻页与交互">
+<rect width="100%" height="100%" fill="#FAF8F3"/>
+<polyline points="950.0,270 950.0,340" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="950.0,340 955.0,328.0 945.0,328.0" fill="#788D94"/>
+<polyline points="950.0,450 950.0,530" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="950.0,530 955.0,518.0 945.0,518.0" fill="#788D94"/>
+<polyline points="740,607.5 545,607 545,720 545.0,780" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="545.0,780 550.0,768.0 540.0,768.0" fill="#788D94"/>
+<rect x="529.0" y="684" width="32.0" height="27" rx="5" fill="#FAF8F3"/>
+<text x="545" y="703" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16">是</text>
+<polyline points="1160,607.5 1400,607 1400,720 1400.0,780" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="1400.0,780 1405.0,768.0 1395.0,768.0" fill="#788D94"/>
+<rect x="1384.0" y="684" width="32.0" height="27" rx="5" fill="#FAF8F3"/>
+<text x="1400" y="703" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16">否</text>
+<polyline points="545.0,890 545.0,945.0 950.0,945.0 950.0,1000" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="950.0,1000 955.0,988.0 945.0,988.0" fill="#788D94"/>
+<polyline points="1400.0,890 1400.0,945.0 950.0,945.0 950.0,1000" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="950.0,1000 955.0,988.0 945.0,988.0" fill="#788D94"/>
+<polyline points="950.0,1110 950.0,1190" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="950.0,1190 955.0,1178.0 945.0,1178.0" fill="#788D94"/>
+<polyline points="950.0,1350 950.0,1450" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="950.0,1450 955.0,1438.0 945.0,1438.0" fill="#788D94"/>
+<rect x="934.0" y="1372.0" width="32.0" height="27" rx="5" fill="#FAF8F3"/>
+<text x="950.0" y="1391.0" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16">有</text>
+<polyline points="950.0,1560 950.0,1650" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="950.0,1650 955.0,1638.0 945.0,1638.0" fill="#788D94"/>
+<polyline points="740,1727.5 660.0,1727.5 660.0,1720.0 580,1720.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="580,1720.0 592.0,1725.0 592.0,1715.0" fill="#788D94"/>
+<rect x="644.0" y="1689" width="32.0" height="27" rx="5" fill="#FAF8F3"/>
+<text x="660" y="1708" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16">否</text>
+<polyline points="330.0,1660 330,1505 650,1505.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="650,1505.0 638.0,1500.0 638.0,1510.0" fill="#788D94"/>
+<rect x="461.0" y="1469" width="48.0" height="27" rx="5" fill="#FAF8F3"/>
+<text x="485" y="1488" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16">重试</text>
+<polyline points="950.0,1805 950.0,1910" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="950.0,1910 955.0,1898.0 945.0,1898.0" fill="#788D94"/>
+<rect x="934.0" y="1829.5" width="32.0" height="27" rx="5" fill="#FAF8F3"/>
+<text x="950.0" y="1848.5" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16">是</text>
+<polyline points="1180,1270.0 1510,1270 1510,1965 1250,1965.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="1250,1965.0 1262.0,1970.0 1262.0,1960.0" fill="#788D94"/>
+<rect x="1462.0" y="1594" width="96.0" height="27" rx="5" fill="#FAF8F3"/>
+<text x="1510" y="1613" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16">无：仅观察</text>
+<polyline points="950.0,2020 950.0,2110" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="950.0,2110 955.0,2098.0 945.0,2098.0" fill="#788D94"/>
+<polyline points="950.0,2220 950.0,2310" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="950.0,2310 955.0,2298.0 945.0,2298.0" fill="#788D94"/>
+<polyline points="950.0,2465 950.0,2590" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="950.0,2590 955.0,2578.0 945.0,2578.0" fill="#788D94"/>
+<rect x="877.5" y="2499.5" width="145.0" height="27" rx="5" fill="#FAF8F3"/>
+<text x="950.0" y="2518.5" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16">向下滚动 / 下一页</text>
+<polyline points="710,2387.5 645.0,2387.5 645.0,2380.0 580,2380.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="580,2380.0 592.0,2385.0 592.0,2375.0" fill="#788D94"/>
+<rect x="621.0" y="2354" width="48.0" height="27" rx="5" fill="#FAF8F3"/>
+<text x="645" y="2373" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16">回看</text>
+<polyline points="90,2380.0 40,2380 40,395 650,395.0" fill="none" stroke="#788D94" stroke-width="1.7" stroke-dasharray="7 5"/>
+<polygon points="650,395.0 638.0,390.0 638.0,400.0" fill="#788D94"/>
+<rect x="182.0" y="444" width="176.0" height="27" rx="5" fill="#FAF8F3"/>
+<text x="270" y="463" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16">不重复触发事件与音效</text>
+<text x="77" y="68.52000000000001" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="32" font-weight="700">
+<tspan x="77" dy="0">晚熙｜每个镜头如何推进与回看</tspan>
+</text>
+<text x="79" y="125.98" text-anchor="start" fill="#627279" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400">
+<tspan x="79" dy="0">方框为动作，菱形为判断，胶囊为开始 / 结束。实线表示推进；说明卡以虚线连接。</tspan>
+</text>
+<rect x="650" y="180" width="600" height="90" rx="45.0" fill="#E5EDF1" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="950.0" y="231.84" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700">
+<tspan x="950.0" dy="0">进入章节 / 恢复进度</tspan>
+</text>
+<rect x="650" y="340" width="600" height="110" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="950.0" y="387.78" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="950.0" dy="0">读取镜头与物件快照</tspan>
+<tspan x="950.0" dy="28.12">恢复已确认的剧情标记</tspan>
+</text>
+<polygon points="950.0,530 1160,607.5 950.0,685 740,607.5" fill="#FFF5D9" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="950.0" y="614.34" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="950.0" dy="0">开启缩减动态？</tspan>
+</text>
+<rect x="280" y="780" width="530" height="110" rx="16" fill="#E5EDF1" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="545.0" y="827.78" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="545.0" dy="0">短淡变 / 直接切换</tspan>
+<tspan x="545.0" dy="28.12">关闭视差与额外缩放</tspan>
+</text>
+<rect x="1100" y="780" width="600" height="110" rx="16" fill="#E5EDF1" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="1400.0" y="827.78" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="1400.0" dy="0">分层翻页与景深视差</tspan>
+<tspan x="1400.0" dy="28.12">背景慢移，人物与前景分速移动</tspan>
+</text>
+<rect x="650" y="1000" width="600" height="110" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="950.0" y="1047.7800000000002" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="950.0" dy="0">镜头停稳，显示可交互物件</tspan>
+<tspan x="950.0" dy="28.12">一个镜头只强调一个主要动作</tspan>
+</text>
+<polygon points="950.0,1190 1180,1270.0 950.0,1350 720,1270.0" fill="#FFF5D9" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="950.0" y="1276.8400000000001" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="950.0" dy="0">本镜是否有必要动作？</tspan>
+</text>
+<rect x="650" y="1450" width="600" height="110" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="950.0" y="1497.7800000000002" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="950.0" dy="0">等待玩家点击、拖动或明确选择</tspan>
+<tspan x="950.0" dy="28.12">拖动均有点选替代</tspan>
+</text>
+<polygon points="950.0,1650 1160,1727.5 950.0,1805 740,1727.5" fill="#FFF5D9" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="950.0" y="1734.3400000000001" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="950.0" dy="0">动作完成且有效？</tspan>
+</text>
+<rect x="80" y="1660" width="500" height="120" rx="16" fill="#F5E6DA" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="330.0" y="1712.7800000000002" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="330.0" dy="0">误点 / 无效拖动：归位并轻提示</tspan>
+<tspan x="330.0" dy="28.12">允许撤回或重置，无惩罚</tspan>
+</text>
+<rect x="650" y="1910" width="600" height="110" rx="16" fill="#E8EFE5" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="950.0" y="1957.7800000000002" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="950.0" dy="0">显示本次动作 / 选择的反馈</tspan>
+<tspan x="950.0" dy="28.12">只记录明确行为，不推断操作速度</tspan>
+</text>
+<rect x="650" y="2110" width="600" height="110" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="950.0" y="2157.78" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="950.0" dy="0">明确确认后保存快照</tspan>
+<tspan x="950.0" dy="28.12">镜头 / 物件配置 / 剧情标记</tspan>
+</text>
+<polygon points="950.0,2310 1190,2387.5 950.0,2465 710,2387.5" fill="#FFF5D9" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="950.0" y="2394.34" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="950.0" dy="0">玩家选择推进或回看</tspan>
+</text>
+<rect x="650" y="2590" width="600" height="100" rx="48" fill="#E5EDF1" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="950.0" y="2646.84" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700">
+<tspan x="950.0" dy="0">进入下一镜 / 下一幕</tspan>
+</text>
+<rect x="90" y="2320" width="490" height="120" rx="16" fill="#E5EDF1" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="335.0" y="2372.78" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="335.0" dy="0">向上滚动 / 上一页</tspan>
+<tspan x="335.0" dy="28.12">读取上一镜快照</tspan>
+</text>
+<rect x="1360" y="2140" width="460" height="180" rx="16" fill="#FFF5D9" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="1377" y="2208.7200000000003" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="1377" dy="0">尚未完成必要动作时尝试翻页：</tspan>
+<tspan x="1377" dy="28.12">轻提示并停留当前镜头。</tspan>
+<tspan x="1377" dy="28.12">暂停 / 设置后返回保持原状态。</tspan>
+</text>
+<text x="79" y="2823.4" text-anchor="start" fill="#627279" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15" font-weight="400">
+<tspan x="79" dy="0">晚熙 · 玩法设计讨论稿  |  2026-11-13  |  所有框、文字、连线均可编辑</tspan>
+</text></svg>

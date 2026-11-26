@@ -1,0 +1,34 @@
+[
+  {
+    "file": "01-room-background",
+    "sha256": "86f9ba5825c81bfada769bbf1c4ae376be03f2206ea1aaff738a432e52e78402"
+  },
+  {
+    "file": "02-desktop-background",
+    "sha256": "623c8597cc66e6b376d04f17c17ea813a98e0fc28c14773ff41d9d5da767b33c"
+  },
+  {
+    "file": "03-lin-seated",
+    "sha256": "643f4b9bc08814fa174fd3c1f0d9f9ffc8371d99aca71d7530dd0161d6b69a04"
+  },
+  {
+    "file": "04-lin-window",
+    "sha256": "8ac34a4998bcfaa328811adbd47cf8c42f924fdfe12936fc68bbcba4e4b3e61c"
+  },
+  {
+    "file": "05-lin-door",
+    "sha256": "c193b661427d8fd25e998bc6f4192faf45e16a947b9a2da94fa1875cdd96d4eb"
+  },
+  {
+    "file": "06-desk-chair-layers",
+    "sha256": "ab5b1f2b7d4309342247d4735620c107f5ce1884f5f94f7545e2d96d6df76068"
+  },
+  {
+    "file": "07-interactive-props",
+    "sha256": "7cc6488d99de1fe20f4a4a75b2d094bca423cd63237c3718deecca7485ef90f5"
+  },
+  {
+    "file": "08-book-and-hands",
+    "sha256": "64c7a7196bfb3abe12699c79f84a530cbd1f86f912d26ed70e1f7022f5d9804f"
+  }
+]

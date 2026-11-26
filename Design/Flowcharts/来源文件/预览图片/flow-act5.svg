@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1800" viewBox="0 0 2000 1800" role="img" aria-label="07 第五幕 · 甜蜜日常">
+<rect width="100%" height="100%" fill="#FAF8F3"/>
+<polyline points="1010.0,268 1010.0,340" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="1010.0,340 1015.0,328.0 1005.0,328.0" fill="#788D94"/>
+<polyline points="1010.0,456 1010.0,528" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="1010.0,528 1015.0,516.0 1005.0,516.0" fill="#788D94"/>
+<polyline points="1010.0,644 1010.0,716" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="1010.0,716 1015.0,704.0 1005.0,704.0" fill="#788D94"/>
+<polyline points="1010.0,832 1010.0,904" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="1010.0,904 1015.0,892.0 1005.0,892.0" fill="#788D94"/>
+<polyline points="1010.0,1020 1010.0,1092" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="1010.0,1092 1015.0,1080.0 1005.0,1080.0" fill="#788D94"/>
+<polyline points="1010.0,1208 1010.0,1280" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="1010.0,1280 1015.0,1268.0 1005.0,1268.0" fill="#788D94"/>
+<polyline points="1010.0,1396 1010.0,1468" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="1010.0,1468 1015.0,1456.0 1005.0,1456.0" fill="#788D94"/>
+<text x="77" y="68.52000000000001" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="32" font-weight="700">
+<tspan x="77" dy="0">晚熙｜第五幕 · 甜蜜日常流程</tspan>
+</text>
+<text x="79" y="125.98" text-anchor="start" fill="#627279" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400">
+<tspan x="79" dy="0">箭头表示完成当前动作后主动继续；可回看已完成镜头。通用操作判断见第 02 页。</tspan>
+</text>
+<rect x="650" y="180" width="720" height="88" rx="44.0" fill="#E8EFE5" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="1010.0" y="216.78" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700">
+<tspan x="1010.0" dy="0">进入第五幕</tspan>
+<tspan x="1010.0" dy="28.12">一起准备 / 交换照顾 / 安排一周</tspan>
+</text>
+<rect x="1440" y="180" width="490" height="116" rx="16" fill="#FFF5D9" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="1457" y="216.72" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="1457" dy="0">本幕完成后保存</tspan>
+<tspan x="1457" dy="28.12">sharedPlan</tspan>
+<tspan x="1457" dy="28.12">homeLayout</tspan>
+</text>
+<rect x="650" y="340" width="720" height="116" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="1010.0" y="376.71999999999997" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="1010.0" dy="0">A05-S01 · 两人开始准备早餐</tspan>
+<tspan x="1010.0" dy="28.12">操作：滚轮进入</tspan>
+<tspan x="1010.0" dy="28.12">完成条件：原来单人的物件旁出现第二只杯子</tspan>
+</text>
+<rect x="650" y="528" width="720" height="116" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="1010.0" y="564.72" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="1010.0" dy="0">A05-S02 · 各自摆放杯子和餐垫</tspan>
+<tspan x="1010.0" dy="28.12">操作：拖到自己选的位置</tspan>
+<tspan x="1010.0" dy="28.12">完成条件：允许不对称摆放，保存布局</tspan>
+</text>
+<rect x="650" y="716" width="720" height="116" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="1010.0" y="752.72" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="1010.0" dy="0">A05-S03 · 一人备菜，一人照看锅</tspan>
+<tspan x="1010.0" dy="28.12">操作：顺序点击或拖动物件</tspan>
+<tspan x="1010.0" dy="28.12">完成条件：动作依次接上，无计时扣分</tspan>
+</text>
+<rect x="650" y="904" width="720" height="116" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="1010.0" y="940.72" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="1010.0" dy="0">A05-S04 · 递给对方一杯热茶</tspan>
+<tspan x="1010.0" dy="28.12">操作：点击递出并接受</tspan>
+<tspan x="1010.0" dy="28.12">完成条件：两套衣袖作为手部身份提示</tspan>
+</text>
+<rect x="650" y="1092" width="720" height="116" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="1010.0" y="1128.72" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="1010.0" dy="0">A05-S05 · 共同看一周日历</tspan>
+<tspan x="1010.0" dy="28.12">操作：把一次散步放进双方空闲区</tspan>
+<tspan x="1010.0" dy="28.12">完成条件：个人创作时间仍保留</tspan>
+</text>
+<rect x="70" y="1092" width="450" height="112" rx="16" fill="#FFF5D9" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="87" y="1127.84" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400">
+<tspan x="87" dy="0">共同与个人时间并存</tspan>
+<tspan x="87" dy="26.64">日程不要求填满，也不要求对称布置。</tspan>
+<tspan x="87" dy="26.64">保留双方独立创作时间。</tspan>
+</text>
+<rect x="650" y="1280" width="720" height="116" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="1010.0" y="1316.72" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="1010.0" dy="0">A05-S06 · 桌面留下两人的痕迹</tspan>
+<tspan x="1010.0" dy="28.12">操作：主动点完成</tspan>
+<tspan x="1010.0" dy="28.12">完成条件：共同生活布局与安排进入后文</tspan>
+</text>
+<rect x="650" y="1468" width="720" height="84" rx="42.0" fill="#E8EFE5" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="1010.0" y="1516.8400000000001" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700">
+<tspan x="1010.0" dy="0">保存本幕 → 进入第六幕</tspan>
+</text>
+<text x="79" y="1763.4" text-anchor="start" fill="#627279" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15" font-weight="400">
+<tspan x="79" dy="0">晚熙 · 玩法设计讨论稿  |  2026-11-13  |  所有框、文字、连线均可编辑</tspan>
+</text></svg>

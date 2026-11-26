@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1940" height="2460" viewBox="0 0 1940 2460" role="img" aria-label="02 第一至三幕">
+<rect width="100%" height="100%" fill="#FAF8F3"/>
+<polyline points="380,496.0 440.0,496.0 440.0,247.0 500,247.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="380,496.0 440.0,496.0 440.0,379.0 500,379.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="380,496.0 440.0,496.0 440.0,511.0 500,511.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="380,496.0 440.0,496.0 440.0,643.0 500,643.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="380,496.0 440.0,496.0 440.0,775.0 500,775.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="380,1216.0 440.0,1216.0 440.0,967.0 500,967.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="380,1216.0 440.0,1216.0 440.0,1099.0 500,1099.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="380,1216.0 440.0,1216.0 440.0,1231.0 500,1231.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="380,1216.0 440.0,1216.0 440.0,1363.0 500,1363.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="380,1216.0 440.0,1216.0 440.0,1495.0 500,1495.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="380,1936.0 440.0,1936.0 440.0,1687.0 500,1687.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="380,1936.0 440.0,1936.0 440.0,1819.0 500,1819.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="380,1936.0 440.0,1936.0 440.0,1951.0 500,1951.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="380,1936.0 440.0,1936.0 440.0,2083.0 500,2083.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="380,1936.0 440.0,1936.0 440.0,2215.0 500,2215.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<text x="77" y="68.52000000000001" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="32" font-weight="700">
+<tspan x="77" dy="0">晚熙｜第一至三幕制作脑图</tspan>
+</text>
+<text x="79" y="125.98" text-anchor="start" fill="#627279" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400">
+<tspan x="79" dy="0">从事件、交互、分镜、美术和状态五个角度展开；动作细节与判断回路见流程图。</tspan>
+</text>
+<rect x="60" y="436" width="320" height="120" rx="16" fill="#E5EDF1" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="220.0" y="504.64" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700">
+<tspan x="220.0" dy="0">第一幕 · 林晚独自生活</tspan>
+</text>
+<rect x="500" y="190" width="1370" height="114" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="517" y="225.72" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="517" dy="0">事件与情绪</tspan>
+<tspan x="517" dy="28.12">林晚在自己的画室整理一天的工作，建立独处时的生活节奏。</tspan>
+<tspan x="517" dy="28.12">目标：让玩家先认识她的习惯与创作欲，而不是把独居等同于失败。</tspan>
+</text>
+<rect x="500" y="322" width="1370" height="114" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="517" y="357.71999999999997" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="517" dy="0">玩家交互与出口</tspan>
+<tspan x="517" dy="28.12">点击观察物件，拖放三件工具到工作区，点亮台灯并留下第一张小画。</tspan>
+<tspan x="517" dy="28.12">过关：三件物品归位且玩家主动收起画稿。</tspan>
+</text>
+<rect x="500" y="454" width="1370" height="114" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="517" y="489.71999999999997" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="517" dy="0">小节与分镜</tspan>
+<tspan x="517" dy="28.12">观察房间 → 整理工作区 → 完成一笔</tspan>
+<tspan x="517" dy="28.12">A01-S01 至 A01-S06，共 6 镜；每镜一个主要动作。</tspan>
+</text>
+<rect x="500" y="586" width="1370" height="114" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="517" y="621.72" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="517" dy="0">美术与分层</tspan>
+<tspan x="517" dy="28.12">画室远景、独处人物、画笔 / 颜料 / 笔筒、便签、灯光层</tspan>
+<tspan x="517" dy="28.12">背景、人物、近景道具独立分层；拖动道具有透明底和锚点。</tspan>
+</text>
+<rect x="500" y="718" width="1370" height="114" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="517" y="753.72" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="517" dy="0">记录与音乐</tspan>
+<tspan x="517" dy="28.12">存档：habitObject；firstSketch</tspan>
+<tspan x="517" dy="28.12">音乐建议：A / B 等待交互时循环，C 收束一次；新编曲尚未制作。</tspan>
+</text>
+<rect x="60" y="1156" width="320" height="120" rx="16" fill="#E5EDF1" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="220.0" y="1224.64" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700">
+<tspan x="220.0" dy="0">第二幕 · 相遇</tspan>
+</text>
+<rect x="500" y="910" width="1370" height="114" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="517" y="945.72" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="517" dy="0">事件与情绪</tspan>
+<tspan x="517" dy="28.12">林晚拆画材快递时，夏熙送来误投到隔壁的一盒画笔。两人在门口自我介绍、握手。</tspan>
+<tspan x="517" dy="28.12">目标：用递物和让出空间表现初次靠近，握手由明确的回应触发。</tspan>
+</text>
+<rect x="500" y="1042" width="1370" height="114" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="517" y="1077.72" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="517" dy="0">玩家交互与出口</tspan>
+<tspan x="517" dy="28.12">拆封三段胶带、掀箱盖、查看画笔、选择握手回应；拖拽都提供点击替代。</tspan>
+<tspan x="517" dy="28.12">过关：画笔收妥且双方完成介绍。</tspan>
+</text>
+<rect x="500" y="1174" width="1370" height="114" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="517" y="1209.72" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="517" dy="0">小节与分镜</tspan>
+<tspan x="517" dy="28.12">打开快递 → 门口相遇 → 回应与收纳</tspan>
+<tspan x="517" dy="28.12">A02-S01 至 A02-S06，共 6 镜；每镜一个主要动作。</tspan>
+</text>
+<rect x="500" y="1306" width="1370" height="114" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="517" y="1341.72" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="517" dy="0">美术与分层</tspan>
+<tspan x="517" dy="28.12">玄关远景、开箱道具、画笔盒、初见人物、交接与握手手部</tspan>
+<tspan x="517" dy="28.12">背景、人物、近景道具独立分层；拖动道具有透明底和锚点。</tspan>
+</text>
+<rect x="500" y="1438" width="1370" height="114" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="517" y="1473.72" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="517" dy="0">记录与音乐</tspan>
+<tspan x="517" dy="28.12">存档：priorAffection；metXia</tspan>
+<tspan x="517" dy="28.12">音乐建议：A / B 等待交互时循环，C 收束一次；新编曲尚未制作。</tspan>
+</text>
+<rect x="60" y="1876" width="320" height="120" rx="16" fill="#F5E6DA" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="220.0" y="1944.64" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700">
+<tspan x="220.0" dy="0">第三幕 · 升温</tspan>
+</text>
+<rect x="500" y="1630" width="1370" height="114" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="517" y="1665.72" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="517" dy="0">事件与情绪</tspan>
+<tspan x="517" dy="28.12">一起进花店买花。玩家从八种花中挑选主花，与夏熙共同完成一束花。</tspan>
+<tspan x="517" dy="28.12">目标：花的选择改变表达方式和反应强弱，不决定关系输赢，不在本幕自动确认恋人关系。</tspan>
+</text>
+<rect x="500" y="1762" width="1370" height="114" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="517" y="1797.72" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="517" dy="0">玩家交互与出口</tspan>
+<tspan x="517" dy="28.12">滚轮看分镜；点击拿起、放回或确认主花；拖动与旋转花枝、切换包装并确认。</tspan>
+<tspan x="517" dy="28.12">过关：主花已确认、花束编排已确认，读完离店与沙发结尾。</tspan>
+</text>
+<rect x="500" y="1894" width="1370" height="114" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="517" y="1929.72" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="517" dy="0">小节与分镜</tspan>
+<tspan x="517" dy="28.12">进店与试探 → 挑选与确认 → 编排与离店</tspan>
+<tspan x="517" dy="28.12">A03-S01 至 A03-S11，共 11 镜；每镜一个主要动作。</tspan>
+</text>
+<rect x="500" y="2026" width="1370" height="114" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="517" y="2061.72" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="517" dy="0">美术与分层</tspan>
+<tspan x="517" dy="28.12">现有花店分层、八种花枝、配材、包装纸、花束快照、选择界面</tspan>
+<tspan x="517" dy="28.12">背景、人物、近景道具独立分层；拖动道具有透明底和锚点。</tspan>
+</text>
+<rect x="500" y="2158" width="1370" height="114" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="517" y="2193.7200000000003" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="517" dy="0">记录与音乐</tspan>
+<tspan x="517" dy="28.12">存档：flowerChoice；xiaFlower；arrangement；wrapOptions</tspan>
+<tspan x="517" dy="28.12">音乐建议：A / B 等待交互时循环，C 收束一次；新编曲尚未制作。</tspan>
+</text>
+<text x="79" y="2423.4" text-anchor="start" fill="#627279" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15" font-weight="400">
+<tspan x="79" dy="0">晚熙 · 玩法设计讨论稿  |  2026-11-13  |  所有框、文字、连线均可编辑</tspan>
+</text></svg>

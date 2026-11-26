@@ -1,0 +1,14 @@
+[
+  {
+    "source": "GameDemo\\Wanxi\\Assets\\ArtLibrary\\black-photo.png",
+    "runtime": "GameDemo\\Wanxi\\Assets\\Resources\\HomePhotos\\black-photo.png",
+    "sha256": "81cc39232d1ace5f82083de509fe13e3c0b24834baac7b3c611dda8cfa016f8e",
+    "runtime_sha256": "81cc39232d1ace5f82083de509fe13e3c0b24834baac7b3c611dda8cfa016f8e"
+  },
+  {
+    "source": "GameDemo\\Wanxi\\Assets\\ArtLibrary\\red-photo.png",
+    "runtime": "GameDemo\\Wanxi\\Assets\\Resources\\HomePhotos\\red-photo.png",
+    "sha256": "88eb147e7fdf4dfee3c620e84055e1ed01220f0c3ab98db51e207e49dbb05382",
+    "runtime_sha256": "88eb147e7fdf4dfee3c620e84055e1ed01220f0c3ab98db51e207e49dbb05382"
+  }
+]

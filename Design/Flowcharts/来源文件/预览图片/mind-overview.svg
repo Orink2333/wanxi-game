@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1940" height="2360" viewBox="0 0 1940 2360" role="img" aria-label="01 九幕总览">
+<rect width="100%" height="100%" fill="#FAF8F3"/>
+<polyline points="350,1175.0 405,1175 405,291.0 460,291.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="800,291.0 850.0,291.0 850.0,241.0 900,241.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="800,291.0 850.0,291.0 850.0,361.0 900,361.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="350,1175.0 405,1175 405,521.0 460,521.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="800,521.0 850.0,521.0 850.0,471.0 900,471.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="800,521.0 850.0,521.0 850.0,591.0 900,591.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="350,1175.0 405,1175 405,751.0 460,751.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="800,751.0 850.0,751.0 850.0,701.0 900,701.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="800,751.0 850.0,751.0 850.0,821.0 900,821.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="350,1175.0 405,1175 405,981.0 460,981.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="800,981.0 850.0,981.0 850.0,931.0 900,931.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="800,981.0 850.0,981.0 850.0,1051.0 900,1051.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="350,1175.0 405,1175 405,1211.0 460,1211.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="800,1211.0 850.0,1211.0 850.0,1161.0 900,1161.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="800,1211.0 850.0,1211.0 850.0,1281.0 900,1281.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="350,1175.0 405,1175 405,1441.0 460,1441.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="800,1441.0 850.0,1441.0 850.0,1391.0 900,1391.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="800,1441.0 850.0,1441.0 850.0,1511.0 900,1511.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="350,1175.0 405,1175 405,1671.0 460,1671.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="800,1671.0 850.0,1671.0 850.0,1621.0 900,1621.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="800,1671.0 850.0,1671.0 850.0,1741.0 900,1741.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="350,1175.0 405,1175 405,1901.0 460,1901.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="800,1901.0 850.0,1901.0 850.0,1851.0 900,1851.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="800,1901.0 850.0,1901.0 850.0,1971.0 900,1971.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="350,1175.0 405,1175 405,2131.0 460,2131.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="800,2131.0 850.0,2131.0 850.0,2081.0 900,2081.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="800,2131.0 850.0,2131.0 850.0,2201.0 900,2201.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<text x="77" y="68.52000000000001" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="32" font-weight="700">
+<tspan x="77" dy="0">晚熙｜九幕故事与玩法脑图</tspan>
+</text>
+<text x="79" y="125.98" text-anchor="start" fill="#627279" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400">
+<tspan x="79" dy="0">根据现有九幕方案整理。主线为设计建议；具体交互与分支另见玩法流程图。</tspan>
+</text>
+<rect x="60" y="1090" width="290" height="170" rx="16" fill="#344F5B" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="205.0" y="1149.24" text-anchor="middle" fill="#FFFFFF" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700">
+<tspan x="205.0" dy="0">晚熙</tspan>
+<tspan x="205.0" dy="34.04">以物件与动作讲述关系</tspan>
+<tspan x="205.0" dy="34.04">九幕 · 59 个分镜</tspan>
+</text>
+<rect x="460" y="226" width="340" height="130" rx="16" fill="#E5EDF1" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="630.0" y="282.64" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700">
+<tspan x="630.0" dy="0">第一幕 · 林晚独自生活</tspan>
+<tspan x="630.0" dy="32.56">4 分钟参考 · 6 个分镜</tspan>
+</text>
+<rect x="900" y="190" width="970" height="102" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="917" y="248.2" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400">
+<tspan x="917" dy="0">事件：林晚在自己的画室整理一天的工作，建立独处时的生活节奏。</tspan>
+</text>
+<rect x="900" y="310" width="970" height="102" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="917" y="368.2" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400">
+<tspan x="917" dy="0">玩法：点击观察物件，拖放三件工具到工作区，点亮台灯并留下第一张小画。</tspan>
+</text>
+<rect x="460" y="456" width="340" height="130" rx="16" fill="#E5EDF1" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="630.0" y="512.64" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700">
+<tspan x="630.0" dy="0">第二幕 · 相遇</tspan>
+<tspan x="630.0" dy="32.56">5 分钟参考 · 6 个分镜</tspan>
+</text>
+<rect x="900" y="420" width="970" height="102" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="917" y="478.2" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400">
+<tspan x="917" dy="0">事件：林晚拆画材快递时，夏熙送来误投到隔壁的一盒画笔。两人在门口自我介绍、握手。</tspan>
+</text>
+<rect x="900" y="540" width="970" height="102" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="917" y="598.2" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400">
+<tspan x="917" dy="0">玩法：拆封三段胶带、掀箱盖、查看画笔、选择握手回应；拖拽都提供点击替代。</tspan>
+</text>
+<rect x="460" y="686" width="340" height="130" rx="16" fill="#F5E6DA" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="630.0" y="742.6400000000001" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700">
+<tspan x="630.0" dy="0">第三幕 · 升温</tspan>
+<tspan x="630.0" dy="32.56">8 分钟参考 · 11 个分镜</tspan>
+</text>
+<rect x="900" y="650" width="970" height="102" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="917" y="708.2" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400">
+<tspan x="917" dy="0">事件：一起进花店买花。玩家从八种花中挑选主花，与夏熙共同完成一束花。</tspan>
+</text>
+<rect x="900" y="770" width="970" height="102" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="917" y="828.2" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400">
+<tspan x="917" dy="0">玩法：滚轮看分镜；点击拿起、放回或确认主花；拖动与旋转花枝、切换包装并确认。</tspan>
+</text>
+<rect x="460" y="916" width="340" height="130" rx="16" fill="#F5E6DA" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="630.0" y="972.6400000000001" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700">
+<tspan x="630.0" dy="0">第四幕 · 相恋</tspan>
+<tspan x="630.0" dy="32.56">5 分钟参考 · 6 个分镜</tspan>
+</text>
+<rect x="900" y="880" width="970" height="102" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="917" y="938.2" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400">
+<tspan x="917" dy="0">事件：两人在黄昏天台交换一张画着空椅子的明信片，并明确表达愿意开始交往。</tspan>
+</text>
+<rect x="900" y="1000" width="970" height="102" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="917" y="1058.2" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400">
+<tspan x="917" dy="0">玩法：查看明信片，选择回应方式，主动靠近并确认一次牵手。</tspan>
+</text>
+<rect x="460" y="1146" width="340" height="130" rx="16" fill="#E8EFE5" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="630.0" y="1202.64" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700">
+<tspan x="630.0" dy="0">第五幕 · 甜蜜日常</tspan>
+<tspan x="630.0" dy="32.56">6 分钟参考 · 6 个分镜</tspan>
+</text>
+<rect x="900" y="1110" width="970" height="102" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="917" y="1168.2" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400">
+<tspan x="917" dy="0">事件：两人逐渐共享早餐、桌面与一周安排，也保留彼此的个人习惯。</tspan>
+</text>
+<rect x="900" y="1230" width="970" height="102" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="917" y="1288.2" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400">
+<tspan x="917" dy="0">玩法：摆放餐具、依次完成备餐动作，在日历上挑一个共同空闲时段。</tspan>
+</text>
+<rect x="460" y="1376" width="340" height="130" rx="16" fill="#ECE7F3" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="630.0" y="1432.64" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700">
+<tspan x="630.0" dy="0">第六幕 · 矛盾</tspan>
+<tspan x="630.0" dy="32.56">6 分钟参考 · 6 个分镜</tspan>
+</text>
+<rect x="900" y="1340" width="970" height="102" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="917" y="1398.2" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400">
+<tspan x="917" dy="0">事件：创作截稿与约好的见面撞在一起，双方开始发现彼此的节奏并不总能同步。</tspan>
+</text>
+<rect x="900" y="1460" width="970" height="102" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="917" y="1518.2" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400">
+<tspan x="917" dy="0">玩法：排列日程卡，识别冲突，明确调整一个可移动安排，再查看未说出口的感受。</tspan>
+</text>
+<rect x="460" y="1606" width="340" height="130" rx="16" fill="#ECE7F3" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="630.0" y="1662.64" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700">
+<tspan x="630.0" dy="0">第七幕 · 争吵</tspan>
+<tspan x="630.0" dy="32.56">6 分钟参考 · 6 个分镜</tspan>
+</text>
+<rect x="900" y="1570" width="970" height="102" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="917" y="1628.2" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400">
+<tspan x="917" dy="0">事件：累积的误解在一次谈话中爆发，两人先停止争辩，再决定分开一段时间。</tspan>
+</text>
+<rect x="900" y="1690" width="970" height="102" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="917" y="1748.2" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400">
+<tspan x="917" dy="0">玩法：从倾听、说明需求、请求暂停三种行动中组织谈话；整理各自的物件。</tspan>
+</text>
+<rect x="460" y="1836" width="340" height="130" rx="16" fill="#E8EFE5" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="630.0" y="1892.64" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700">
+<tspan x="630.0" dy="0">第八幕 · 独自成长</tspan>
+<tspan x="630.0" dy="32.56">6 分钟参考 · 6 个分镜</tspan>
+</text>
+<rect x="900" y="1800" width="970" height="102" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="917" y="1858.2" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400">
+<tspan x="917" dy="0">事件：林晚重新整理创作节奏，完成自己的作品，并准备一次小型展览。</tspan>
+</text>
+<rect x="900" y="1920" width="970" height="102" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="917" y="1978.2" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400">
+<tspan x="917" dy="0">玩法：恢复工作区，完成简短绘画步骤，从三幅作品中安排展陈，选择是否送出邀请。</tspan>
+</text>
+<rect x="460" y="2066" width="340" height="130" rx="16" fill="#F5E6DA" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="630.0" y="2122.64" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700">
+<tspan x="630.0" dy="0">第九幕 · 重逢</tspan>
+<tspan x="630.0" dy="32.56">6 分钟参考 · 6 个分镜</tspan>
+</text>
+<rect x="900" y="2030" width="970" height="102" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="917" y="2088.2" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400">
+<tspan x="917" dy="0">事件：夏熙来到林晚的小型展览，两人重新谈起彼此现在的生活，再决定往后的相处方式。</tspan>
+</text>
+<rect x="900" y="2150" width="970" height="102" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="917" y="2208.2" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400">
+<tspan x="917" dy="0">玩法：展示第八幕真实排好的作品，翻看旧物，选择继续了解或先做朋友。</tspan>
+</text>
+<text x="79" y="2323.4" text-anchor="start" fill="#627279" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15" font-weight="400">
+<tspan x="79" dy="0">晚熙 · 玩法设计讨论稿  |  2026-11-13  |  所有框、文字、连线均可编辑</tspan>
+</text></svg>

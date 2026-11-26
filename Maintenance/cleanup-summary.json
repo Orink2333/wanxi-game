@@ -1,0 +1,35 @@
+{
+  "old_resources_bytes": 2486951419.0,
+  "generated_caches_bytes": 3266932160.0,
+  "extra_obsolete_bytes": 4194954,
+  "archive_reduction_bytes": 350420314,
+  "total_removed_or_reduced_bytes": 6108498847.0,
+  "total_removed_or_reduced_GiB": 5.689,
+  "checks": {
+    "1600x900": {
+      "passed": true,
+      "count": 335,
+      "version": "0.23.0"
+    },
+    "1280x800": {
+      "passed": true,
+      "count": 335,
+      "version": "0.23.0"
+    }
+  },
+  "archives": [
+    {
+      "name": "Wanxi-PhotoOriginals-0.23-UnityProject.zip",
+      "bytes": 269008788,
+      "sha256": "242e5e34a285a60db362f9f7fe8367cc4f94b5194a5eae2371c7e0030a6eb2d2"
+    },
+    {
+      "name": "Wanxi-PhotoOriginals-0.23-Windows.zip",
+      "bytes": 161072190,
+      "sha256": "f019d71d7c66ae730b906df02c93cd0cd3b325e60444c76c51939ecb98099f63"
+    }
+  ],
+  "retained_original_source_records": 89,
+  "repository_status": "Local main branch prepared; GitHub CLI user authorization pending.",
+  "note": "Removed-byte total includes generated C: temporary caches and ZIP reduction. It does not subtract the new local Git object database."
+}

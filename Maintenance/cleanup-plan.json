@@ -1,0 +1,1296 @@
+{
+  "root": "D:\\codex project\\晚熙游戏设计",
+  "items": [
+    {
+      "path": ".cache",
+      "bytes": 15685202,
+      "reason": "Obsolete render/QA/work cache; latest release and current QA retained"
+    },
+    {
+      "path": "work",
+      "bytes": 69459183,
+      "reason": "Obsolete render/QA/work cache; latest release and current QA retained"
+    },
+    {
+      "path": "GameDemo/QA-CartoonFlowers",
+      "bytes": 56190671,
+      "reason": "Obsolete render/QA/work cache; latest release and current QA retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/NotebookFilmWork",
+      "bytes": 40776754,
+      "reason": "Obsolete render/QA/work cache; latest release and current QA retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/UserSettings",
+      "bytes": 661,
+      "reason": "Obsolete render/QA/work cache; latest release and current QA retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Logs",
+      "bytes": 146,
+      "reason": "Obsolete render/QA/work cache; latest release and current QA retained"
+    },
+    {
+      "path": "AudioTools/packages",
+      "bytes": 256232719,
+      "reason": "Reinstallable Python packages or downloadable model cache"
+    },
+    {
+      "path": "AudioTools/transcribe_packages",
+      "bytes": 417211455,
+      "reason": "Reinstallable Python packages or downloadable model cache"
+    },
+    {
+      "path": "AudioTools/dml_packages",
+      "bytes": 74426546,
+      "reason": "Reinstallable Python packages or downloadable model cache"
+    },
+    {
+      "path": "AudioTools/instrument_packages",
+      "bytes": 2683606,
+      "reason": "Reinstallable Python packages or downloadable model cache"
+    },
+    {
+      "path": "AudioTools/models",
+      "bytes": 133518428,
+      "reason": "Reinstallable Python packages or downloadable model cache"
+    },
+    {
+      "path": "AudioTools/__pycache__",
+      "bytes": 11370,
+      "reason": "Reinstallable Python packages or downloadable model cache"
+    },
+    {
+      "path": "AudioTools/arrange_musubi.py",
+      "bytes": 7654,
+      "reason": "Superseded arrangement generator"
+    },
+    {
+      "path": "AudioTools/arrange_musubi_v2.py",
+      "bytes": 7690,
+      "reason": "Superseded arrangement generator"
+    },
+    {
+      "path": "AudioTools/arrange_musubi_v3.py",
+      "bytes": 5976,
+      "reason": "Superseded arrangement generator"
+    },
+    {
+      "path": "AudioTools/arrange_musubi_v4.py",
+      "bytes": 9933,
+      "reason": "Superseded arrangement generator"
+    },
+    {
+      "path": "AudioTools/arrange_musubi_v4_groove.py",
+      "bytes": 26231,
+      "reason": "Superseded arrangement generator"
+    },
+    {
+      "path": "AudioTools/arrange_musubi_v5.py",
+      "bytes": 9367,
+      "reason": "Superseded arrangement generator"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardPolish",
+      "bytes": 4315419,
+      "reason": "Superseded illustrations/film no longer referenced by current chapter"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardPolish.meta",
+      "bytes": 172,
+      "reason": "Superseded illustrations/film no longer referenced by current chapter"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardRevision",
+      "bytes": 29861760,
+      "reason": "Superseded illustrations/film no longer referenced by current chapter"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardRevision.meta",
+      "bytes": 172,
+      "reason": "Superseded illustrations/film no longer referenced by current chapter"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardWatercolor",
+      "bytes": 44031622,
+      "reason": "Superseded illustrations/film no longer referenced by current chapter"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardWatercolor.meta",
+      "bytes": 172,
+      "reason": "Superseded illustrations/film no longer referenced by current chapter"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/NotebookFilms",
+      "bytes": 2020963,
+      "reason": "Superseded illustrations/film no longer referenced by current chapter"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/NotebookFilms.meta",
+      "bytes": 172,
+      "reason": "Superseded illustrations/film no longer referenced by current chapter"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/StreamingAssets/NotebookFilms",
+      "bytes": 4092811,
+      "reason": "Replaced by real-time left-binding page geometry"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/StreamingAssets/NotebookFilms.meta",
+      "bytes": 172,
+      "reason": "Replaced by real-time left-binding page geometry"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/ArtLibrary/Storyboard-ColorStudy",
+      "bytes": 73549893,
+      "reason": "Rejected superseded colour-study draft"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/ArtLibrary/Storyboard-ColorStudy.meta",
+      "bytes": 172,
+      "reason": "Rejected superseded colour-study draft"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Shell/Editor/NotebookFilmRenderer.cs",
+      "bytes": 8648,
+      "reason": "Obsolete notebook-video export pipeline"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Shell/Editor/NotebookFilmRenderer.cs.meta",
+      "bytes": 243,
+      "reason": "Obsolete notebook-video export pipeline"
+    },
+    {
+      "path": "GameDemo/RenderNotebook.ps1",
+      "bytes": 1303,
+      "reason": "Obsolete notebook-video export pipeline"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/FloristPolish/flower-alstroemeria.png",
+      "bytes": 997591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/FloristPolish/flower-alstroemeria.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/FloristPolish/flower-campanula.png",
+      "bytes": 971693,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/FloristPolish/flower-campanula.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/FloristPolish/flower-freesia.png",
+      "bytes": 963122,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/FloristPolish/flower-freesia.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/FloristPolish/flower-lisianthus.png",
+      "bytes": 987901,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/FloristPolish/flower-lisianthus.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/FloristPolish/flower-orange-rose.png",
+      "bytes": 926511,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/FloristPolish/flower-orange-rose.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/FloristPolish/flower-ranunculus.png",
+      "bytes": 1239105,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/FloristPolish/flower-ranunculus.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/FloristPolish/flower-red-rose.png",
+      "bytes": 880747,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/FloristPolish/flower-red-rose.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/FloristPolish/flower-red-tulip.png",
+      "bytes": 726908,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/FloristPolish/flower-red-tulip.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardTeam/bow.png",
+      "bytes": 865644,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardTeam/bow.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardTeam/card-alstroemeria.png",
+      "bytes": 1879962,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardTeam/card-alstroemeria.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardTeam/card-campanula.png",
+      "bytes": 1924800,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardTeam/card-campanula.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardTeam/card-freesia.png",
+      "bytes": 2075465,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardTeam/card-freesia.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardTeam/card-lisianthus.png",
+      "bytes": 1880449,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardTeam/card-lisianthus.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardTeam/card-orange-rose.png",
+      "bytes": 1996932,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardTeam/card-orange-rose.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardTeam/card-ranunculus.png",
+      "bytes": 1496862,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardTeam/card-ranunculus.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardTeam/card-red-rose.png",
+      "bytes": 1836357,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardTeam/card-red-rose.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardTeam/card-red-tulip.png",
+      "bytes": 1926220,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardTeam/card-red-tulip.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardTeam/filler.png",
+      "bytes": 1152037,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardTeam/filler.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardTeam/flower-alstroemeria.png",
+      "bytes": 888159,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardTeam/flower-alstroemeria.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardTeam/flower-campanula.png",
+      "bytes": 523770,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardTeam/flower-campanula.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardTeam/flower-freesia.png",
+      "bytes": 620599,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardTeam/flower-freesia.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardTeam/flower-lisianthus.png",
+      "bytes": 793722,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardTeam/flower-lisianthus.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardTeam/flower-orange-rose.png",
+      "bytes": 860071,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardTeam/flower-orange-rose.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardTeam/flower-ranunculus.png",
+      "bytes": 871947,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardTeam/flower-ranunculus.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardTeam/flower-red-rose.png",
+      "bytes": 747165,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardTeam/flower-red-rose.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardTeam/flower-red-tulip.png",
+      "bytes": 799659,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardTeam/flower-red-tulip.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardTeam/foliage.png",
+      "bytes": 1099593,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardTeam/foliage.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardTeam/statice.png",
+      "bytes": 339497,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardTeam/statice.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardTeam/wrapping-papers.png",
+      "bytes": 1764077,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardTeam/wrapping-papers.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/bow.png",
+      "bytes": 731594,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/bow.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/checkout.png",
+      "bytes": 2322908,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/checkout.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/filler.png",
+      "bytes": 1152362,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/filler.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/flower-alstroemeria.png",
+      "bytes": 273327,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/flower-alstroemeria.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/flower-campanula.png",
+      "bytes": 273076,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/flower-campanula.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/flower-freesia.png",
+      "bytes": 266026,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/flower-freesia.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/flower-lisianthus.png",
+      "bytes": 259046,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/flower-lisianthus.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/flower-orange-rose.png",
+      "bytes": 1000612,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/flower-orange-rose.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/flower-ranunculus.png",
+      "bytes": 1077541,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/flower-ranunculus.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/flower-red-rose.png",
+      "bytes": 1047236,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/flower-red-rose.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/flower-red-tulip.png",
+      "bytes": 946522,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/flower-red-tulip.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/foliage.png",
+      "bytes": 1457830,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/foliage.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/hand.png",
+      "bytes": 1258985,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/hand.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/inspection.png",
+      "bytes": 1773717,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/inspection.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/shelf-final.png",
+      "bytes": 1834846,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/shelf-final.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/tabletop.png",
+      "bytes": 1915468,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/tabletop.png.meta",
+      "bytes": 2591,
+      "reason": "Shadowed by a newer illustration with the same runtime ID"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/bow.png",
+      "bytes": 731594,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/bow.png.meta",
+      "bytes": 2591,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/checkout.png",
+      "bytes": 2322908,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/checkout.png.meta",
+      "bytes": 2591,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/counter.png",
+      "bytes": 2115169,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/counter.png.meta",
+      "bytes": 2591,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/filler.png",
+      "bytes": 1152362,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/filler.png.meta",
+      "bytes": 2591,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/flower-alstroemeria.png",
+      "bytes": 273327,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/flower-alstroemeria.png.meta",
+      "bytes": 2591,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/flower-campanula.png",
+      "bytes": 273076,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/flower-campanula.png.meta",
+      "bytes": 2591,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/flower-freesia.png",
+      "bytes": 266026,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/flower-freesia.png.meta",
+      "bytes": 2591,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/flower-lisianthus.png",
+      "bytes": 259046,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/flower-lisianthus.png.meta",
+      "bytes": 2591,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/flower-orange-rose.png",
+      "bytes": 1000612,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/flower-orange-rose.png.meta",
+      "bytes": 2591,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/flower-ranunculus.png",
+      "bytes": 1077541,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/flower-ranunculus.png.meta",
+      "bytes": 2591,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/flower-red-rose.png",
+      "bytes": 1047236,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/flower-red-rose.png.meta",
+      "bytes": 2591,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/flower-red-tulip.png",
+      "bytes": 946522,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/flower-red-tulip.png.meta",
+      "bytes": 2591,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/foliage.png",
+      "bytes": 1457830,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/foliage.png.meta",
+      "bytes": 2591,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/hand.png",
+      "bytes": 1258985,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/hand.png.meta",
+      "bytes": 2591,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/home-final.png",
+      "bytes": 1661846,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/home-final.png.meta",
+      "bytes": 2591,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/inspection.png",
+      "bytes": 1773717,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/inspection.png.meta",
+      "bytes": 2591,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/leaving.png",
+      "bytes": 2192517,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/leaving.png.meta",
+      "bytes": 2591,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/meaning-cards.png",
+      "bytes": 2709969,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/meaning-cards.png.meta",
+      "bytes": 2591,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/reaction-distance.png",
+      "bytes": 1377457,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/reaction-distance.png.meta",
+      "bytes": 2591,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/reaction-mutual.png",
+      "bytes": 1261335,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/reaction-mutual.png.meta",
+      "bytes": 2591,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/reaction-natural.png",
+      "bytes": 1470326,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/reaction-natural.png.meta",
+      "bytes": 2591,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/reaction-surprised.png",
+      "bytes": 1497762,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/reaction-surprised.png.meta",
+      "bytes": 2591,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/response.png",
+      "bytes": 2036339,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/response.png.meta",
+      "bytes": 2591,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/shelf-final.png",
+      "bytes": 1834846,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/shelf-final.png.meta",
+      "bytes": 2591,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/shot01.png",
+      "bytes": 2748893,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/shot01.png.meta",
+      "bytes": 2591,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/shot02.png",
+      "bytes": 1938490,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/shot02.png.meta",
+      "bytes": 2591,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/shot03.png",
+      "bytes": 2311288,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/shot03.png.meta",
+      "bytes": 2591,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/shot04.png",
+      "bytes": 2467390,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/shot04.png.meta",
+      "bytes": 2591,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/shot04b.png",
+      "bytes": 2115976,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/shot04b.png.meta",
+      "bytes": 2591,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/shot05.png",
+      "bytes": 2342251,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/shot05.png.meta",
+      "bytes": 2591,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/tabletop.png",
+      "bytes": 1915468,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/tabletop.png.meta",
+      "bytes": 2591,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/vase-back.png",
+      "bytes": 1062253,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/vase-back.png.meta",
+      "bytes": 2591,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/vase-front.png",
+      "bytes": 1062253,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/vase-front.png.meta",
+      "bytes": 2591,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/wrapper-quiet.png",
+      "bytes": 723464,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "GameDemo/Wanxi/Assets/Resources/StoryboardQuiet/wrapper-quiet.png.meta",
+      "bytes": 2591,
+      "reason": "Obsolete scene/flower/vase illustration; current UI retained"
+    },
+    {
+      "path": "桌面排版工作台",
+      "bytes": 706412386,
+      "reason": "Superseded layout website/repository and duplicate art ZIPs; independent source originals verified in preservation manifest"
+    },
+    {
+      "path": "美术资产手动整理版",
+      "bytes": 17653904,
+      "reason": "Exact originals retained once by SHA256 in current library or Art"
+    },
+    {
+      "path": "美术审核/晚熙_第一幕美术待审核.zip",
+      "bytes": 14637356,
+      "reason": "Duplicate of retained extracted chapter art review"
+    },
+    {
+      "path": "AudioOutputs/晚熙_钢琴小提琴配乐/accompaniment_analysis.wav",
+      "bytes": 5292044,
+      "reason": "Superseded music iterations, transcription intermediates and test excerpts; latest full and warm short arrangements retained"
+    },
+    {
+      "path": "AudioOutputs/晚熙_钢琴小提琴配乐/accompaniment_features.npz",
+      "bytes": 6462454,
+      "reason": "Superseded music iterations, transcription intermediates and test excerpts; latest full and warm short arrangements retained"
+    },
+    {
+      "path": "AudioOutputs/晚熙_钢琴小提琴配乐/accompaniment_notes.json",
+      "bytes": 26264,
+      "reason": "Superseded music iterations, transcription intermediates and test excerpts; latest full and warm short arrangements retained"
+    },
+    {
+      "path": "AudioOutputs/晚熙_钢琴小提琴配乐/accompaniment_transcribed.mid",
+      "bytes": 3461,
+      "reason": "Superseded music iterations, transcription intermediates and test excerpts; latest full and warm short arrangements retained"
+    },
+    {
+      "path": "AudioOutputs/晚熙_钢琴小提琴配乐/melody_analysis.wav",
+      "bytes": 5292044,
+      "reason": "Superseded music iterations, transcription intermediates and test excerpts; latest full and warm short arrangements retained"
+    },
+    {
+      "path": "AudioOutputs/晚熙_钢琴小提琴配乐/melody_features.npz",
+      "bytes": 5621916,
+      "reason": "Superseded music iterations, transcription intermediates and test excerpts; latest full and warm short arrangements retained"
+    },
+    {
+      "path": "AudioOutputs/晚熙_钢琴小提琴配乐/melody_notes.json",
+      "bytes": 12435,
+      "reason": "Superseded music iterations, transcription intermediates and test excerpts; latest full and warm short arrangements retained"
+    },
+    {
+      "path": "AudioOutputs/晚熙_钢琴小提琴配乐/melody_transcribed.mid",
+      "bytes": 7297,
+      "reason": "Superseded music iterations, transcription intermediates and test excerpts; latest full and warm short arrangements retained"
+    },
+    {
+      "path": "AudioOutputs/晚熙_钢琴小提琴配乐/V4_钢琴到小提琴_20秒试听.mp3",
+      "bytes": 802480,
+      "reason": "Superseded music iterations, transcription intermediates and test excerpts; latest full and warm short arrangements retained"
+    },
+    {
+      "path": "AudioOutputs/晚熙_钢琴小提琴配乐/V5_连贯乐句版_20秒试听.mp3",
+      "bytes": 802480,
+      "reason": "Superseded music iterations, transcription intermediates and test excerpts; latest full and warm short arrangements retained"
+    },
+    {
+      "path": "AudioOutputs/晚熙_钢琴小提琴配乐/主旋律基频_v3.npz",
+      "bytes": 27985,
+      "reason": "Superseded music iterations, transcription intermediates and test excerpts; latest full and warm short arrangements retained"
+    },
+    {
+      "path": "AudioOutputs/晚熙_钢琴小提琴配乐/主旋律核对_v3.wav",
+      "bytes": 21168088,
+      "reason": "Superseded music iterations, transcription intermediates and test excerpts; latest full and warm short arrangements retained"
+    },
+    {
+      "path": "AudioOutputs/晚熙_钢琴小提琴配乐/主旋律音符_v3.json",
+      "bytes": 8681,
+      "reason": "Superseded music iterations, transcription intermediates and test excerpts; latest full and warm short arrangements retained"
+    },
+    {
+      "path": "AudioOutputs/晚熙_钢琴小提琴配乐/乐句律动版_v4_核对.json",
+      "bytes": 135248,
+      "reason": "Superseded music iterations, transcription intermediates and test excerpts; latest full and warm short arrangements retained"
+    },
+    {
+      "path": "AudioOutputs/晚熙_钢琴小提琴配乐/原曲与V3_同段对照.mp3",
+      "bytes": 994742,
+      "reason": "Superseded music iterations, transcription intermediates and test excerpts; latest full and warm short arrangements retained"
+    },
+    {
+      "path": "AudioOutputs/晚熙_钢琴小提琴配乐/原曲与V4_左右声道对照.mp3",
+      "bytes": 1051928,
+      "reason": "Superseded music iterations, transcription intermediates and test excerpts; latest full and warm short arrangements retained"
+    },
+    {
+      "path": "AudioOutputs/晚熙_钢琴小提琴配乐/原曲与V5_左右声道对照.mp3",
+      "bytes": 1040361,
+      "reason": "Superseded music iterations, transcription intermediates and test excerpts; latest full and warm short arrangements retained"
+    },
+    {
+      "path": "AudioOutputs/晚熙_钢琴小提琴配乐/原曲旋律版_v3_核对.json",
+      "bytes": 42998,
+      "reason": "Superseded music iterations, transcription intermediates and test excerpts; latest full and warm short arrangements retained"
+    },
+    {
+      "path": "AudioOutputs/晚熙_钢琴小提琴配乐/柔和版配器记录.json",
+      "bytes": 39344,
+      "reason": "Superseded music iterations, transcription intermediates and test excerpts; latest full and warm short arrangements retained"
+    },
+    {
+      "path": "AudioOutputs/晚熙_钢琴小提琴配乐/結び_晚熙配器试听_v1_60s.mid",
+      "bytes": 3454,
+      "reason": "Superseded music iterations, transcription intermediates and test excerpts; latest full and warm short arrangements retained"
+    },
+    {
+      "path": "AudioOutputs/晚熙_钢琴小提琴配乐/結び_晚熙配器试听_v1_60s.mp3",
+      "bytes": 2402219,
+      "reason": "Superseded music iterations, transcription intermediates and test excerpts; latest full and warm short arrangements retained"
+    },
+    {
+      "path": "AudioOutputs/晚熙_钢琴小提琴配乐/結び_晚熙配器试听_v1_60s.wav",
+      "bytes": 15876044,
+      "reason": "Superseded music iterations, transcription intermediates and test excerpts; latest full and warm short arrangements retained"
+    },
+    {
+      "path": "AudioOutputs/晚熙_钢琴小提琴配乐/結び_晚熙配器试听_v2_柔和版_60s.mid",
+      "bytes": 2365,
+      "reason": "Superseded music iterations, transcription intermediates and test excerpts; latest full and warm short arrangements retained"
+    },
+    {
+      "path": "AudioOutputs/晚熙_钢琴小提琴配乐/結び_晚熙配器试听_v2_柔和版_60s.mp3",
+      "bytes": 2402219,
+      "reason": "Superseded music iterations, transcription intermediates and test excerpts; latest full and warm short arrangements retained"
+    },
+    {
+      "path": "AudioOutputs/晚熙_钢琴小提琴配乐/結び_晚熙配器试听_v2_柔和版_60s.wav",
+      "bytes": 15876044,
+      "reason": "Superseded music iterations, transcription intermediates and test excerpts; latest full and warm short arrangements retained"
+    },
+    {
+      "path": "AudioOutputs/晚熙_钢琴小提琴配乐/結び_晚熙配器试听_v3_原曲旋律版_60s.mid",
+      "bytes": 2995,
+      "reason": "Superseded music iterations, transcription intermediates and test excerpts; latest full and warm short arrangements retained"
+    },
+    {
+      "path": "AudioOutputs/晚熙_钢琴小提琴配乐/結び_晚熙配器试听_v3_原曲旋律版_60s.mp3",
+      "bytes": 2402219,
+      "reason": "Superseded music iterations, transcription intermediates and test excerpts; latest full and warm short arrangements retained"
+    },
+    {
+      "path": "AudioOutputs/晚熙_钢琴小提琴配乐/結び_晚熙配器试听_v3_原曲旋律版_60s.wav",
+      "bytes": 15876044,
+      "reason": "Superseded music iterations, transcription intermediates and test excerpts; latest full and warm short arrangements retained"
+    },
+    {
+      "path": "AudioOutputs/晚熙_钢琴小提琴配乐/結び_晚熙配器试听_v4_乐句律动版_60s.mid",
+      "bytes": 7554,
+      "reason": "Superseded music iterations, transcription intermediates and test excerpts; latest full and warm short arrangements retained"
+    },
+    {
+      "path": "AudioOutputs/晚熙_钢琴小提琴配乐/結び_晚熙配器试听_v4_乐句律动版_60s.mp3",
+      "bytes": 2402219,
+      "reason": "Superseded music iterations, transcription intermediates and test excerpts; latest full and warm short arrangements retained"
+    },
+    {
+      "path": "AudioOutputs/晚熙_钢琴小提琴配乐/結び_晚熙配器试听_v4_乐句律动版_60s.wav",
+      "bytes": 15876044,
+      "reason": "Superseded music iterations, transcription intermediates and test excerpts; latest full and warm short arrangements retained"
+    },
+    {
+      "path": "AudioOutputs/晚熙_钢琴小提琴配乐/結び_晚熙配器试听_v4_韵律重构版_60s.mid",
+      "bytes": 3949,
+      "reason": "Superseded music iterations, transcription intermediates and test excerpts; latest full and warm short arrangements retained"
+    },
+    {
+      "path": "AudioOutputs/晚熙_钢琴小提琴配乐/結び_晚熙配器试听_v4_韵律重构版_60s.mp3",
+      "bytes": 2402219,
+      "reason": "Superseded music iterations, transcription intermediates and test excerpts; latest full and warm short arrangements retained"
+    },
+    {
+      "path": "AudioOutputs/晚熙_钢琴小提琴配乐/結び_晚熙配器试听_v4_韵律重构版_60s.wav",
+      "bytes": 15876044,
+      "reason": "Superseded music iterations, transcription intermediates and test excerpts; latest full and warm short arrangements retained"
+    },
+    {
+      "path": "AudioOutputs/晚熙_钢琴小提琴配乐/結び_晚熙配器试听_v5_连贯乐句版_60s.mp3",
+      "bytes": 2402219,
+      "reason": "Superseded music iterations, transcription intermediates and test excerpts; latest full and warm short arrangements retained"
+    },
+    {
+      "path": "AudioOutputs/晚熙_钢琴小提琴配乐/結び_晚熙配器试听_v5_连贯乐句版_60s.wav",
+      "bytes": 15876044,
+      "reason": "Superseded music iterations, transcription intermediates and test excerpts; latest full and warm short arrangements retained"
+    },
+    {
+      "path": "AudioOutputs/晚熙_钢琴小提琴配乐/试听文件核对.json",
+      "bytes": 269,
+      "reason": "Superseded music iterations, transcription intermediates and test excerpts; latest full and warm short arrangements retained"
+    },
+    {
+      "path": "AudioOutputs/晚熙_钢琴小提琴配乐/连贯乐句版_v5_核对.json",
+      "bytes": 43352,
+      "reason": "Superseded music iterations, transcription intermediates and test excerpts; latest full and warm short arrangements retained"
+    },
+    {
+      "path": "AudioOutputs/晚熙_钢琴小提琴配乐/配器音符与分段.json",
+      "bytes": 55588,
+      "reason": "Superseded music iterations, transcription intermediates and test excerpts; latest full and warm short arrangements retained"
+    },
+    {
+      "path": "AudioOutputs/晚熙_钢琴小提琴配乐/韵律重构版_v4_核对.json",
+      "bytes": 1559,
+      "reason": "Superseded music iterations, transcription intermediates and test excerpts; latest full and warm short arrangements retained"
+    },
+    {
+      "path": "AudioOutputs/結び_伴奏试听_30秒.mp3",
+      "bytes": 1202676,
+      "reason": "Excerpt redundant with retained complete reference"
+    },
+    {
+      "path": "宣传片_分镜_2026-11-14/V04_动效成片/frames",
+      "bytes": 237673928,
+      "reason": "Superseded trailer boards/render intermediates; latest V03 design and V04 render source/previews retained"
+    },
+    {
+      "path": "宣传片_分镜_2026-11-14/分析",
+      "bytes": 6732895,
+      "reason": "Superseded trailer boards/render intermediates; latest V03 design and V04 render source/previews retained"
+    },
+    {
+      "path": "宣传片_分镜_2026-11-14/分镜关键帧",
+      "bytes": 17862899,
+      "reason": "Superseded trailer boards/render intermediates; latest V03 design and V04 render source/previews retained"
+    },
+    {
+      "path": "宣传片_分镜_2026-11-14/图板",
+      "bytes": 10165863,
+      "reason": "Superseded trailer boards/render intermediates; latest V03 design and V04 render source/previews retained"
+    },
+    {
+      "path": "Axure/sample-parts",
+      "bytes": 202249,
+      "reason": "Superseded Axure export; latest editable blue edition and diagram source retained"
+    },
+    {
+      "path": "Axure/temp",
+      "bytes": 4096,
+      "reason": "Superseded Axure export; latest editable blue edition and diagram source retained"
+    },
+    {
+      "path": "Axure/交付/Axure导出截图",
+      "bytes": 3111891,
+      "reason": "Superseded Axure export; latest editable blue edition and diagram source retained"
+    },
+    {
+      "path": "Axure/交付/晚熙_Axure统一蓝色版.zip",
+      "bytes": 3026925,
+      "reason": "Superseded Axure export; latest editable blue edition and diagram source retained"
+    },
+    {
+      "path": "Axure/交付/晚熙九幕脑图.rp",
+      "bytes": 125235,
+      "reason": "Superseded Axure export; latest editable blue edition and diagram source retained"
+    },
+    {
+      "path": "Axure/交付/晚熙玩法流程图.rp",
+      "bytes": 240401,
+      "reason": "Superseded Axure export; latest editable blue edition and diagram source retained"
+    },
+    {
+      "path": "Axure/BuildAxure.exe",
+      "bytes": 21504,
+      "reason": "Obsolete Axure exploration/test output"
+    },
+    {
+      "path": "Axure/inspect-api.ps1",
+      "bytes": 951,
+      "reason": "Obsolete Axure exploration/test output"
+    },
+    {
+      "path": "Axure/inspect-model.ps1",
+      "bytes": 594,
+      "reason": "Obsolete Axure exploration/test output"
+    },
+    {
+      "path": "Axure/NativeBridge.exe",
+      "bytes": 14848,
+      "reason": "Obsolete Axure exploration/test output"
+    },
+    {
+      "path": "Axure/probe-load-native.ps1",
+      "bytes": 1510,
+      "reason": "Obsolete Axure exploration/test output"
+    },
+    {
+      "path": "Axure/probe-load-noservices.ps1",
+      "bytes": 1348,
+      "reason": "Obsolete Axure exploration/test output"
+    },
+    {
+      "path": "Axure/probe-load.ps1",
+      "bytes": 1198,
+      "reason": "Obsolete Axure exploration/test output"
+    },
+    {
+      "path": "Axure/原生测试.png",
+      "bytes": 5979,
+      "reason": "Obsolete Axure exploration/test output"
+    },
+    {
+      "path": "Axure/原生测试.rp",
+      "bytes": 50440,
+      "reason": "Obsolete Axure exploration/test output"
+    },
+    {
+      "path": "Axure/多页测试.rp",
+      "bytes": 56884,
+      "reason": "Obsolete Axure exploration/test output"
+    },
+    {
+      "path": "剧本/晚熙_七章版剧本_2026-11-03.docx",
+      "bytes": 46956,
+      "reason": "Superseded by confirmed script and latest nine-act design"
+    },
+    {
+      "path": "剧本/晚熙_七章版剧本_2026-11-03.md",
+      "bytes": 19342,
+      "reason": "Superseded by confirmed script and latest nine-act design"
+    },
+    {
+      "path": "剧本/晚熙_剧情选择问卷.html",
+      "bytes": 21090,
+      "reason": "Superseded by confirmed script and latest nine-act design"
+    }
+  ],
+  "total_bytes": 2504583971
+}

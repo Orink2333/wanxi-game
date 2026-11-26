@@ -1,0 +1,41 @@
+# Unity generated data
+**/[Ll]ibrary/
+**/[Tt]emp/
+**/[Oo]bj/
+**/[Ll]ogs/
+**/UserSettings/
+**/Builds/
+/GameDemo/Windows/
+/GameDemo/*.zip
+/GameDemo/Wanxi/NotebookFilmWork/
+# Reinstallable production runtimes and generated footage
+/Tools/GitHubCLI/
+**/__pycache__/
+**/node_modules/
+/Tools/Audio/packages/
+/Tools/Audio/transcribe_packages/
+/Tools/Audio/dml_packages/
+/Tools/Audio/instrument_packages/
+/Tools/Audio/models/
+/Trailer/**/frames/
+/Trailer/**/UnityEncode/Library/
+/.cache/
+# Local editor files and credentials
+.vs/
+.idea/
+*.sln
+*.csproj
+*.user
+*.tmp
+*.log
+.env
+.env.*
+*.pem
+*.pfx
+Thumbs.db
+.DS_Store
+# Cleanup executors are local maintenance, not development entry points
+/Maintenance/execute_cleanup.ps1
+/Maintenance/plan_cleanup.py
+
+/Maintenance/final_cleanup.ps1

@@ -1,0 +1,13 @@
+{
+  "source": "https://bigsoundbank.com/pencil-s0221.html",
+  "author": "Joseph SARDIN",
+  "license": "CC0",
+  "source_interval_seconds": [
+    7.15,
+    10.75
+  ],
+  "output_seconds": 3.6,
+  "sample_rate": 44100,
+  "peak": 0.7086870502935478,
+  "rms": 0.07101847733740341
+}

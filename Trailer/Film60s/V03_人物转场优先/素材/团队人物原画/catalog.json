@@ -1,0 +1,214 @@
+{
+  "entries": [
+    {
+      "id": "vase",
+      "texture": "vase",
+      "sourceWidth": 5016,
+      "sourceHeight": 5016,
+      "x": 413,
+      "y": 1216,
+      "w": 4258,
+      "h": 2622
+    },
+    {
+      "id": "shop",
+      "texture": "shop",
+      "sourceWidth": 5016,
+      "sourceHeight": 5016,
+      "x": 844,
+      "y": 1001,
+      "w": 3249,
+      "h": 3239
+    },
+    {
+      "id": "backs",
+      "texture": "backs",
+      "sourceWidth": 5016,
+      "sourceHeight": 5016,
+      "x": 981,
+      "y": 1441,
+      "w": 3190,
+      "h": 2044
+    },
+    {
+      "id": "clerk",
+      "texture": "clerk",
+      "sourceWidth": 5016,
+      "sourceHeight": 5016,
+      "x": 1549,
+      "y": 932,
+      "w": 1799,
+      "h": 2740
+    },
+    {
+      "id": "hug",
+      "texture": "hug",
+      "sourceWidth": 5016,
+      "sourceHeight": 5016,
+      "x": 1304,
+      "y": 1314,
+      "w": 2554,
+      "h": 2553
+    },
+    {
+      "id": "front",
+      "texture": "front",
+      "sourceWidth": 5016,
+      "sourceHeight": 5016,
+      "x": 305,
+      "y": 1324,
+      "w": 4229,
+      "h": 2661
+    },
+    {
+      "id": "walk",
+      "texture": "walk",
+      "sourceWidth": 5016,
+      "sourceHeight": 5016,
+      "x": 746,
+      "y": 805,
+      "w": 3151,
+      "h": 3043
+    },
+    {
+      "id": "detail",
+      "texture": "detail",
+      "sourceWidth": 5016,
+      "sourceHeight": 5016,
+      "x": 824,
+      "y": 1383,
+      "w": 3328,
+      "h": 1926
+    },
+    {
+      "id": "parts",
+      "texture": "parts",
+      "sourceWidth": 5016,
+      "sourceHeight": 5016,
+      "x": 560,
+      "y": 0,
+      "w": 3905,
+      "h": 5016
+    },
+    {
+      "id": "heart",
+      "texture": "heart",
+      "sourceWidth": 5016,
+      "sourceHeight": 5016,
+      "x": 2029,
+      "y": 2108,
+      "w": 927,
+      "h": 986
+    },
+    {
+      "id": "surprise",
+      "texture": "surprise",
+      "sourceWidth": 5016,
+      "sourceHeight": 5016,
+      "x": 2059,
+      "y": 1912,
+      "w": 1084,
+      "h": 1191
+    },
+    {
+      "id": "lin-bubble",
+      "texture": "lin-bubble",
+      "sourceWidth": 5016,
+      "sourceHeight": 5016,
+      "x": 1255,
+      "y": 1255,
+      "w": 2426,
+      "h": 2338
+    },
+    {
+      "id": "xia-bubble",
+      "texture": "xia-bubble",
+      "sourceWidth": 5016,
+      "sourceHeight": 5016,
+      "x": 1138,
+      "y": 1412,
+      "w": 2661,
+      "h": 2730
+    },
+    {
+      "id": "question",
+      "texture": "question",
+      "sourceWidth": 5016,
+      "sourceHeight": 5016,
+      "x": 1343,
+      "y": 1951,
+      "w": 2231,
+      "h": 986
+    },
+    {
+      "id": "back-left",
+      "texture": "backs",
+      "sourceWidth": 5016,
+      "sourceHeight": 5016,
+      "x": 980,
+      "y": 1430,
+      "w": 1560,
+      "h": 2080
+    },
+    {
+      "id": "back-right",
+      "texture": "backs",
+      "sourceWidth": 5016,
+      "sourceHeight": 5016,
+      "x": 2520,
+      "y": 1430,
+      "w": 1660,
+      "h": 2080
+    },
+    {
+      "id": "detail-frame",
+      "texture": "parts",
+      "sourceWidth": 5016,
+      "sourceHeight": 5016,
+      "x": 560,
+      "y": 0,
+      "w": 3905,
+      "h": 1690
+    },
+    {
+      "id": "clerk-hat",
+      "texture": "parts",
+      "sourceWidth": 5016,
+      "sourceHeight": 5016,
+      "x": 2050,
+      "y": 4450,
+      "w": 1430,
+      "h": 566
+    },
+    {
+      "id": "street",
+      "texture": "street",
+      "sourceWidth": 2172,
+      "sourceHeight": 724,
+      "x": 0,
+      "y": 0,
+      "w": 2172,
+      "h": 724
+    },
+    {
+      "id": "front-lin",
+      "texture": "front",
+      "sourceWidth": 5016,
+      "sourceHeight": 5016,
+      "x": 2650,
+      "y": 1324,
+      "w": 1890,
+      "h": 2661
+    },
+    {
+      "id": "front-xia",
+      "texture": "front",
+      "sourceWidth": 5016,
+      "sourceHeight": 5016,
+      "x": 305,
+      "y": 1324,
+      "w": 1880,
+      "h": 2661
+    }
+  ]
+}

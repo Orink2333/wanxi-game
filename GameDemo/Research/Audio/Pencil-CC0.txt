@@ -1,0 +1,9 @@
+Pencil #1 / sound 0221
+Author: Joseph SARDIN
+Source: https://bigsoundbank.com/pencil-s0221.html
+Original audio: https://bigsoundbank.com/UPLOAD/bwf-en/0221.wav
+License: CC0 (public domain equivalent), as stated on the source page.
+
+Used in Wanxi logo writing animation. A 3.6-second excerpt from 7.15-10.75s,
+DC removal, gentle soft limiting for audibility and short fades; no synthetic replacement.
+Original download and reproducible edit script are included in Research/Audio.

@@ -1,0 +1,20 @@
+{
+  "version": "0.13.0",
+  "engine": "Unity 2022.3.62f3c1",
+  "runtime": {
+    "1600x900": { "passed": true, "checks": 236 },
+    "1280x800": { "passed": true, "checks": 236 }
+  },
+  "assemblyCSharpSha256": "17E7459870DBE56FD59743A4AD87330794593D9CF1AB1E024D0553BA2947D5D8",
+  "protectedFilesChecked": 123,
+  "generatedAssetsCopiedUnchanged": 16,
+  "visualReview": [
+    "10-shot06-eight-flowers.png",
+    "10a-shelf-hover-meaning.png",
+    "11-inspection-alstroemeria.png",
+    "11-inspection-red-tulip.png",
+    "15-checkout-wrapped.png",
+    "16-leaving-held-bouquet.png",
+    "17-sofa-ending.png"
+  ]
+}

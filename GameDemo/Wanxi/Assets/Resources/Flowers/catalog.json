@@ -1,0 +1,8 @@
+{"flowers":[
+{"id":"rose","name":"玫瑰","meaning":"爱与浪漫","note":"有些心意，先让花替你说。","color":"CD7D70"},
+{"id":"tulip","name":"郁金香","meaning":"真挚的爱","note":"把一份温柔带回家。","color":"DBA3AC"},
+{"id":"sunflower","name":"向日葵","meaning":"喜悦与希望","note":"在餐桌上，留下一点阳光。","color":"D9B568"},
+{"id":"daisy","name":"雏菊","meaning":"纯真与喜悦","note":"普通的一天，也值得开心。","color":"CEC6A2"},
+{"id":"hydrangea","name":"绣球","meaning":"感谢与真心","note":"谢谢你，陪我挑这一束花。","color":"ABA9C8"},
+{"id":"forgetmenot","name":"勿忘我","meaning":"思念与回忆","note":"想把一起经过的日子记下来。","color":"94B6CB"}
+]}

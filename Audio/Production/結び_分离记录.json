@@ -1,0 +1,28 @@
+{
+  "input": "C:\\Users\\Administrator\\Downloads\\Ayumu Imazu - 結び.mp3",
+  "input_sha256": "50d5a28e529e8b210f8db2406261f88dd8422719b5464d99620e43617c3c2ae5",
+  "original_seconds": 206.99895833333332,
+  "output_seconds": 206.99897959183673,
+  "sample_rate": 44100,
+  "channels": 2,
+  "model": "UVR-MDX-NET-Inst_HQ_3.onnx",
+  "model_md5_uvr": "55657dd70583b0fedfba5f67df11d711",
+  "model_config": {
+    "compensate": 1.022,
+    "mdx_dim_f_set": 3072,
+    "mdx_dim_t_set": 8,
+    "mdx_n_fft_scale_set": 6144,
+    "primary_stem": "Instrumental"
+  },
+  "stft_roundtrip_max_error": 1.1175870895385742e-08,
+  "overlap": 0.5,
+  "polarity_ensemble": true,
+  "peak_before_gain": 1.3401023149490356,
+  "gain": 0.7312874465389381,
+  "elapsed_seconds": 44.66360831260681,
+  "outputs": [
+    "D:\\codex project\\晚熙游戏设计\\AudioOutputs\\Ayumu Imazu - 結び_伴奏.wav",
+    "D:\\codex project\\晚熙游戏设计\\AudioOutputs\\Ayumu Imazu - 結び_伴奏.mp3"
+  ],
+  "note": "AI separated instrumental; not an official instrumental master. No listening-based quality claim."
+}

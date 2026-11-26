@@ -1,0 +1,84 @@
+{
+  "items": [
+    {
+      "path": "GameDemo/Windows/Wanxi_Data/StreamingAssets/NotebookFilms",
+      "bytes": 4092191,
+      "reason": "Superseded film/analysis/test implementation or duplicate first-edition manifest"
+    },
+    {
+      "path": "Trailer/Film60s/scripts/compose_60s.py",
+      "bytes": 15359,
+      "reason": "Superseded film/analysis/test implementation or duplicate first-edition manifest"
+    },
+    {
+      "path": "Trailer/Film60s/scripts/compose_storyboard.py",
+      "bytes": 26492,
+      "reason": "Superseded film/analysis/test implementation or duplicate first-edition manifest"
+    },
+    {
+      "path": "Trailer/Film60s/scripts/analyze_music.py",
+      "bytes": 3159,
+      "reason": "Superseded film/analysis/test implementation or duplicate first-edition manifest"
+    },
+    {
+      "path": "Trailer/Film60s/scripts/inspect_sources.py",
+      "bytes": 1262,
+      "reason": "Superseded film/analysis/test implementation or duplicate first-edition manifest"
+    },
+    {
+      "path": "Trailer/Film60s/scripts/decode_music.ps1",
+      "bytes": 2468,
+      "reason": "Superseded film/analysis/test implementation or duplicate first-edition manifest"
+    },
+    {
+      "path": "Trailer/Film60s/分镜与剪辑说明.md",
+      "bytes": 8188,
+      "reason": "Superseded film/analysis/test implementation or duplicate first-edition manifest"
+    },
+    {
+      "path": "Trailer/Film60s/镜头清单.csv",
+      "bytes": 9223,
+      "reason": "Superseded film/analysis/test implementation or duplicate first-edition manifest"
+    },
+    {
+      "path": "Trailer/Film60s/镜头清单.json",
+      "bytes": 20980,
+      "reason": "Superseded film/analysis/test implementation or duplicate first-edition manifest"
+    },
+    {
+      "path": "Trailer/Film60s/交付核对.json",
+      "bytes": 359,
+      "reason": "Superseded film/analysis/test implementation or duplicate first-edition manifest"
+    },
+    {
+      "path": "Trailer/Film60s/素材来源与校验.json",
+      "bytes": 7466,
+      "reason": "Superseded film/analysis/test implementation or duplicate first-edition manifest"
+    },
+    {
+      "path": "Tools/Audio/check_flow_v5.py",
+      "bytes": 1018,
+      "reason": "Superseded film/analysis/test implementation or duplicate first-edition manifest"
+    },
+    {
+      "path": "Tools/Audio/extract_faithful_melody.py",
+      "bytes": 2880,
+      "reason": "Superseded film/analysis/test implementation or duplicate first-edition manifest"
+    },
+    {
+      "path": "Tools/Audio/transcribe_musubi.py",
+      "bytes": 1974,
+      "reason": "Superseded film/analysis/test implementation or duplicate first-edition manifest"
+    },
+    {
+      "path": "Tools/Audio/test_acceleration.py",
+      "bytes": 605,
+      "reason": "Superseded film/analysis/test implementation or duplicate first-edition manifest"
+    },
+    {
+      "path": "Tools/Audio/source_beats.npz",
+      "bytes": 1330,
+      "reason": "Superseded film/analysis/test implementation or duplicate first-edition manifest"
+    }
+  ]
+}

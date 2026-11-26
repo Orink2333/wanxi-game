@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1840" height="3150" viewBox="0 0 1840 3150" role="img" aria-label="01 主线总流程">
+<rect width="100%" height="100%" fill="#FAF8F3"/>
+<polyline points="925.0,270 925.0,330" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="925.0,330 930.0,318.0 920.0,318.0" fill="#788D94"/>
+<rect x="876.5" y="272.0" width="97.0" height="27" rx="5" fill="#FAF8F3"/>
+<text x="925.0" y="291.0" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16">开始 / 继续</text>
+<polyline points="925.0,430 925.0,520" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="925.0,520 930.0,508.0 920.0,508.0" fill="#788D94"/>
+<polyline points="925.0,660 925.0,725" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="925.0,725 930.0,713.0 920.0,713.0" fill="#788D94"/>
+<polyline points="925.0,865 925.0,930" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="925.0,930 930.0,918.0 920.0,918.0" fill="#788D94"/>
+<polyline points="925.0,1070 925.0,1135" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="925.0,1135 930.0,1123.0 920.0,1123.0" fill="#788D94"/>
+<polyline points="925.0,1275 925.0,1340" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="925.0,1340 930.0,1328.0 920.0,1328.0" fill="#788D94"/>
+<polyline points="925.0,1480 925.0,1545" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="925.0,1545 930.0,1533.0 920.0,1533.0" fill="#788D94"/>
+<polyline points="925.0,1685 925.0,1750" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="925.0,1750 930.0,1738.0 920.0,1738.0" fill="#788D94"/>
+<polyline points="925.0,1890 925.0,1955" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="925.0,1955 930.0,1943.0 920.0,1943.0" fill="#788D94"/>
+<polyline points="925.0,2095 925.0,2160" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="925.0,2160 930.0,2148.0 920.0,2148.0" fill="#788D94"/>
+<polyline points="925.0,2300 925.0,2390" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="925.0,2390 930.0,2378.0 920.0,2378.0" fill="#788D94"/>
+<polyline points="705,2467.5 550,2467 550,2590 550.0,2640" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="550.0,2640 555.0,2628.0 545.0,2628.0" fill="#788D94"/>
+<rect x="510.0" y="2554" width="80.0" height="27" rx="5" fill="#FAF8F3"/>
+<text x="550" y="2573" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16">继续了解</text>
+<polyline points="1145,2467.5 1300,2467 1300,2590 1300.0,2640" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="1300.0,2640 1305.0,2628.0 1295.0,2628.0" fill="#788D94"/>
+<rect x="1260.0" y="2554" width="80.0" height="27" rx="5" fill="#FAF8F3"/>
+<text x="1300" y="2573" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16">先做朋友</text>
+<polyline points="550.0,2756 550.0,2818.0 925.0,2818.0 925.0,2880" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="925.0,2880 930.0,2868.0 920.0,2868.0" fill="#788D94"/>
+<polyline points="1300.0,2756 1300.0,2818.0 925.0,2818.0 925.0,2880" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="925.0,2880 930.0,2868.0 920.0,2868.0" fill="#788D94"/>
+<polyline points="1200,795.0 1320,795.0" fill="none" stroke="#788D94" stroke-width="1.7" stroke-dasharray="7 5"/>
+<polyline points="1200,1000.0 1320,1000.0" fill="none" stroke="#788D94" stroke-width="1.7" stroke-dasharray="7 5"/>
+<polyline points="1200,1205.0 1320,1205.0" fill="none" stroke="#788D94" stroke-width="1.7" stroke-dasharray="7 5"/>
+<polyline points="1200,1820.0 1320,1820.0" fill="none" stroke="#788D94" stroke-width="1.7" stroke-dasharray="7 5"/>
+<polyline points="1200,2025.0 1320,2025.0" fill="none" stroke="#788D94" stroke-width="1.7" stroke-dasharray="7 5"/>
+<text x="77" y="68.52000000000001" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="32" font-weight="700">
+<tspan x="77" dy="0">晚熙｜从进入游戏到双结局</tspan>
+</text>
+<text x="79" y="125.98" text-anchor="start" fill="#627279" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400">
+<tspan x="79" dy="0">此图按首次顺序游玩展示；章节回看读取对应快照，不重触发关系事件。</tspan>
+</text>
+<rect x="650" y="180" width="550" height="90" rx="45.0" fill="#E5EDF1" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="925.0" y="231.84" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700">
+<tspan x="925.0" dy="0">进入游戏 / 主菜单</tspan>
+</text>
+<rect x="650" y="330" width="550" height="100" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="925.0" y="372.78" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="925.0" dy="0">章节选择</tspan>
+<tspan x="925.0" dy="28.12">选定章节后正式进入剧情</tspan>
+</text>
+<rect x="650" y="520" width="550" height="140" rx="16" fill="#E5EDF1" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="925.0" y="582.02" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700">
+<tspan x="925.0" dy="0">第一幕 · 林晚独自生活</tspan>
+<tspan x="925.0" dy="31.08">整理画桌，主动收起画稿</tspan>
+</text>
+<rect x="650" y="725" width="550" height="140" rx="16" fill="#E5EDF1" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="925.0" y="787.02" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700">
+<tspan x="925.0" dy="0">第二幕 · 相遇</tspan>
+<tspan x="925.0" dy="31.08">开箱、递回画笔盒、握手与回应</tspan>
+</text>
+<rect x="650" y="930" width="550" height="140" rx="16" fill="#F5E6DA" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="925.0" y="992.02" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700">
+<tspan x="925.0" dy="0">第三幕 · 升温</tspan>
+<tspan x="925.0" dy="31.08">浏览八种花 → 确认 → 编排包装</tspan>
+</text>
+<rect x="650" y="1135" width="550" height="140" rx="16" fill="#F5E6DA" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="925.0" y="1197.02" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700">
+<tspan x="925.0" dy="0">第四幕 · 相恋</tspan>
+<tspan x="925.0" dy="31.08">表达回应，双方明确确认关系</tspan>
+</text>
+<rect x="650" y="1340" width="550" height="140" rx="16" fill="#E8EFE5" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="925.0" y="1402.02" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700">
+<tspan x="925.0" dy="0">第五幕 · 甜蜜日常</tspan>
+<tspan x="925.0" dy="31.08">一起备餐，安排共同与独处时间</tspan>
+</text>
+<rect x="650" y="1545" width="550" height="140" rx="16" fill="#ECE7F3" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="925.0" y="1607.02" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700">
+<tspan x="925.0" dy="0">第六幕 · 矛盾</tspan>
+<tspan x="925.0" dy="31.08">发现日程冲突，选择具体调整</tspan>
+</text>
+<rect x="650" y="1750" width="550" height="140" rx="16" fill="#ECE7F3" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="925.0" y="1812.02" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700">
+<tspan x="925.0" dy="0">第七幕 · 争吵</tspan>
+<tspan x="925.0" dy="31.08">表达需求，暂停争论，暂时分开</tspan>
+</text>
+<rect x="650" y="1955" width="550" height="140" rx="16" fill="#E8EFE5" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="925.0" y="2017.02" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700">
+<tspan x="925.0" dy="0">第八幕 · 独自成长</tspan>
+<tspan x="925.0" dy="31.08">完成作品、布展、决定是否邀请</tspan>
+</text>
+<rect x="650" y="2160" width="550" height="140" rx="16" fill="#F5E6DA" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="925.0" y="2222.02" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700">
+<tspan x="925.0" dy="0">第九幕 · 重逢</tspan>
+<tspan x="925.0" dy="31.08">重看彼此的生活，决定未来关系</tspan>
+</text>
+<polygon points="925.0,2390 1145,2467.5 925.0,2545 705,2467.5" fill="#FFF5D9" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="925.0" y="2474.34" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700">
+<tspan x="925.0" dy="0">明确选择未来关系</tspan>
+</text>
+<rect x="260" y="2640" width="580" height="116" rx="48" fill="#F5E6DA" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="550.0" y="2690.78" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700">
+<tspan x="550.0" dy="0">结局 A · 继续了解</tspan>
+<tspan x="550.0" dy="28.12">relationship = reconnect</tspan>
+</text>
+<rect x="1010" y="2640" width="580" height="116" rx="48" fill="#E8EFE5" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="1300.0" y="2690.78" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700">
+<tspan x="1300.0" dy="0">结局 B · 先做朋友</tspan>
+<tspan x="1300.0" dy="28.12">relationship = friends</tspan>
+</text>
+<rect x="650" y="2880" width="550" height="116" rx="16" fill="#E5EDF1" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="925.0" y="2930.78" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="925.0" dy="0">留言册收束 → 保存结局 → 返回章节选择</tspan>
+<tspan x="925.0" dy="28.12">两个结局均完整，无胜负评级</tspan>
+</text>
+<rect x="70" y="190" width="460" height="210" rx="16" fill="#FFF5D9" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="87" y="257.8" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400">
+<tspan x="87" dy="0">已确认的配乐规则</tspan>
+<tspan x="87" dy="29.6">章节选择前：第一段循环</tspan>
+<tspan x="87" dy="29.6">正式进入剧情：第二段播放一次</tspan>
+<tspan x="87" dy="29.6">九幕音乐递进另属后续制作</tspan>
+</text>
+<rect x="1320" y="735" width="440" height="120" rx="16" fill="#FFF5D9" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="1337" y="787.4" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400">
+<tspan x="1337" dy="0">两种回应都继续主线</tspan>
+<tspan x="1337" dy="29.6">只记录明确的好感前置。</tspan>
+</text>
+<rect x="1320" y="940" width="440" height="120" rx="16" fill="#FFF5D9" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="1337" y="992.4" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400">
+<tspan x="1337" dy="0">夏熙的花在本幕进入时锁定；</tspan>
+<tspan x="1337" dy="29.6">林晚当前选花不会反向修改它。</tspan>
+</text>
+<rect x="1320" y="1145" width="440" height="120" rx="16" fill="#FFF5D9" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="1337" y="1197.4" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400">
+<tspan x="1337" dy="0">买花不自动成为恋人；</tspan>
+<tspan x="1337" dy="29.6">在第四幕由双方明确确认。</tspan>
+</text>
+<rect x="1320" y="1760" width="440" height="120" rx="16" fill="#FFF5D9" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="1337" y="1812.4" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400">
+<tspan x="1337" dy="0">分开是共同主线事件，</tspan>
+<tspan x="1337" dy="29.6">不根据操作失误累积惩罚。</tspan>
+</text>
+<rect x="1320" y="1965" width="440" height="120" rx="16" fill="#FFF5D9" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="1337" y="2017.4" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400">
+<tspan x="1337" dy="0">寄出 / 保留邀请都能重逢；</tspan>
+<tspan x="1337" dy="29.6">仅改变夏熙得知展览的方式。</tspan>
+</text>
+<text x="79" y="3113.4" text-anchor="start" fill="#627279" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15" font-weight="400">
+<tspan x="79" dy="0">晚熙 · 玩法设计讨论稿  |  2026-11-13  |  所有框、文字、连线均可编辑</tspan>
+</text></svg>

@@ -1,0 +1,10 @@
+{
+  "baseline": "Wanxi-StudioLife-0.14-UnityProject.zip",
+  "protected_files": 183,
+  "changed": [],
+  "exact_team_title": true,
+  "intentional_changes": [
+    "first-act title and interactions",
+    "live notebook motion replacing old video player"
+  ]
+}

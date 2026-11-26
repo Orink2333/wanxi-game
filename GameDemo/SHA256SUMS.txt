@@ -1,0 +1,2 @@
+f019d71d7c66ae730b906df02c93cd0cd3b325e60444c76c51939ecb98099f63  Wanxi-PhotoOriginals-0.23-Windows.zip
+242e5e34a285a60db362f9f7fe8367cc4f94b5194a5eae2371c7e0030a6eb2d2  Wanxi-PhotoOriginals-0.23-UnityProject.zip

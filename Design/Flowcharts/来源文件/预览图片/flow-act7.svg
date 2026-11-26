@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="2103" viewBox="0 0 2000 2103" role="img" aria-label="09 第七幕 · 争吵">
+<rect width="100%" height="100%" fill="#FAF8F3"/>
+<polyline points="1010.0,268 1010.0,340" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="1010.0,340 1015.0,328.0 1005.0,328.0" fill="#788D94"/>
+<polyline points="1010.0,456 1010.0,528" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="1010.0,528 1015.0,516.0 1005.0,516.0" fill="#788D94"/>
+<polyline points="1010.0,644 1010.0,716" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="1010.0,716 1015.0,704.0 1005.0,704.0" fill="#788D94"/>
+<polyline points="1010.0,832 1010.0,904" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="1010.0,904 1015.0,892.0 1005.0,892.0" fill="#788D94"/>
+<polyline points="765,974.0 470,974.0 470,1094 470.0,1126" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="470.0,1126 475.0,1114.0 465.0,1114.0" fill="#788D94"/>
+<rect x="446.0" y="1060" width="48.0" height="27" rx="5" fill="#FAF8F3"/>
+<text x="470" y="1079" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16">倾听</text>
+<polyline points="1255,974.0 1530,974.0 1530,1094 1530.0,1126" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="1530.0,1126 1535.0,1114.0 1525.0,1114.0" fill="#788D94"/>
+<rect x="1490.0" y="1060" width="80.0" height="27" rx="5" fill="#FAF8F3"/>
+<text x="1530" y="1079" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16">说明需求</text>
+<polyline points="470.0,1218 470.0,1270.5 1010.0,1270.5 1010.0,1323" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="1010.0,1323 1015.0,1311.0 1005.0,1311.0" fill="#788D94"/>
+<polyline points="1530.0,1218 1530.0,1270.5 1010.0,1270.5 1010.0,1323" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="1010.0,1323 1015.0,1311.0 1005.0,1311.0" fill="#788D94"/>
+<polyline points="1010.0,1439 1010.0,1511" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="1010.0,1511 1015.0,1499.0 1005.0,1499.0" fill="#788D94"/>
+<polyline points="1010.0,1627 1010.0,1699" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="1010.0,1699 1015.0,1687.0 1005.0,1687.0" fill="#788D94"/>
+<polyline points="1010.0,1815 1010.0,1887" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polygon points="1010.0,1887 1015.0,1875.0 1005.0,1875.0" fill="#788D94"/>
+<text x="77" y="68.52000000000001" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="32" font-weight="700">
+<tspan x="77" dy="0">晚熙｜第七幕 · 争吵流程</tspan>
+</text>
+<text x="79" y="125.98" text-anchor="start" fill="#627279" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400">
+<tspan x="79" dy="0">箭头表示完成当前动作后主动继续；可回看已完成镜头。通用操作判断见第 02 页。</tspan>
+</text>
+<rect x="650" y="180" width="720" height="88" rx="44.0" fill="#ECE7F3" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="1010.0" y="216.78" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700">
+<tspan x="1010.0" dy="0">进入第七幕</tspan>
+<tspan x="1010.0" dy="28.12">情绪升高 / 说清边界 / 暂时分开</tspan>
+</text>
+<rect x="1440" y="180" width="490" height="116" rx="16" fill="#FFF5D9" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="1457" y="216.72" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="1457" dy="0">本幕完成后保存</tspan>
+<tspan x="1457" dy="28.12">relationship=apart</tspan>
+<tspan x="1457" dy="28.12">boundaryNeed</tspan>
+</text>
+<rect x="650" y="340" width="720" height="116" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="1010.0" y="376.71999999999997" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="1010.0" dy="0">A07-S01 · 房间里两张椅子拉开距离</tspan>
+<tspan x="1010.0" dy="28.12">操作：滚轮进入</tspan>
+<tspan x="1010.0" dy="28.12">完成条件：人物留出空间，画面不抖动闪烁</tspan>
+</text>
+<rect x="650" y="528" width="720" height="116" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="1010.0" y="564.72" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="1010.0" dy="0">A07-S02 · 双方尝试说明发生的事</tspan>
+<tspan x="1010.0" dy="28.12">操作：点击查看各自感受卡</tspan>
+<tspan x="1010.0" dy="28.12">完成条件：不要求选一个被判定正确的人</tspan>
+</text>
+<rect x="650" y="716" width="720" height="116" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="1010.0" y="752.72" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="1010.0" dy="0">A07-S03 · 选择一次倾听或说明需求</tspan>
+<tspan x="1010.0" dy="28.12">操作：查看两种表达方式，再做明确选择</tspan>
+<tspan x="1010.0" dy="28.12">完成条件：完整观看一次反馈，不靠快速点击累计优势</tspan>
+</text>
+<polygon points="1010.0,904 1255,974.0 1010.0,1044 765,974.0" fill="#FFF5D9" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="1010.0" y="980.84" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="1010.0" dy="0">此刻如何表达？</tspan>
+</text>
+<rect x="130" y="1126" width="680" height="92" rx="16" fill="#E5EDF1" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="470.0" y="1164.4" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400">
+<tspan x="470.0" dy="0">先倾听对方</tspan>
+<tspan x="470.0" dy="29.6">记录听到的需要</tspan>
+</text>
+<rect x="1190" y="1126" width="680" height="92" rx="16" fill="#F5E6DA" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="1530.0" y="1164.4" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400">
+<tspan x="1530.0" dy="0">说明自己的需要</tspan>
+<tspan x="1530.0" dy="29.6">记录个人边界</tspan>
+</text>
+<rect x="650" y="1323" width="720" height="116" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="1010.0" y="1359.72" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="1010.0" dy="0">A07-S04 · 其中一人提出暂停</tspan>
+<tspan x="1010.0" dy="28.12">操作：点击暂停谈话的明确回应</tspan>
+<tspan x="1010.0" dy="28.12">完成条件：情绪退下来后才进入整理阶段</tspan>
+</text>
+<rect x="650" y="1511" width="720" height="116" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="1010.0" y="1547.72" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="1010.0" dy="0">A07-S05 · 分开整理画本与钥匙</tspan>
+<tspan x="1010.0" dy="28.12">操作：把各自物件放入对应盒子</tspan>
+<tspan x="1010.0" dy="28.12">完成条件：点选替代拖动；允许撤回检查</tspan>
+</text>
+<rect x="70" y="1511" width="450" height="112" rx="16" fill="#FFF5D9" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="87" y="1546.84" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400">
+<tspan x="87" dy="0">物件整理可撤回</tspan>
+<tspan x="87" dy="26.64">点选归位或拖动均可；放错回原位。</tspan>
+<tspan x="87" dy="26.64">不把分开表现为输赢判定。</tspan>
+</text>
+<rect x="650" y="1699" width="720" height="116" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="1010.0" y="1735.72" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="1010.0" dy="0">A07-S06 · 门口最后一次停顿</tspan>
+<tspan x="1010.0" dy="28.12">操作：点击确认暂时分开</tspan>
+<tspan x="1010.0" dy="28.12">完成条件：记录边界与状态，不播放胜负结算</tspan>
+</text>
+<rect x="650" y="1887" width="720" height="84" rx="42.0" fill="#E8EFE5" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="1010.0" y="1935.8400000000001" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700">
+<tspan x="1010.0" dy="0">保存本幕 → 进入第八幕</tspan>
+</text>
+<text x="79" y="2066.4" text-anchor="start" fill="#627279" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15" font-weight="400">
+<tspan x="79" dy="0">晚熙 · 玩法设计讨论稿  |  2026-11-13  |  所有框、文字、连线均可编辑</tspan>
+</text></svg>

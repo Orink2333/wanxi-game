@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1940" height="2460" viewBox="0 0 1940 2460" role="img" aria-label="03 第四至六幕">
+<rect width="100%" height="100%" fill="#FAF8F3"/>
+<polyline points="380,496.0 440.0,496.0 440.0,247.0 500,247.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="380,496.0 440.0,496.0 440.0,379.0 500,379.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="380,496.0 440.0,496.0 440.0,511.0 500,511.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="380,496.0 440.0,496.0 440.0,643.0 500,643.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="380,496.0 440.0,496.0 440.0,775.0 500,775.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="380,1216.0 440.0,1216.0 440.0,967.0 500,967.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="380,1216.0 440.0,1216.0 440.0,1099.0 500,1099.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="380,1216.0 440.0,1216.0 440.0,1231.0 500,1231.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="380,1216.0 440.0,1216.0 440.0,1363.0 500,1363.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="380,1216.0 440.0,1216.0 440.0,1495.0 500,1495.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="380,1936.0 440.0,1936.0 440.0,1687.0 500,1687.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="380,1936.0 440.0,1936.0 440.0,1819.0 500,1819.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="380,1936.0 440.0,1936.0 440.0,1951.0 500,1951.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="380,1936.0 440.0,1936.0 440.0,2083.0 500,2083.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="380,1936.0 440.0,1936.0 440.0,2215.0 500,2215.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<text x="77" y="68.52000000000001" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="32" font-weight="700">
+<tspan x="77" dy="0">晚熙｜第四至六幕制作脑图</tspan>
+</text>
+<text x="79" y="125.98" text-anchor="start" fill="#627279" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400">
+<tspan x="79" dy="0">从事件、交互、分镜、美术和状态五个角度展开；动作细节与判断回路见流程图。</tspan>
+</text>
+<rect x="60" y="436" width="320" height="120" rx="16" fill="#F5E6DA" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="220.0" y="504.64" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700">
+<tspan x="220.0" dy="0">第四幕 · 相恋</tspan>
+</text>
+<rect x="500" y="190" width="1370" height="114" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="517" y="225.72" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="517" dy="0">事件与情绪</tspan>
+<tspan x="517" dy="28.12">两人在黄昏天台交换一张画着空椅子的明信片，并明确表达愿意开始交往。</tspan>
+<tspan x="517" dy="28.12">目标：关系确认由双方明确表达完成；前三幕的物件选择只改变细节。</tspan>
+</text>
+<rect x="500" y="322" width="1370" height="114" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="517" y="357.71999999999997" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="517" dy="0">玩家交互与出口</tspan>
+<tspan x="517" dy="28.12">查看明信片，选择回应方式，主动靠近并确认一次牵手。</tspan>
+<tspan x="517" dy="28.12">过关：双方表达清楚且玩家点击确认继续。</tspan>
+</text>
+<rect x="500" y="454" width="1370" height="114" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="517" y="489.71999999999997" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="517" dy="0">小节与分镜</tspan>
+<tspan x="517" dy="28.12">读懂邀请 → 表达回应 → 共同确认</tspan>
+<tspan x="517" dy="28.12">A04-S01 至 A04-S06，共 6 镜；每镜一个主要动作。</tspan>
+</text>
+<rect x="500" y="586" width="1370" height="114" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="517" y="621.72" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="517" dy="0">美术与分层</tspan>
+<tspan x="517" dy="28.12">黄昏屋顶、靠近人物、明信片、信封、照片、牵手手部</tspan>
+<tspan x="517" dy="28.12">背景、人物、近景道具独立分层；拖动道具有透明底和锚点。</tspan>
+</text>
+<rect x="500" y="718" width="1370" height="114" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="517" y="753.72" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="517" dy="0">记录与音乐</tspan>
+<tspan x="517" dy="28.12">存档：relationship=dating；postcardVariant</tspan>
+<tspan x="517" dy="28.12">音乐建议：A / B 等待交互时循环，C 收束一次；新编曲尚未制作。</tspan>
+</text>
+<rect x="60" y="1156" width="320" height="120" rx="16" fill="#E8EFE5" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="220.0" y="1224.64" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700">
+<tspan x="220.0" dy="0">第五幕 · 甜蜜日常</tspan>
+</text>
+<rect x="500" y="910" width="1370" height="114" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="517" y="945.72" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="517" dy="0">事件与情绪</tspan>
+<tspan x="517" dy="28.12">两人逐渐共享早餐、桌面与一周安排，也保留彼此的个人习惯。</tspan>
+<tspan x="517" dy="28.12">目标：共享空间不要求把个人物件全部让给对方。</tspan>
+</text>
+<rect x="500" y="1042" width="1370" height="114" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="517" y="1077.72" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="517" dy="0">玩家交互与出口</tspan>
+<tspan x="517" dy="28.12">摆放餐具、依次完成备餐动作，在日历上挑一个共同空闲时段。</tspan>
+<tspan x="517" dy="28.12">过关：早餐摆好且共同活动被双方确认。</tspan>
+</text>
+<rect x="500" y="1174" width="1370" height="114" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="517" y="1209.72" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="517" dy="0">小节与分镜</tspan>
+<tspan x="517" dy="28.12">一起准备 → 交换照顾 → 安排一周</tspan>
+<tspan x="517" dy="28.12">A05-S01 至 A05-S06，共 6 镜；每镜一个主要动作。</tspan>
+</text>
+<rect x="500" y="1306" width="1370" height="114" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="517" y="1341.72" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="517" dy="0">美术与分层</tspan>
+<tspan x="517" dy="28.12">共同厨房、日常人物、餐具、食物、茶杯、周计划卡</tspan>
+<tspan x="517" dy="28.12">背景、人物、近景道具独立分层；拖动道具有透明底和锚点。</tspan>
+</text>
+<rect x="500" y="1438" width="1370" height="114" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="517" y="1473.72" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="517" dy="0">记录与音乐</tspan>
+<tspan x="517" dy="28.12">存档：sharedPlan；homeLayout</tspan>
+<tspan x="517" dy="28.12">音乐建议：A / B 等待交互时循环，C 收束一次；新编曲尚未制作。</tspan>
+</text>
+<rect x="60" y="1876" width="320" height="120" rx="16" fill="#ECE7F3" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="220.0" y="1944.64" text-anchor="middle" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700">
+<tspan x="220.0" dy="0">第六幕 · 矛盾</tspan>
+</text>
+<rect x="500" y="1630" width="1370" height="114" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="517" y="1665.72" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="517" dy="0">事件与情绪</tspan>
+<tspan x="517" dy="28.12">创作截稿与约好的见面撞在一起，双方开始发现彼此的节奏并不总能同步。</tspan>
+<tspan x="517" dy="28.12">目标：矛盾来自具体需求冲突，不把某一个人写成单方面的坏人。</tspan>
+</text>
+<rect x="500" y="1762" width="1370" height="114" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="517" y="1797.72" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="517" dy="0">玩家交互与出口</tspan>
+<tspan x="517" dy="28.12">排列日程卡，识别冲突，明确调整一个可移动安排，再查看未说出口的感受。</tspan>
+<tspan x="517" dy="28.12">过关：玩家说明调整了什么，并主动确认本次沟通暂未解决全部感受。</tspan>
+</text>
+<rect x="500" y="1894" width="1370" height="114" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="517" y="1929.72" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="517" dy="0">小节与分镜</tspan>
+<tspan x="517" dy="28.12">发现冲突 → 尝试调整 → 留下未解之处</tspan>
+<tspan x="517" dy="28.12">A06-S01 至 A06-S06，共 6 镜；每镜一个主要动作。</tspan>
+</text>
+<rect x="500" y="2026" width="1370" height="114" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="517" y="2061.72" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="517" dy="0">美术与分层</tspan>
+<tspan x="517" dy="28.12">雨夜工作室、疲惫人物、两张日程卡、需求图标、凉茶</tspan>
+<tspan x="517" dy="28.12">背景、人物、近景道具独立分层；拖动道具有透明底和锚点。</tspan>
+</text>
+<rect x="500" y="2158" width="1370" height="114" rx="16" fill="#FFFFFF" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="517" y="2193.7200000000003" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400">
+<tspan x="517" dy="0">记录与音乐</tspan>
+<tspan x="517" dy="28.12">存档：scheduleChoice；unspokenNeed</tspan>
+<tspan x="517" dy="28.12">音乐建议：A / B 等待交互时循环，C 收束一次；新编曲尚未制作。</tspan>
+</text>
+<text x="79" y="2423.4" text-anchor="start" fill="#627279" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15" font-weight="400">
+<tspan x="79" dy="0">晚熙 · 玩法设计讨论稿  |  2026-11-13  |  所有框、文字、连线均可编辑</tspan>
+</text></svg>

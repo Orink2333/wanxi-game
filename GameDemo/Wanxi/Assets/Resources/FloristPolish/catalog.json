@@ -1,0 +1,244 @@
+{
+  "entries": [
+    {
+      "id": "flower-red-tulip",
+      "width": 1086,
+      "height": 1448,
+      "x": 178,
+      "y": 98,
+      "w": 721,
+      "h": 1244,
+      "crop": true
+    },
+    {
+      "id": "flower-campanula",
+      "width": 1086,
+      "height": 1448,
+      "x": 146,
+      "y": 102,
+      "w": 791,
+      "h": 1265,
+      "crop": true
+    },
+    {
+      "id": "shelf-plank",
+      "width": 2172,
+      "height": 724,
+      "x": 70,
+      "y": 260,
+      "w": 2034,
+      "h": 247,
+      "crop": true
+    },
+    {
+      "id": "wrapping-papers",
+      "width": 1536,
+      "height": 1024,
+      "x": 52,
+      "y": 79,
+      "w": 1432,
+      "h": 887,
+      "crop": false
+    },
+    {
+      "id": "paper-back-0",
+      "width": 1536,
+      "height": 1024,
+      "x": 52,
+      "y": 79,
+      "w": 451,
+      "h": 341,
+      "crop": true
+    },
+    {
+      "id": "paper-back-1",
+      "width": 1536,
+      "height": 1024,
+      "x": 534,
+      "y": 79,
+      "w": 460,
+      "h": 341,
+      "crop": true
+    },
+    {
+      "id": "paper-back-2",
+      "width": 1536,
+      "height": 1024,
+      "x": 1029,
+      "y": 79,
+      "w": 455,
+      "h": 340,
+      "crop": true
+    },
+    {
+      "id": "paper-front-0",
+      "width": 1536,
+      "height": 1024,
+      "x": 107,
+      "y": 507,
+      "w": 327,
+      "h": 459,
+      "crop": true
+    },
+    {
+      "id": "paper-front-1",
+      "width": 1536,
+      "height": 1024,
+      "x": 597,
+      "y": 505,
+      "w": 328,
+      "h": 458,
+      "crop": true
+    },
+    {
+      "id": "paper-front-2",
+      "width": 1536,
+      "height": 1024,
+      "x": 1095,
+      "y": 505,
+      "w": 344,
+      "h": 460,
+      "crop": true
+    },
+    {
+      "id": "flower-freesia",
+      "width": 1086,
+      "height": 1448,
+      "x": 127,
+      "y": 73,
+      "w": 850,
+      "h": 1328,
+      "crop": true
+    },
+    {
+      "id": "flower-orange-rose",
+      "width": 1086,
+      "height": 1448,
+      "x": 159,
+      "y": 122,
+      "w": 744,
+      "h": 1243,
+      "crop": true
+    },
+    {
+      "id": "flower-red-rose",
+      "width": 1086,
+      "height": 1448,
+      "x": 170,
+      "y": 131,
+      "w": 752,
+      "h": 1213,
+      "crop": true
+    },
+    {
+      "id": "flower-lisianthus",
+      "width": 1086,
+      "height": 1448,
+      "x": 142,
+      "y": 129,
+      "w": 803,
+      "h": 1230,
+      "crop": true
+    },
+    {
+      "id": "flower-alstroemeria",
+      "width": 1086,
+      "height": 1448,
+      "x": 141,
+      "y": 169,
+      "w": 807,
+      "h": 1223,
+      "crop": true
+    },
+    {
+      "id": "flower-ranunculus",
+      "width": 1086,
+      "height": 1448,
+      "x": 102,
+      "y": 76,
+      "w": 881,
+      "h": 1309,
+      "crop": true
+    },
+    {
+      "id": "flower-bucket",
+      "width": 1610,
+      "height": 977,
+      "x": 153,
+      "y": 197,
+      "w": 1299,
+      "h": 579,
+      "crop": true
+    },
+    {
+      "id": "option-card",
+      "width": 1254,
+      "height": 1254,
+      "x": 194,
+      "y": 158,
+      "w": 864,
+      "h": 933,
+      "crop": true
+    },
+    {
+      "id": "label-card",
+      "width": 2172,
+      "height": 724,
+      "x": 125,
+      "y": 113,
+      "w": 1912,
+      "h": 492,
+      "crop": true
+    },
+    {
+      "id": "packing-mat",
+      "width": 1448,
+      "height": 1086,
+      "x": 45,
+      "y": 87,
+      "w": 1359,
+      "h": 932,
+      "crop": true
+    },
+    {
+      "id": "foliage",
+      "width": 1086,
+      "height": 1448,
+      "x": 238,
+      "y": 113,
+      "w": 573,
+      "h": 1269,
+      "crop": true
+    },
+    {
+      "id": "filler",
+      "width": 1086,
+      "height": 1448,
+      "x": 123,
+      "y": 119,
+      "w": 849,
+      "h": 1251,
+      "crop": true
+    },
+    {
+      "id": "statice",
+      "width": 1086,
+      "height": 1448,
+      "x": 173,
+      "y": 70,
+      "w": 731,
+      "h": 1326,
+      "crop": true
+    },
+    {
+      "id": "bow",
+      "width": 1774,
+      "height": 887,
+      "x": 146,
+      "y": 101,
+      "w": 1479,
+      "h": 701,
+      "crop": true
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "entries": [
+    {
+      "id": "flower-campanula",
+      "width": 1024,
+      "height": 1536,
+      "x": 188,
+      "y": 164,
+      "w": 674,
+      "h": 1222,
+      "crop": true
+    },
+    {
+      "id": "flower-freesia",
+      "width": 1024,
+      "height": 1536,
+      "x": 110,
+      "y": 176,
+      "w": 804,
+      "h": 1188,
+      "crop": true
+    },
+    {
+      "id": "flower-orange-rose",
+      "width": 1024,
+      "height": 1536,
+      "x": 178,
+      "y": 116,
+      "w": 635,
+      "h": 1333,
+      "crop": true
+    },
+    {
+      "id": "flower-red-rose",
+      "width": 1024,
+      "height": 1536,
+      "x": 143,
+      "y": 116,
+      "w": 738,
+      "h": 1338,
+      "crop": true
+    },
+    {
+      "id": "flower-lisianthus",
+      "width": 1024,
+      "height": 1536,
+      "x": 94,
+      "y": 132,
+      "w": 792,
+      "h": 1295,
+      "crop": true
+    },
+    {
+      "id": "flower-alstroemeria",
+      "width": 1024,
+      "height": 1536,
+      "x": 131,
+      "y": 97,
+      "w": 715,
+      "h": 1376,
+      "crop": true
+    },
+    {
+      "id": "flower-ranunculus",
+      "width": 1024,
+      "height": 1536,
+      "x": 182,
+      "y": 121,
+      "w": 640,
+      "h": 1355,
+      "crop": true
+    },
+    {
+      "id": "flower-red-tulip",
+      "width": 1024,
+      "height": 1536,
+      "x": 200,
+      "y": 161,
+      "w": 615,
+      "h": 1261,
+      "crop": true
+    },
+    {
+      "id": "card-campanula",
+      "width": 1254,
+      "height": 1254,
+      "x": 0,
+      "y": 0,
+      "w": 1254,
+      "h": 1254,
+      "crop": false
+    },
+    {
+      "id": "card-freesia",
+      "width": 1254,
+      "height": 1254,
+      "x": 0,
+      "y": 0,
+      "w": 1254,
+      "h": 1254,
+      "crop": false
+    },
+    {
+      "id": "card-orange-rose",
+      "width": 1254,
+      "height": 1254,
+      "x": 0,
+      "y": 0,
+      "w": 1254,
+      "h": 1254,
+      "crop": false
+    },
+    {
+      "id": "card-red-rose",
+      "width": 1254,
+      "height": 1254,
+      "x": 0,
+      "y": 0,
+      "w": 1254,
+      "h": 1254,
+      "crop": false
+    },
+    {
+      "id": "card-lisianthus",
+      "width": 1254,
+      "height": 1254,
+      "x": 0,
+      "y": 0,
+      "w": 1254,
+      "h": 1254,
+      "crop": false
+    },
+    {
+      "id": "card-alstroemeria",
+      "width": 1254,
+      "height": 1254,
+      "x": 0,
+      "y": 0,
+      "w": 1254,
+      "h": 1254,
+      "crop": false
+    },
+    {
+      "id": "card-ranunculus",
+      "width": 1254,
+      "height": 1254,
+      "x": 0,
+      "y": 0,
+      "w": 1254,
+      "h": 1254,
+      "crop": false
+    },
+    {
+      "id": "card-red-tulip",
+      "width": 1254,
+      "height": 1254,
+      "x": 0,
+      "y": 0,
+      "w": 1254,
+      "h": 1254,
+      "crop": false
+    }
+  ]
+}

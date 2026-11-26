@@ -1,0 +1,1388 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device" version="24.7.17" modified="2026-11-13T00:00:00.000Z" agent="晚熙设计图件">
+  <diagram id="flow-main" name="01 主线总流程">
+    <mxGraphModel dx="1800" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1840" pageHeight="3150" math="0" shadow="0" background="#FAF8F3">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="page-title" value="晚熙｜从进入游戏到双结局" style="text;fillColor=none;strokeColor=none;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=32;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=none;strokeColor=none;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="30" width="1720" height="54" />
+        </mxCell>
+        <mxCell id="page-subtitle" value="此图按首次顺序游玩展示；章节回看读取对应快照，不重触发关系事件。" style="text;fillColor=none;strokeColor=none;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=18;fontColor=#627279;fontStyle=0;spacing=16;fillColor=none;strokeColor=none;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="62" y="92" width="1716" height="55" />
+        </mxCell>
+        <mxCell id="menu" value="进入游戏 / 主菜单" style="rounded=1;arcSize=50;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=#E5EDF1;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="180" width="550" height="90" />
+        </mxCell>
+        <mxCell id="select" value="章节选择&#10;选定章节后正式进入剧情" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="330" width="550" height="100" />
+        </mxCell>
+        <mxCell id="act1" value="第一幕 · 林晚独自生活&#10;整理画桌，主动收起画稿" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=#E5EDF1;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="520" width="550" height="140" />
+        </mxCell>
+        <mxCell id="act2" value="第二幕 · 相遇&#10;开箱、递回画笔盒、握手与回应" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=#E5EDF1;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="725" width="550" height="140" />
+        </mxCell>
+        <mxCell id="act3" value="第三幕 · 升温&#10;浏览八种花 → 确认 → 编排包装" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=#F5E6DA;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="930" width="550" height="140" />
+        </mxCell>
+        <mxCell id="act4" value="第四幕 · 相恋&#10;表达回应，双方明确确认关系" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=#F5E6DA;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="1135" width="550" height="140" />
+        </mxCell>
+        <mxCell id="act5" value="第五幕 · 甜蜜日常&#10;一起备餐，安排共同与独处时间" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=#E8EFE5;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="1340" width="550" height="140" />
+        </mxCell>
+        <mxCell id="act6" value="第六幕 · 矛盾&#10;发现日程冲突，选择具体调整" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=#ECE7F3;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="1545" width="550" height="140" />
+        </mxCell>
+        <mxCell id="act7" value="第七幕 · 争吵&#10;表达需求，暂停争论，暂时分开" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=#ECE7F3;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="1750" width="550" height="140" />
+        </mxCell>
+        <mxCell id="act8" value="第八幕 · 独自成长&#10;完成作品、布展、决定是否邀请" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=#E8EFE5;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="1955" width="550" height="140" />
+        </mxCell>
+        <mxCell id="act9" value="第九幕 · 重逢&#10;重看彼此的生活，决定未来关系" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=#F5E6DA;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="2160" width="550" height="140" />
+        </mxCell>
+        <mxCell id="choice" value="明确选择未来关系" style="rhombus;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=#FFF5D9;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="705" y="2390" width="440" height="155" />
+        </mxCell>
+        <mxCell id="reconnect" value="结局 A · 继续了解&#10;relationship = reconnect" style="rounded=1;arcSize=50;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=#F5E6DA;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="260" y="2640" width="580" height="116" />
+        </mxCell>
+        <mxCell id="friends" value="结局 B · 先做朋友&#10;relationship = friends" style="rounded=1;arcSize=50;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=#E8EFE5;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1010" y="2640" width="580" height="116" />
+        </mxCell>
+        <mxCell id="finish" value="留言册收束 → 保存结局 → 返回章节选择&#10;两个结局均完整，无胜负评级" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#E5EDF1;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="2880" width="550" height="116" />
+        </mxCell>
+        <mxCell id="music" value="已确认的配乐规则&#10;章节选择前：第一段循环&#10;正式进入剧情：第二段播放一次&#10;九幕音乐递进另属后续制作" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=20;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFF5D9;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="70" y="190" width="460" height="210" />
+        </mxCell>
+        <mxCell id="note2" value="两种回应都继续主线&#10;只记录明确的好感前置。" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=20;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFF5D9;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1320" y="735" width="440" height="120" />
+        </mxCell>
+        <mxCell id="note3" value="夏熙的花在本幕进入时锁定；&#10;林晚当前选花不会反向修改它。" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=20;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFF5D9;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1320" y="940" width="440" height="120" />
+        </mxCell>
+        <mxCell id="note4" value="买花不自动成为恋人；&#10;在第四幕由双方明确确认。" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=20;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFF5D9;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1320" y="1145" width="440" height="120" />
+        </mxCell>
+        <mxCell id="note7" value="分开是共同主线事件，&#10;不根据操作失误累积惩罚。" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=20;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFF5D9;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1320" y="1760" width="440" height="120" />
+        </mxCell>
+        <mxCell id="note8" value="寄出 / 保留邀请都能重逢；&#10;仅改变夏熙得知展览的方式。" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=20;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFF5D9;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1320" y="1965" width="440" height="120" />
+        </mxCell>
+        <mxCell id="page-footer" value="晚熙 · 玩法设计讨论稿  |  2026-11-13  |  所有框、文字、连线均可编辑" style="text;fillColor=none;strokeColor=none;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#627279;fontStyle=0;spacing=16;fillColor=none;strokeColor=none;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="62" y="3090" width="1716" height="36" />
+        </mxCell>
+        <mxCell id="e1" value="开始 / 继续" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="menu" target="select">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0.0" y="-12.0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="select" target="act1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="act1" target="act2">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="act2" target="act3">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="act3" target="act4">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="act4" target="act5">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="act5" target="act6">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="act6" target="act7">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e9" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="act7" target="act8">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="act8" target="act9">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e11" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="act9" target="choice">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e12" value="继续了解" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="choice" target="reconnect">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0.0" y="94.00040322475752" />
+            <Array as="points">
+              <mxPoint x="550" y="2467" />
+              <mxPoint x="550" y="2590" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" value="先做朋友" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="choice" target="friends">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0.0" y="94.00040322475752" />
+            <Array as="points">
+              <mxPoint x="1300" y="2467" />
+              <mxPoint x="1300" y="2590" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="reconnect" target="finish">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="550.0" y="2818.0" />
+              <mxPoint x="925.0" y="2818.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e15" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="friends" target="finish">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1300.0" y="2818.0" />
+              <mxPoint x="925.0" y="2818.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e16" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=none;endFill=1;dashed=1;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="act2" target="note2">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e17" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=none;endFill=1;dashed=1;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="act3" target="note3">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e18" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=none;endFill=1;dashed=1;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="act4" target="note4">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e19" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=none;endFill=1;dashed=1;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="act7" target="note7">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e20" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=none;endFill=1;dashed=1;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="act8" target="note8">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="flow-common" name="02 通用翻页与交互">
+    <mxGraphModel dx="1800" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="2860" math="0" shadow="0" background="#FAF8F3">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="page-title" value="晚熙｜每个镜头如何推进与回看" style="text;fillColor=none;strokeColor=none;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=32;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=none;strokeColor=none;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="30" width="1780" height="54" />
+        </mxCell>
+        <mxCell id="page-subtitle" value="方框为动作，菱形为判断，胶囊为开始 / 结束。实线表示推进；说明卡以虚线连接。" style="text;fillColor=none;strokeColor=none;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=18;fontColor=#627279;fontStyle=0;spacing=16;fillColor=none;strokeColor=none;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="62" y="92" width="1776" height="55" />
+        </mxCell>
+        <mxCell id="start" value="进入章节 / 恢复进度" style="rounded=1;arcSize=50;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=#E5EDF1;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="180" width="600" height="90" />
+        </mxCell>
+        <mxCell id="restore" value="读取镜头与物件快照&#10;恢复已确认的剧情标记" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="340" width="600" height="110" />
+        </mxCell>
+        <mxCell id="reduced" value="开启缩减动态？" style="rhombus;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFF5D9;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="740" y="530" width="420" height="155" />
+        </mxCell>
+        <mxCell id="fade" value="短淡变 / 直接切换&#10;关闭视差与额外缩放" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#E5EDF1;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="280" y="780" width="530" height="110" />
+        </mxCell>
+        <mxCell id="depth" value="分层翻页与景深视差&#10;背景慢移，人物与前景分速移动" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#E5EDF1;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1100" y="780" width="600" height="110" />
+        </mxCell>
+        <mxCell id="view" value="镜头停稳，显示可交互物件&#10;一个镜头只强调一个主要动作" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="1000" width="600" height="110" />
+        </mxCell>
+        <mxCell id="action" value="本镜是否有必要动作？" style="rhombus;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFF5D9;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="720" y="1190" width="460" height="160" />
+        </mxCell>
+        <mxCell id="wait" value="等待玩家点击、拖动或明确选择&#10;拖动均有点选替代" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="1450" width="600" height="110" />
+        </mxCell>
+        <mxCell id="valid" value="动作完成且有效？" style="rhombus;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFF5D9;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="740" y="1650" width="420" height="155" />
+        </mxCell>
+        <mxCell id="retry" value="误点 / 无效拖动：归位并轻提示&#10;允许撤回或重置，无惩罚" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#F5E6DA;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="80" y="1660" width="500" height="120" />
+        </mxCell>
+        <mxCell id="feedback" value="显示本次动作 / 选择的反馈&#10;只记录明确行为，不推断操作速度" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#E8EFE5;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="1910" width="600" height="110" />
+        </mxCell>
+        <mxCell id="save" value="明确确认后保存快照&#10;镜头 / 物件配置 / 剧情标记" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="2110" width="600" height="110" />
+        </mxCell>
+        <mxCell id="navigate" value="玩家选择推进或回看" style="rhombus;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFF5D9;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="710" y="2310" width="480" height="155" />
+        </mxCell>
+        <mxCell id="next" value="进入下一镜 / 下一幕" style="rounded=1;arcSize=50;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=#E5EDF1;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="2590" width="600" height="100" />
+        </mxCell>
+        <mxCell id="back" value="向上滚动 / 上一页&#10;读取上一镜快照" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#E5EDF1;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="90" y="2320" width="490" height="120" />
+        </mxCell>
+        <mxCell id="gate-note" value="尚未完成必要动作时尝试翻页：&#10;轻提示并停留当前镜头。&#10;暂停 / 设置后返回保持原状态。" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFF5D9;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1360" y="2140" width="460" height="180" />
+        </mxCell>
+        <mxCell id="page-footer" value="晚熙 · 玩法设计讨论稿  |  2026-11-13  |  所有框、文字、连线均可编辑" style="text;fillColor=none;strokeColor=none;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#627279;fontStyle=0;spacing=16;fillColor=none;strokeColor=none;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="62" y="2800" width="1776" height="36" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="start" target="restore">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="restore" target="reduced">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" value="是" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="reduced" target="fade">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="-11.000284350997617" y="92.97179414268976" />
+            <Array as="points">
+              <mxPoint x="545" y="607" />
+              <mxPoint x="545" y="720" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" value="否" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="reduced" target="depth">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="33.500187716402934" y="92.93020794225754" />
+            <Array as="points">
+              <mxPoint x="1400" y="607" />
+              <mxPoint x="1400" y="720" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="fade" target="view">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="545.0" y="945.0" />
+              <mxPoint x="950.0" y="945.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="depth" target="view">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1400.0" y="945.0" />
+              <mxPoint x="950.0" y="945.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="view" target="action">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e8" value="有" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="action" target="wait">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0.0" y="-12.0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="wait" target="valid">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e10" value="否" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.0;exitY=0.5;exitDx=0;exitDy=0;entryX=1.0;entryY=0.5;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="valid" target="retry">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0.0" y="-18.75" />
+            <Array as="points">
+              <mxPoint x="660.0" y="1727.5" />
+              <mxPoint x="660.0" y="1720.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" value="重试" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="retry" target="wait">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="72.5" y="-20.0" />
+            <Array as="points">
+              <mxPoint x="330" y="1505" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" value="是" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="valid" target="feedback">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0.0" y="-12.0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" value="无：仅观察" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=1.0;entryY=0.5;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="action" target="feedback">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0.0" y="27.5" />
+            <Array as="points">
+              <mxPoint x="1510" y="1270" />
+              <mxPoint x="1510" y="1965" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="feedback" target="save">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e15" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="save" target="navigate">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e16" value="向下滚动 / 下一页" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="navigate" target="next">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0.0" y="-12.0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e17" value="回看" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.0;exitY=0.5;exitDx=0;exitDy=0;entryX=1.0;entryY=0.5;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="navigate" target="back">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0.0" y="-13.75" />
+            <Array as="points">
+              <mxPoint x="645.0" y="2387.5" />
+              <mxPoint x="645.0" y="2380.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e18" value="不重复触发事件与音效" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=1;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="back" target="restore">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="230.0" y="-647.5" />
+            <Array as="points">
+              <mxPoint x="40" y="2380" />
+              <mxPoint x="40" y="395" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="flow-act1" name="03 第一幕 · 林晚独自生活">
+    <mxGraphModel dx="1800" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2000" pageHeight="1800" math="0" shadow="0" background="#FAF8F3">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="page-title" value="晚熙｜第一幕 · 林晚独自生活流程" style="text;fillColor=none;strokeColor=none;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=32;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=none;strokeColor=none;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="30" width="1880" height="54" />
+        </mxCell>
+        <mxCell id="page-subtitle" value="箭头表示完成当前动作后主动继续；可回看已完成镜头。通用操作判断见第 02 页。" style="text;fillColor=none;strokeColor=none;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=18;fontColor=#627279;fontStyle=0;spacing=16;fillColor=none;strokeColor=none;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="62" y="92" width="1876" height="55" />
+        </mxCell>
+        <mxCell id="entry" value="进入第一幕&#10;观察房间 / 整理工作区 / 完成一笔" style="rounded=1;arcSize=50;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=#E5EDF1;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="180" width="720" height="88" />
+        </mxCell>
+        <mxCell id="save-note" value="本幕完成后保存&#10;habitObject&#10;firstSketch" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFF5D9;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1440" y="180" width="490" height="116" />
+        </mxCell>
+        <mxCell id="A01-S01" value="A01-S01 · 晨光落在空画室&#10;操作：滚轮进入；点击台灯&#10;完成条件：灯光回应，不因等待扣分" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="340" width="720" height="116" />
+        </mxCell>
+        <mxCell id="A01-S02" value="A01-S02 · 林晚坐在画桌前&#10;操作：点击便签查看当天安排&#10;完成条件：便签放大；关闭后可继续" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="528" width="720" height="116" />
+        </mxCell>
+        <mxCell id="A01-S03" value="A01-S03 · 画具散在桌面&#10;操作：拖动笔、胶带和笔筒到轮廓位&#10;完成条件：正确区域吸附；误放归位" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="716" width="720" height="116" />
+        </mxCell>
+        <mxCell id="A01-S04" value="A01-S04 · 一张未完成的小画&#10;操作：拖动或逐次点击完成两笔&#10;完成条件：每笔显现；提供一键完成替代" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="904" width="720" height="116" />
+        </mxCell>
+        <mxCell id="A01-S05" value="A01-S05 · 林晚看向窗外&#10;操作：滚轮推进，物件保留原位置&#10;完成条件：人物与窗景分层慢移" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="1092" width="720" height="116" />
+        </mxCell>
+        <mxCell id="A01-S06" value="A01-S06 · 收起画稿，听见敲门&#10;操作：点击收起；主动进入下一幕&#10;完成条件：保存画稿与习惯，不做表现评分" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="1280" width="720" height="116" />
+        </mxCell>
+        <mxCell id="phase0" value="A 小节&#10;观察房间" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=#E5EDF1;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="110" y="340" width="410" height="100" />
+        </mxCell>
+        <mxCell id="phase1" value="B 小节&#10;整理工作区" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=#E5EDF1;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="110" y="716" width="410" height="100" />
+        </mxCell>
+        <mxCell id="phase2" value="C 小节&#10;完成一笔" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=#E5EDF1;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="110" y="1092" width="410" height="100" />
+        </mxCell>
+        <mxCell id="end" value="保存本幕 → 进入第二幕" style="rounded=1;arcSize=50;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=#E8EFE5;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="1468" width="720" height="84" />
+        </mxCell>
+        <mxCell id="page-footer" value="晚熙 · 玩法设计讨论稿  |  2026-11-13  |  所有框、文字、连线均可编辑" style="text;fillColor=none;strokeColor=none;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#627279;fontStyle=0;spacing=16;fillColor=none;strokeColor=none;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="62" y="1740" width="1876" height="36" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="entry" target="A01-S01">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A01-S01" target="A01-S02">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A01-S02" target="A01-S03">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A01-S03" target="A01-S04">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A01-S04" target="A01-S05">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A01-S05" target="A01-S06">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A01-S06" target="end">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="flow-act2" name="04 第二幕 · 相遇">
+    <mxGraphModel dx="1800" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2000" pageHeight="2103" math="0" shadow="0" background="#FAF8F3">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="page-title" value="晚熙｜第二幕 · 相遇流程" style="text;fillColor=none;strokeColor=none;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=32;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=none;strokeColor=none;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="30" width="1880" height="54" />
+        </mxCell>
+        <mxCell id="page-subtitle" value="箭头表示完成当前动作后主动继续；可回看已完成镜头。通用操作判断见第 02 页。" style="text;fillColor=none;strokeColor=none;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=18;fontColor=#627279;fontStyle=0;spacing=16;fillColor=none;strokeColor=none;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="62" y="92" width="1876" height="55" />
+        </mxCell>
+        <mxCell id="entry" value="进入第二幕&#10;打开快递 / 门口相遇 / 回应与收纳" style="rounded=1;arcSize=50;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=#E5EDF1;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="180" width="720" height="88" />
+        </mxCell>
+        <mxCell id="save-note" value="本幕完成后保存&#10;priorAffection&#10;metXia" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFF5D9;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1440" y="180" width="490" height="116" />
+        </mxCell>
+        <mxCell id="A02-S01" value="A02-S01 · 画材包裹放在桌边&#10;操作：点击包裹观察&#10;完成条件：箱体轻抬，显示三段胶带提示" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="340" width="720" height="116" />
+        </mxCell>
+        <mxCell id="A02-S02" value="A02-S02 · 近景拆胶带、开箱&#10;操作：拖过胶带或点三次；点箱盖&#10;完成条件：三段完成后开箱，失误可重试" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="528" width="720" height="116" />
+        </mxCell>
+        <mxCell id="A02-S03" value="A02-S03 · 门口出现夏熙&#10;操作：点击门铃回应；滚轮看门口&#10;完成条件：切到双人站位，门框在中景" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="716" width="720" height="116" />
+        </mxCell>
+        <mxCell id="A02-S04" value="A02-S04 · 夏熙递回一盒画笔&#10;操作：拖动木盒到林晚手边&#10;完成条件：木盒吸附到手边；不考拖动速度" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="904" width="720" height="116" />
+        </mxCell>
+        <mxCell id="A02-S05" value="A02-S05 · 第一次握手&#10;操作：点击回应后轻合两只手&#10;完成条件：短暂停顿与微笑；随时可先收手" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="1092" width="720" height="116" />
+        </mxCell>
+        <mxCell id="A02-S06" value="A02-S06 · 收好画笔，留出一把椅子&#10;操作：收好画笔，打开回应选择&#10;完成条件：两种回应均可继续，不因礼貌道别阻断主线" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="1280" width="720" height="116" />
+        </mxCell>
+        <mxCell id="invite" value="如何回应这次相遇？" style="rhombus;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFF5D9;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="765" y="1468" width="490" height="140" />
+        </mxCell>
+        <mxCell id="invite-left" value="邀请坐一会儿&#10;记录明确好感前置" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=20;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#E5EDF1;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="130" y="1690" width="680" height="92" />
+        </mxCell>
+        <mxCell id="invite-right" value="礼貌道别&#10;记录礼貌回应" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=20;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#F5E6DA;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1190" y="1690" width="680" height="92" />
+        </mxCell>
+        <mxCell id="phase0" value="A 小节&#10;打开快递" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=#E5EDF1;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="110" y="340" width="410" height="100" />
+        </mxCell>
+        <mxCell id="phase1" value="B 小节&#10;门口相遇" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=#E5EDF1;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="110" y="716" width="410" height="100" />
+        </mxCell>
+        <mxCell id="phase2" value="C 小节&#10;回应与收纳" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=#E5EDF1;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="110" y="1092" width="410" height="100" />
+        </mxCell>
+        <mxCell id="end" value="保存本幕 → 进入第三幕" style="rounded=1;arcSize=50;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=#E8EFE5;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="1887" width="720" height="84" />
+        </mxCell>
+        <mxCell id="page-footer" value="晚熙 · 玩法设计讨论稿  |  2026-11-13  |  所有框、文字、连线均可编辑" style="text;fillColor=none;strokeColor=none;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#627279;fontStyle=0;spacing=16;fillColor=none;strokeColor=none;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="62" y="2043" width="1876" height="36" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="entry" target="A02-S01">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A02-S01" target="A02-S02">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A02-S02" target="A02-S03">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A02-S03" target="A02-S04">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A02-S04" target="A02-S05">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A02-S05" target="A02-S06">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A02-S06" target="invite">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e8" value="邀请" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="invite" target="invite-left">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="-71.5" y="102.0" />
+            <Array as="points">
+              <mxPoint x="470" y="1538.0" />
+              <mxPoint x="470" y="1658" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" value="道别" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="invite" target="invite-right">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="61.5" y="102.0" />
+            <Array as="points">
+              <mxPoint x="1530" y="1538.0" />
+              <mxPoint x="1530" y="1658" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="invite-left" target="end">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="470.0" y="1834.5" />
+              <mxPoint x="1010.0" y="1834.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="invite-right" target="end">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1530.0" y="1834.5" />
+              <mxPoint x="1010.0" y="1834.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="flow-act3" name="05 第三幕 · 升温">
+    <mxGraphModel dx="1800" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2000" pageHeight="3208" math="0" shadow="0" background="#FAF8F3">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="page-title" value="晚熙｜第三幕 · 升温流程" style="text;fillColor=none;strokeColor=none;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=32;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=none;strokeColor=none;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="30" width="1880" height="54" />
+        </mxCell>
+        <mxCell id="page-subtitle" value="箭头表示完成当前动作后主动继续；可回看已完成镜头。通用操作判断见第 02 页。" style="text;fillColor=none;strokeColor=none;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=18;fontColor=#627279;fontStyle=0;spacing=16;fillColor=none;strokeColor=none;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="62" y="92" width="1876" height="55" />
+        </mxCell>
+        <mxCell id="entry" value="进入第三幕&#10;进店与试探 / 挑选与确认 / 编排与离店" style="rounded=1;arcSize=50;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=#F5E6DA;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="180" width="720" height="88" />
+        </mxCell>
+        <mxCell id="save-note" value="本幕完成后保存&#10;flowerChoice&#10;xiaFlower&#10;arrangement&#10;wrapOptions" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFF5D9;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1440" y="180" width="490" height="172" />
+        </mxCell>
+        <mxCell id="lock-xia" value="读取第二幕的明确好感前置&#10;在本幕入口锁定夏熙选择的花，不再随林晚当前选花改变" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#ECE7F3;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="340" width="720" height="88" />
+        </mxCell>
+        <mxCell id="A03-S01" value="A03-S01 · 家中空花瓶引出买花&#10;操作：滚轮进入&#10;完成条件：短暂停留后允许下一镜" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="500" width="720" height="116" />
+        </mxCell>
+        <mxCell id="A03-S02" value="A03-S02 · 抵达花店门口&#10;操作：滚轮推进&#10;完成条件：保持双人站位与前后景差速" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="688" width="720" height="116" />
+        </mxCell>
+        <mxCell id="A03-S03" value="A03-S03 · 店员询问两人关系&#10;操作：点击查看关系图像气泡&#10;完成条件：看完后可继续，不弹评分" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="876" width="720" height="116" />
+        </mxCell>
+        <mxCell id="A03-S04" value="A03-S04 · 夏熙玩笑与林晚停顿&#10;操作：点击回应手形&#10;完成条件：先出现停顿，再显露另一表情图" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="1064" width="720" height="116" />
+        </mxCell>
+        <mxCell id="A03-S05" value="A03-S05 · 两人分别浏览&#10;操作：滚轮推进&#10;完成条件：夏熙选花已由前文标记锁定" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="1252" width="720" height="116" />
+        </mxCell>
+        <mxCell id="flower-tiers" value="八种花 · 四档表达&#10;礼貌：白色风铃草 / 洋桔梗&#10;信任：小苍兰 / 六出花&#10;暧昧：橙玫瑰 / 花毛茛&#10;爱意：红玫瑰 / 红郁金香&#10;这是游戏内约定，非通用花语。" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=18;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFF5D9;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="70" y="1440" width="450" height="192" />
+        </mxCell>
+        <mxCell id="A03-S06" value="A03-S06 · 两排八种花&#10;操作：点击花枝查看；可多次放回&#10;完成条件：同一时刻只拿起一种主花" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="1440" width="720" height="116" />
+        </mxCell>
+        <mxCell id="A03-S07" value="A03-S07 · 花在手中与含义联想&#10;操作：选择放回或明确确认&#10;完成条件：确认前不得越过；放回不扣分" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="1628" width="720" height="116" />
+        </mxCell>
+        <mxCell id="flower-confirm" value="这朵花要放回还是确认？" style="rhombus;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFF5D9;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="765" y="1816" width="490" height="140" />
+        </mxCell>
+        <mxCell id="A03-S08" value="A03-S08 · 共同编排和包装&#10;操作：拖动、旋转；添加或移除配材；点勾确认&#10;完成条件：撤回与重置有效；实际花束数据保留" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="2028" width="720" height="116" />
+        </mxCell>
+        <mxCell id="bouquet-confirm" value="花束配置确认完成？" style="rhombus;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFF5D9;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="765" y="2216" width="490" height="140" />
+        </mxCell>
+        <mxCell id="bouquet-snapshot" value="确认后保存花束快照&#10;花种、位置、旋转、配材和包装一起保存。&#10;S09—S11 使用该配置；人物与花束同组移动。" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=18;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFF5D9;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="70" y="2428" width="450" height="112" />
+        </mxCell>
+        <mxCell id="A03-S09" value="A03-S09 · 结账包装完成&#10;操作：滚轮观察花束&#10;完成条件：显示上一镜实际选择，不能换成默认花束" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="2428" width="720" height="116" />
+        </mxCell>
+        <mxCell id="A03-S10" value="A03-S10 · 离店并肩交谈&#10;操作：滚轮推进&#10;完成条件：持花手与花束同层，背景慢移" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="2616" width="720" height="116" />
+        </mxCell>
+        <mxCell id="A03-S11" value="A03-S11 · 回家坐在沙发上&#10;操作：停留后点完成&#10;完成条件：结束本幕，不增加旧版插瓶步骤" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="2804" width="720" height="116" />
+        </mxCell>
+        <mxCell id="end" value="保存本幕 → 进入第四幕" style="rounded=1;arcSize=50;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=#E8EFE5;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="2992" width="720" height="84" />
+        </mxCell>
+        <mxCell id="page-footer" value="晚熙 · 玩法设计讨论稿  |  2026-11-13  |  所有框、文字、连线均可编辑" style="text;fillColor=none;strokeColor=none;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#627279;fontStyle=0;spacing=16;fillColor=none;strokeColor=none;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="62" y="3148" width="1876" height="36" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="entry" target="lock-xia">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="lock-xia" target="A03-S01">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A03-S01" target="A03-S02">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A03-S02" target="A03-S03">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A03-S03" target="A03-S04">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A03-S04" target="A03-S05">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A03-S05" target="A03-S06">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A03-S06" target="A03-S07">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e9" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A03-S07" target="flower-confirm">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e10" value="放回：重新挑选" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=1.0;entryY=0.5;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="flower-confirm" target="A03-S06">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="115.0" y="-121.5" />
+            <Array as="points">
+              <mxPoint x="1550" y="1886.0" />
+              <mxPoint x="1550" y="1498.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" value="明确确认" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="flower-confirm" target="A03-S08">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0.0" y="-1.0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A03-S08" target="bouquet-confirm">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e13" value="继续调整 / 重置" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=1.0;entryY=0.5;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="bouquet-confirm" target="A03-S08">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="160.0" y="-54.5" />
+            <Array as="points">
+              <mxPoint x="1530" y="2286.0" />
+              <mxPoint x="1530" y="2086.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" value="确认并保存" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="bouquet-confirm" target="A03-S09">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0.0" y="1.0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e15" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A03-S09" target="A03-S10">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e16" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A03-S10" target="A03-S11">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e17" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A03-S11" target="end">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="flow-act4" name="06 第四幕 · 相恋">
+    <mxGraphModel dx="1800" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2000" pageHeight="1800" math="0" shadow="0" background="#FAF8F3">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="page-title" value="晚熙｜第四幕 · 相恋流程" style="text;fillColor=none;strokeColor=none;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=32;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=none;strokeColor=none;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="30" width="1880" height="54" />
+        </mxCell>
+        <mxCell id="page-subtitle" value="箭头表示完成当前动作后主动继续；可回看已完成镜头。通用操作判断见第 02 页。" style="text;fillColor=none;strokeColor=none;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=18;fontColor=#627279;fontStyle=0;spacing=16;fillColor=none;strokeColor=none;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="62" y="92" width="1876" height="55" />
+        </mxCell>
+        <mxCell id="entry" value="进入第四幕&#10;读懂邀请 / 表达回应 / 共同确认" style="rounded=1;arcSize=50;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=#F5E6DA;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="180" width="720" height="88" />
+        </mxCell>
+        <mxCell id="save-note" value="本幕完成后保存&#10;relationship=dating&#10;postcardVariant" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFF5D9;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1440" y="180" width="490" height="116" />
+        </mxCell>
+        <mxCell id="A04-S01" value="A04-S01 · 天台上的两张空位&#10;操作：滚轮进入&#10;完成条件：暖光与远景先到，人物随后进入" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="340" width="720" height="116" />
+        </mxCell>
+        <mxCell id="A04-S02" value="A04-S02 · 夏熙递出明信片&#10;操作：点击展开卡片&#10;完成条件：镜头只放大卡片，不重排人物" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="528" width="720" height="116" />
+        </mxCell>
+        <mxCell id="A04-S03" value="A04-S03 · 林晚留下自己的笔迹&#10;操作：选择画一个座位或递出相片&#10;完成条件：两个表达变体均能清楚回应" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="716" width="720" height="116" />
+        </mxCell>
+        <mxCell id="A04-S04" value="A04-S04 · 两人面对彼此停顿&#10;操作：点击主动回应&#10;完成条件：出现双方肯定表情，保留呼吸停顿" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="904" width="720" height="116" />
+        </mxCell>
+        <mxCell id="A04-S05" value="A04-S05 · 确认牵手&#10;操作：点击双方手掌靠近；可撤回重试&#10;完成条件：主动确认后才记录交往状态" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="1092" width="720" height="116" />
+        </mxCell>
+        <mxCell id="dating-note" value="关系确认点&#10;只有双方明确回应后，才写入 dating。&#10;第三幕买花仅表达态度，不自动确定关系。" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=18;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFF5D9;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="70" y="1092" width="450" height="112" />
+        </mxCell>
+        <mxCell id="A04-S06" value="A04-S06 · 把明信片夹进画本&#10;操作：拖动或点击收好&#10;完成条件：镜头停在并肩的背影式构图" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="1280" width="720" height="116" />
+        </mxCell>
+        <mxCell id="end" value="保存本幕 → 进入第五幕" style="rounded=1;arcSize=50;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=#E8EFE5;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="1468" width="720" height="84" />
+        </mxCell>
+        <mxCell id="page-footer" value="晚熙 · 玩法设计讨论稿  |  2026-11-13  |  所有框、文字、连线均可编辑" style="text;fillColor=none;strokeColor=none;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#627279;fontStyle=0;spacing=16;fillColor=none;strokeColor=none;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="62" y="1740" width="1876" height="36" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="entry" target="A04-S01">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A04-S01" target="A04-S02">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A04-S02" target="A04-S03">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A04-S03" target="A04-S04">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A04-S04" target="A04-S05">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A04-S05" target="A04-S06">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A04-S06" target="end">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="flow-act5" name="07 第五幕 · 甜蜜日常">
+    <mxGraphModel dx="1800" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2000" pageHeight="1800" math="0" shadow="0" background="#FAF8F3">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="page-title" value="晚熙｜第五幕 · 甜蜜日常流程" style="text;fillColor=none;strokeColor=none;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=32;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=none;strokeColor=none;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="30" width="1880" height="54" />
+        </mxCell>
+        <mxCell id="page-subtitle" value="箭头表示完成当前动作后主动继续；可回看已完成镜头。通用操作判断见第 02 页。" style="text;fillColor=none;strokeColor=none;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=18;fontColor=#627279;fontStyle=0;spacing=16;fillColor=none;strokeColor=none;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="62" y="92" width="1876" height="55" />
+        </mxCell>
+        <mxCell id="entry" value="进入第五幕&#10;一起准备 / 交换照顾 / 安排一周" style="rounded=1;arcSize=50;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=#E8EFE5;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="180" width="720" height="88" />
+        </mxCell>
+        <mxCell id="save-note" value="本幕完成后保存&#10;sharedPlan&#10;homeLayout" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFF5D9;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1440" y="180" width="490" height="116" />
+        </mxCell>
+        <mxCell id="A05-S01" value="A05-S01 · 两人开始准备早餐&#10;操作：滚轮进入&#10;完成条件：原来单人的物件旁出现第二只杯子" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="340" width="720" height="116" />
+        </mxCell>
+        <mxCell id="A05-S02" value="A05-S02 · 各自摆放杯子和餐垫&#10;操作：拖到自己选的位置&#10;完成条件：允许不对称摆放，保存布局" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="528" width="720" height="116" />
+        </mxCell>
+        <mxCell id="A05-S03" value="A05-S03 · 一人备菜，一人照看锅&#10;操作：顺序点击或拖动物件&#10;完成条件：动作依次接上，无计时扣分" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="716" width="720" height="116" />
+        </mxCell>
+        <mxCell id="A05-S04" value="A05-S04 · 递给对方一杯热茶&#10;操作：点击递出并接受&#10;完成条件：两套衣袖作为手部身份提示" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="904" width="720" height="116" />
+        </mxCell>
+        <mxCell id="A05-S05" value="A05-S05 · 共同看一周日历&#10;操作：把一次散步放进双方空闲区&#10;完成条件：个人创作时间仍保留" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="1092" width="720" height="116" />
+        </mxCell>
+        <mxCell id="solo-time" value="共同与个人时间并存&#10;日程不要求填满，也不要求对称布置。&#10;保留双方独立创作时间。" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=18;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFF5D9;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="70" y="1092" width="450" height="112" />
+        </mxCell>
+        <mxCell id="A05-S06" value="A05-S06 · 桌面留下两人的痕迹&#10;操作：主动点完成&#10;完成条件：共同生活布局与安排进入后文" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="1280" width="720" height="116" />
+        </mxCell>
+        <mxCell id="end" value="保存本幕 → 进入第六幕" style="rounded=1;arcSize=50;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=#E8EFE5;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="1468" width="720" height="84" />
+        </mxCell>
+        <mxCell id="page-footer" value="晚熙 · 玩法设计讨论稿  |  2026-11-13  |  所有框、文字、连线均可编辑" style="text;fillColor=none;strokeColor=none;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#627279;fontStyle=0;spacing=16;fillColor=none;strokeColor=none;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="62" y="1740" width="1876" height="36" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="entry" target="A05-S01">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A05-S01" target="A05-S02">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A05-S02" target="A05-S03">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A05-S03" target="A05-S04">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A05-S04" target="A05-S05">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A05-S05" target="A05-S06">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A05-S06" target="end">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="flow-act6" name="08 第六幕 · 矛盾">
+    <mxGraphModel dx="1800" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2000" pageHeight="2103" math="0" shadow="0" background="#FAF8F3">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="page-title" value="晚熙｜第六幕 · 矛盾流程" style="text;fillColor=none;strokeColor=none;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=32;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=none;strokeColor=none;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="30" width="1880" height="54" />
+        </mxCell>
+        <mxCell id="page-subtitle" value="箭头表示完成当前动作后主动继续；可回看已完成镜头。通用操作判断见第 02 页。" style="text;fillColor=none;strokeColor=none;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=18;fontColor=#627279;fontStyle=0;spacing=16;fillColor=none;strokeColor=none;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="62" y="92" width="1876" height="55" />
+        </mxCell>
+        <mxCell id="entry" value="进入第六幕&#10;发现冲突 / 尝试调整 / 留下未解之处" style="rounded=1;arcSize=50;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=#ECE7F3;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="180" width="720" height="88" />
+        </mxCell>
+        <mxCell id="save-note" value="本幕完成后保存&#10;scheduleChoice&#10;unspokenNeed" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFF5D9;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1440" y="180" width="490" height="116" />
+        </mxCell>
+        <mxCell id="A06-S01" value="A06-S01 · 雨夜画桌与等待中的手机&#10;操作：点击查看两张日程卡&#10;完成条件：任务和约会同时出现" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="340" width="720" height="116" />
+        </mxCell>
+        <mxCell id="A06-S02" value="A06-S02 · 日历上两个固定时间重叠&#10;操作：拖动日程卡尝试安排&#10;完成条件：冲突位置有温和边框，不显示失败" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="528" width="720" height="116" />
+        </mxCell>
+        <mxCell id="A06-S03" value="A06-S03 · 无法同时答应两件事&#10;操作：查看哪些安排可移动&#10;完成条件：固定事项锁定，可移动卡有手柄" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="716" width="720" height="116" />
+        </mxCell>
+        <mxCell id="schedule" value="选择哪一种具体调整？" style="rhombus;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFF5D9;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="765" y="904" width="490" height="140" />
+        </mxCell>
+        <mxCell id="schedule-left" value="推迟见面&#10;说明失约带来的代价" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=20;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#E5EDF1;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="130" y="1126" width="680" height="92" />
+        </mxCell>
+        <mxCell id="schedule-right" value="缩短非必要事项&#10;说明工作安排的代价" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=20;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#F5E6DA;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1190" y="1126" width="680" height="92" />
+        </mxCell>
+        <mxCell id="A06-S04" value="A06-S04 · 提出一个具体调整&#10;操作：确认所选调整，并查看双方的实际反馈&#10;完成条件：记录 scheduleChoice；不自动完成和解" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="1323" width="720" height="116" />
+        </mxCell>
+        <mxCell id="A06-S05" value="A06-S05 · 消息发送后仍有停顿&#10;操作：点击查看双方需求图标&#10;完成条件：需求被记录，不立即变成和解动画" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="1511" width="720" height="116" />
+        </mxCell>
+        <mxCell id="A06-S06" value="A06-S06 · 一杯茶逐渐凉了&#10;操作：主动继续&#10;完成条件：音乐收去一层，带入下一幕" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="1699" width="720" height="116" />
+        </mxCell>
+        <mxCell id="end" value="保存本幕 → 进入第七幕" style="rounded=1;arcSize=50;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=#E8EFE5;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="1887" width="720" height="84" />
+        </mxCell>
+        <mxCell id="page-footer" value="晚熙 · 玩法设计讨论稿  |  2026-11-13  |  所有框、文字、连线均可编辑" style="text;fillColor=none;strokeColor=none;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#627279;fontStyle=0;spacing=16;fillColor=none;strokeColor=none;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="62" y="2043" width="1876" height="36" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="entry" target="A06-S01">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A06-S01" target="A06-S02">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A06-S02" target="A06-S03">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A06-S03" target="schedule">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e5" value="调整见面" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="schedule" target="schedule-left">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="-71.5" y="102.0" />
+            <Array as="points">
+              <mxPoint x="470" y="974.0" />
+              <mxPoint x="470" y="1094" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" value="调整工作" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="schedule" target="schedule-right">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="61.5" y="102.0" />
+            <Array as="points">
+              <mxPoint x="1530" y="974.0" />
+              <mxPoint x="1530" y="1094" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="schedule-left" target="A06-S04">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="470.0" y="1270.5" />
+              <mxPoint x="1010.0" y="1270.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="schedule-right" target="A06-S04">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1530.0" y="1270.5" />
+              <mxPoint x="1010.0" y="1270.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A06-S04" target="A06-S05">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A06-S05" target="A06-S06">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e11" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A06-S06" target="end">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="flow-act7" name="09 第七幕 · 争吵">
+    <mxGraphModel dx="1800" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2000" pageHeight="2103" math="0" shadow="0" background="#FAF8F3">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="page-title" value="晚熙｜第七幕 · 争吵流程" style="text;fillColor=none;strokeColor=none;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=32;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=none;strokeColor=none;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="30" width="1880" height="54" />
+        </mxCell>
+        <mxCell id="page-subtitle" value="箭头表示完成当前动作后主动继续；可回看已完成镜头。通用操作判断见第 02 页。" style="text;fillColor=none;strokeColor=none;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=18;fontColor=#627279;fontStyle=0;spacing=16;fillColor=none;strokeColor=none;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="62" y="92" width="1876" height="55" />
+        </mxCell>
+        <mxCell id="entry" value="进入第七幕&#10;情绪升高 / 说清边界 / 暂时分开" style="rounded=1;arcSize=50;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=#ECE7F3;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="180" width="720" height="88" />
+        </mxCell>
+        <mxCell id="save-note" value="本幕完成后保存&#10;relationship=apart&#10;boundaryNeed" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFF5D9;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1440" y="180" width="490" height="116" />
+        </mxCell>
+        <mxCell id="A07-S01" value="A07-S01 · 房间里两张椅子拉开距离&#10;操作：滚轮进入&#10;完成条件：人物留出空间，画面不抖动闪烁" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="340" width="720" height="116" />
+        </mxCell>
+        <mxCell id="A07-S02" value="A07-S02 · 双方尝试说明发生的事&#10;操作：点击查看各自感受卡&#10;完成条件：不要求选一个被判定正确的人" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="528" width="720" height="116" />
+        </mxCell>
+        <mxCell id="A07-S03" value="A07-S03 · 选择一次倾听或说明需求&#10;操作：查看两种表达方式，再做明确选择&#10;完成条件：完整观看一次反馈，不靠快速点击累计优势" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="716" width="720" height="116" />
+        </mxCell>
+        <mxCell id="boundary" value="此刻如何表达？" style="rhombus;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFF5D9;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="765" y="904" width="490" height="140" />
+        </mxCell>
+        <mxCell id="boundary-left" value="先倾听对方&#10;记录听到的需要" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=20;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#E5EDF1;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="130" y="1126" width="680" height="92" />
+        </mxCell>
+        <mxCell id="boundary-right" value="说明自己的需要&#10;记录个人边界" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=20;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#F5E6DA;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1190" y="1126" width="680" height="92" />
+        </mxCell>
+        <mxCell id="A07-S04" value="A07-S04 · 其中一人提出暂停&#10;操作：点击暂停谈话的明确回应&#10;完成条件：情绪退下来后才进入整理阶段" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="1323" width="720" height="116" />
+        </mxCell>
+        <mxCell id="A07-S05" value="A07-S05 · 分开整理画本与钥匙&#10;操作：把各自物件放入对应盒子&#10;完成条件：点选替代拖动；允许撤回检查" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="1511" width="720" height="116" />
+        </mxCell>
+        <mxCell id="undo" value="物件整理可撤回&#10;点选归位或拖动均可；放错回原位。&#10;不把分开表现为输赢判定。" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=18;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFF5D9;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="70" y="1511" width="450" height="112" />
+        </mxCell>
+        <mxCell id="A07-S06" value="A07-S06 · 门口最后一次停顿&#10;操作：点击确认暂时分开&#10;完成条件：记录边界与状态，不播放胜负结算" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="1699" width="720" height="116" />
+        </mxCell>
+        <mxCell id="end" value="保存本幕 → 进入第八幕" style="rounded=1;arcSize=50;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=#E8EFE5;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="1887" width="720" height="84" />
+        </mxCell>
+        <mxCell id="page-footer" value="晚熙 · 玩法设计讨论稿  |  2026-11-13  |  所有框、文字、连线均可编辑" style="text;fillColor=none;strokeColor=none;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#627279;fontStyle=0;spacing=16;fillColor=none;strokeColor=none;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="62" y="2043" width="1876" height="36" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="entry" target="A07-S01">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A07-S01" target="A07-S02">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A07-S02" target="A07-S03">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A07-S03" target="boundary">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e5" value="倾听" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="boundary" target="boundary-left">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="-71.5" y="102.0" />
+            <Array as="points">
+              <mxPoint x="470" y="974.0" />
+              <mxPoint x="470" y="1094" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" value="说明需求" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="boundary" target="boundary-right">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="61.5" y="102.0" />
+            <Array as="points">
+              <mxPoint x="1530" y="974.0" />
+              <mxPoint x="1530" y="1094" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="boundary-left" target="A07-S04">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="470.0" y="1270.5" />
+              <mxPoint x="1010.0" y="1270.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="boundary-right" target="A07-S04">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1530.0" y="1270.5" />
+              <mxPoint x="1010.0" y="1270.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A07-S04" target="A07-S05">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A07-S05" target="A07-S06">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e11" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A07-S06" target="end">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="flow-act8" name="10 第八幕 · 独自成长">
+    <mxGraphModel dx="1800" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2000" pageHeight="2103" math="0" shadow="0" background="#FAF8F3">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="page-title" value="晚熙｜第八幕 · 独自成长流程" style="text;fillColor=none;strokeColor=none;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=32;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=none;strokeColor=none;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="30" width="1880" height="54" />
+        </mxCell>
+        <mxCell id="page-subtitle" value="箭头表示完成当前动作后主动继续；可回看已完成镜头。通用操作判断见第 02 页。" style="text;fillColor=none;strokeColor=none;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=18;fontColor=#627279;fontStyle=0;spacing=16;fillColor=none;strokeColor=none;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="62" y="92" width="1876" height="55" />
+        </mxCell>
+        <mxCell id="entry" value="进入第八幕&#10;重新开始 / 完成作品 / 走向展览" style="rounded=1;arcSize=50;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=#E8EFE5;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="180" width="720" height="88" />
+        </mxCell>
+        <mxCell id="save-note" value="本幕完成后保存&#10;portfolioOrder&#10;sentInvite&#10;selfWorks" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFF5D9;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1440" y="180" width="490" height="144" />
+        </mxCell>
+        <mxCell id="A08-S01" value="A08-S01 · 熟悉的画桌重新见到日光&#10;操作：点击摆回常用工具&#10;完成条件：呼应第一幕，但保留新的生活痕迹" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="340" width="720" height="116" />
+        </mxCell>
+        <mxCell id="A08-S02" value="A08-S02 · 拿起第一张未完成的画&#10;操作：选择继续完成的部分&#10;完成条件：不要求复制正确图案" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="528" width="720" height="116" />
+        </mxCell>
+        <mxCell id="A08-S03" value="A08-S03 · 完成自己的三幅作品&#10;操作：点击或拖过画笔完成两笔&#10;完成条件：可选择快速完成，不打分" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="716" width="720" height="116" />
+        </mxCell>
+        <mxCell id="A08-S04" value="A08-S04 · 把作品放入三个展位&#10;操作：拖动或点选顺序&#10;完成条件：三种位置均有效，保存真实顺序" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="904" width="720" height="116" />
+        </mxCell>
+        <mxCell id="portfolio" value="作品真实传递到下一幕&#10;保存三幅作品与排列顺序。&#10;第九幕使用该结果，不换成默认作品。" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=18;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFF5D9;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="70" y="904" width="450" height="112" />
+        </mxCell>
+        <mxCell id="A08-S05" value="A08-S05 · 决定是否寄出邀请&#10;操作：查看邀请卡，再决定是否寄出&#10;完成条件：两种选择都完成成长主线" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="1092" width="720" height="116" />
+        </mxCell>
+        <mxCell id="send" value="邀请是否寄出？" style="rhombus;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFF5D9;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="765" y="1280" width="490" height="140" />
+        </mxCell>
+        <mxCell id="send-left" value="寄出邀请&#10;sentInvite = true" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=20;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#E8EFE5;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="130" y="1502" width="680" height="92" />
+        </mxCell>
+        <mxCell id="send-right" value="保留邀请&#10;sentInvite = false" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=20;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#E5EDF1;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1190" y="1502" width="680" height="92" />
+        </mxCell>
+        <mxCell id="A08-S06" value="A08-S06 · 林晚带着作品走出门&#10;操作：主动点继续&#10;完成条件：若未寄邀请，后文通过公开展讯交代来访" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="1699" width="720" height="116" />
+        </mxCell>
+        <mxCell id="end" value="保存本幕 → 进入第九幕" style="rounded=1;arcSize=50;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=#E8EFE5;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="1887" width="720" height="84" />
+        </mxCell>
+        <mxCell id="page-footer" value="晚熙 · 玩法设计讨论稿  |  2026-11-13  |  所有框、文字、连线均可编辑" style="text;fillColor=none;strokeColor=none;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#627279;fontStyle=0;spacing=16;fillColor=none;strokeColor=none;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="62" y="2043" width="1876" height="36" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="entry" target="A08-S01">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A08-S01" target="A08-S02">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A08-S02" target="A08-S03">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A08-S03" target="A08-S04">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A08-S04" target="A08-S05">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A08-S05" target="send">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e7" value="寄出" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="send" target="send-left">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="-71.5" y="102.0" />
+            <Array as="points">
+              <mxPoint x="470" y="1350.0" />
+              <mxPoint x="470" y="1470" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" value="保留" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="send" target="send-right">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="61.5" y="102.0" />
+            <Array as="points">
+              <mxPoint x="1530" y="1350.0" />
+              <mxPoint x="1530" y="1470" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="send-left" target="A08-S06">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="470.0" y="1646.5" />
+              <mxPoint x="1010.0" y="1646.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="send-right" target="A08-S06">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1530.0" y="1646.5" />
+              <mxPoint x="1010.0" y="1646.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A08-S06" target="end">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="flow-act9" name="11 第九幕 · 重逢">
+    <mxGraphModel dx="1800" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2000" pageHeight="2522" math="0" shadow="0" background="#FAF8F3">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="page-title" value="晚熙｜第九幕 · 重逢流程" style="text;fillColor=none;strokeColor=none;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=32;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=none;strokeColor=none;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="30" width="1880" height="54" />
+        </mxCell>
+        <mxCell id="page-subtitle" value="箭头表示完成当前动作后主动继续；可回看已完成镜头。通用操作判断见第 02 页。" style="text;fillColor=none;strokeColor=none;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=18;fontColor=#627279;fontStyle=0;spacing=16;fillColor=none;strokeColor=none;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="62" y="92" width="1876" height="55" />
+        </mxCell>
+        <mxCell id="entry" value="进入第九幕&#10;重新见面 / 回望与认识 / 选择以后" style="rounded=1;arcSize=50;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=#F5E6DA;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="180" width="720" height="88" />
+        </mxCell>
+        <mxCell id="save-note" value="本幕完成后保存&#10;endingChoice&#10;relationship=reconnect或friends" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFF5D9;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1440" y="180" width="490" height="116" />
+        </mxCell>
+        <mxCell id="A09-S01" value="A09-S01 · 画展入口的傍晚&#10;操作：滚轮进入&#10;完成条件：展位使用第八幕真实作品和顺序" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="340" width="720" height="116" />
+        </mxCell>
+        <mxCell id="arrival" value="上一幕是否寄出邀请？" style="rhombus;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFF5D9;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="765" y="528" width="490" height="140" />
+        </mxCell>
+        <mxCell id="arrival-left" value="夏熙通过邀请卡得知展览&#10;来访画面出现邀请卡" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=20;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#E8EFE5;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="130" y="750" width="680" height="92" />
+        </mxCell>
+        <mxCell id="arrival-right" value="夏熙通过公开展讯得知展览&#10;来访细节改为展讯" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=20;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#E5EDF1;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1190" y="750" width="680" height="92" />
+        </mxCell>
+        <mxCell id="A09-S02" value="A09-S02 · 夏熙出现在门口&#10;操作：点击回应来访&#10;完成条件：依是否寄邀请改变一个图像细节" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="947" width="720" height="116" />
+        </mxCell>
+        <mxCell id="A09-S03" value="A09-S03 · 两人谈起现在的生活&#10;操作：点击查看近况画格&#10;完成条件：人物平等站立，保留短暂停顿" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="1135" width="720" height="116" />
+        </mxCell>
+        <mxCell id="A09-S04" value="A09-S04 · 旧画笔盒再次出现&#10;操作：点击打开并查看旧画稿&#10;完成条件：呼应第二幕，物件不自动证明复合" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="1323" width="720" height="116" />
+        </mxCell>
+        <mxCell id="A09-S05" value="A09-S05 · 明确决定下一步&#10;操作：查看两种未来相处方式；等待明确选择&#10;完成条件：重逢已发生；关系不自动复合" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="1511" width="720" height="116" />
+        </mxCell>
+        <mxCell id="ending" value="下一步如何相处？" style="rhombus;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFF5D9;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="765" y="1699" width="490" height="140" />
+        </mxCell>
+        <mxCell id="ending-left" value="结局 A · 继续了解&#10;relationship = reconnect" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=20;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#F5E6DA;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="130" y="1921" width="680" height="92" />
+        </mxCell>
+        <mxCell id="ending-right" value="结局 B · 先做朋友&#10;relationship = friends" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=20;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#E8EFE5;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1190" y="1921" width="680" height="92" />
+        </mxCell>
+        <mxCell id="A09-S06" value="A09-S06 · 共同在留言册留下痕迹&#10;操作：点击完成并合上本子&#10;完成条件：保存结尾，可从章节选择重看" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="2118" width="720" height="116" />
+        </mxCell>
+        <mxCell id="end" value="保存结局与留言册 → 返回章节选择" style="rounded=1;arcSize=50;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=#E8EFE5;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="2306" width="720" height="84" />
+        </mxCell>
+        <mxCell id="page-footer" value="晚熙 · 玩法设计讨论稿  |  2026-11-13  |  所有框、文字、连线均可编辑" style="text;fillColor=none;strokeColor=none;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#627279;fontStyle=0;spacing=16;fillColor=none;strokeColor=none;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="62" y="2462" width="1876" height="36" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="entry" target="A09-S01">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A09-S01" target="arrival">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" value="是" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="arrival" target="arrival-left">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="-71.5" y="102.0" />
+            <Array as="points">
+              <mxPoint x="470" y="598.0" />
+              <mxPoint x="470" y="718" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" value="否" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="arrival" target="arrival-right">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="61.5" y="102.0" />
+            <Array as="points">
+              <mxPoint x="1530" y="598.0" />
+              <mxPoint x="1530" y="718" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="arrival-left" target="A09-S02">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="470.0" y="894.5" />
+              <mxPoint x="1010.0" y="894.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="arrival-right" target="A09-S02">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1530.0" y="894.5" />
+              <mxPoint x="1010.0" y="894.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A09-S02" target="A09-S03">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A09-S03" target="A09-S04">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e9" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A09-S04" target="A09-S05">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A09-S05" target="ending">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e11" value="继续了解" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="ending" target="ending-left">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="-71.5" y="102.0" />
+            <Array as="points">
+              <mxPoint x="470" y="1769.0" />
+              <mxPoint x="470" y="1889" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" value="先做朋友" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="ending" target="ending-right">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="61.5" y="102.0" />
+            <Array as="points">
+              <mxPoint x="1530" y="1769.0" />
+              <mxPoint x="1530" y="1889" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="ending-left" target="A09-S06">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="470.0" y="2065.5" />
+              <mxPoint x="1010.0" y="2065.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="ending-right" target="A09-S06">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1530.0" y="2065.5" />
+              <mxPoint x="1010.0" y="2065.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e15" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="A09-S06" target="end">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="flow-state" name="12 状态与音乐关系">
+    <mxGraphModel dx="1800" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2000" pageHeight="1940" math="0" shadow="0" background="#FAF8F3">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="page-title" value="晚熙｜跨幕状态与配乐边界" style="text;fillColor=none;strokeColor=none;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=32;fontColor=#26373D;fontStyle=1;spacing=16;fillColor=none;strokeColor=none;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="30" width="1880" height="54" />
+        </mxCell>
+        <mxCell id="page-subtitle" value="此页是数据依赖图。虚线表示读取关系；章节顺序与玩家操作见前面的流程页。" style="text;fillColor=none;strokeColor=none;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=18;fontColor=#627279;fontStyle=0;spacing=16;fillColor=none;strokeColor=none;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="62" y="92" width="1876" height="55" />
+        </mxCell>
+        <mxCell id="s0" value="第二幕&#10;明确回应&#10;邀请坐一会儿 / 礼貌道别" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#E5EDF1;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="70" y="190" width="570" height="135" />
+        </mxCell>
+        <mxCell id="t0" value="第三幕入口&#10;锁定夏熙的花&#10;只读取之前的好感前置" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#E5EDF1;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="820" y="190" width="650" height="135" />
+        </mxCell>
+        <mxCell id="n0" value="林晚当前选花仅决定自己的表达，不反写夏&#10;熙的花。" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=18;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFF5D9;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1540" y="190" width="390" height="150" />
+        </mxCell>
+        <mxCell id="s1" value="第三幕&#10;花种 + 编排 + 包装&#10;确认时保存花束配置" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#F5E6DA;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="70" y="435" width="570" height="135" />
+        </mxCell>
+        <mxCell id="t1" value="S09—S11&#10;结账、手持、沙发收束&#10;显示真实花束" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#E5EDF1;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="820" y="435" width="650" height="135" />
+        </mxCell>
+        <mxCell id="n1" value="两个前置 × 四档表达 = 八种逻辑组合；同档&#10;花种保留外观差异。" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=18;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFF5D9;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1540" y="435" width="390" height="150" />
+        </mxCell>
+        <mxCell id="s2" value="第四幕&#10;双方明确确认关系&#10;relationship = dating" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#F5E6DA;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="70" y="680" width="570" height="135" />
+        </mxCell>
+        <mxCell id="t2" value="第七幕&#10;共同确认暂时分开&#10;relationship = apart" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#E5EDF1;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="820" y="680" width="650" height="135" />
+        </mxCell>
+        <mxCell id="n2" value="第五幕日常、第六幕矛盾连接两段关系变化&#10;；不使用隐藏惩罚分数。" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=18;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFF5D9;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1540" y="680" width="390" height="150" />
+        </mxCell>
+        <mxCell id="s3" value="第八幕&#10;作品内容与排列&#10;是否寄出邀请" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#E8EFE5;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="70" y="925" width="570" height="135" />
+        </mxCell>
+        <mxCell id="t3" value="第九幕&#10;还原实际展陈&#10;邀请卡 / 公开展讯两种来访细节" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#E5EDF1;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="820" y="925" width="650" height="135" />
+        </mxCell>
+        <mxCell id="n3" value="寄出与否不决定是否重逢，也不决定玩家是&#10;否“成长成功”。" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=18;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFF5D9;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1540" y="925" width="390" height="150" />
+        </mxCell>
+        <mxCell id="s4" value="第九幕&#10;明确选择未来关系&#10;继续了解 / 先做朋友" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#ECE7F3;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="70" y="1170" width="570" height="135" />
+        </mxCell>
+        <mxCell id="t4" value="保存结局&#10;reconnect / friends&#10;均为完整结尾" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#E5EDF1;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="820" y="1170" width="650" height="135" />
+        </mxCell>
+        <mxCell id="n4" value="旧画笔盒是回忆线索，不是自动复合的判定&#10;条件。" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=18;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFF5D9;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1540" y="1170" width="390" height="150" />
+        </mxCell>
+        <mxCell id="music-current" value="现有两段播放规则&#10;第一段：章节选择前循环&#10;第二段：选定章节、正式进入剧情时开始，播放一次" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#E8EFE5;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="70" y="1480" width="860" height="210" />
+        </mxCell>
+        <mxCell id="music-proposed" value="九幕音乐递进 · 后续制作建议&#10;每幕 A / B 在交互等待时循环，C 收束一次，共 27 个提示点。&#10;新配乐尚未制作；接入时需与当前两段规则共同确定。" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#ECE7F3;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1030" y="1480" width="900" height="210" />
+        </mxCell>
+        <mxCell id="music-boundary" value="音乐是呈现层：回看不重复触发一次性音效；暂停恢复原位置。信息仍有可见反馈。" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=22;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="70" y="1740" width="1860" height="90" />
+        </mxCell>
+        <mxCell id="page-footer" value="晚熙 · 玩法设计讨论稿  |  2026-11-13  |  所有框、文字、连线均可编辑" style="text;fillColor=none;strokeColor=none;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#627279;fontStyle=0;spacing=16;fillColor=none;strokeColor=none;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="62" y="1880" width="1876" height="36" />
+        </mxCell>
+        <mxCell id="e1" value="保存后读取" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=1;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="s0" target="t0">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="-5.0" y="-17.5" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" value="保存后读取" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=1;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="s1" target="t1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="-5.0" y="-17.5" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" value="保存后读取" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=1;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="s2" target="t2">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="-5.0" y="-17.5" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" value="保存后读取" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=1;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="s3" target="t3">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="-5.0" y="-17.5" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" value="保存后读取" style="edgeStyle=none;noEdgeStyle=1;rounded=0;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;exitPerimeter=0;entryPerimeter=0;strokeColor=#788D94;strokeWidth=1.7;endArrow=block;endFill=1;dashed=1;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#26373D;labelBackgroundColor=#FAF8F3;" edge="1" parent="1" source="s4" target="t4">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="-5.0" y="-17.5" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,21 @@
+{
+  "runtime": [
+    {
+      "resolution": "1600x900",
+      "version": "0.23.0",
+      "passed": true,
+      "checks": 335,
+      "failures": []
+    },
+    {
+      "resolution": "1280x800",
+      "version": "0.23.0",
+      "passed": true,
+      "checks": 335,
+      "failures": []
+    }
+  ],
+  "protected_files": 182,
+  "changed_protected_files": [],
+  "exact_team_title": true
+}

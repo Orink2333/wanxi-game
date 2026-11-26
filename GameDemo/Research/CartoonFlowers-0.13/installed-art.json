@@ -1,0 +1,162 @@
+[
+  {
+    "id": "flower-campanula",
+    "runtime": "D:\\codex project\\晚熙游戏设计\\GameDemo\\Wanxi\\Assets\\Resources\\CartoonFlowers\\flower-campanula.png",
+    "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-0b35ed9d-2679-4e65-9551-4235a6f29a61.png",
+    "width": 1024,
+    "height": 1536,
+    "sha256": "ac2c1ecabbdd23995bcb7f9d028b3fc6604430d54d20d98f19f5106704a2e162",
+    "alpha_min": 0,
+    "alpha_max": 254
+  },
+  {
+    "id": "flower-freesia",
+    "runtime": "D:\\codex project\\晚熙游戏设计\\GameDemo\\Wanxi\\Assets\\Resources\\CartoonFlowers\\flower-freesia.png",
+    "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-4a552c6c-f5cb-47c1-b282-7d01dd3449d2.png",
+    "width": 1024,
+    "height": 1536,
+    "sha256": "a93dc463bf43eeba08866a0e0a8b1f0d2fa5030540aed2e215cf03990444cf17",
+    "alpha_min": 0,
+    "alpha_max": 254
+  },
+  {
+    "id": "flower-orange-rose",
+    "runtime": "D:\\codex project\\晚熙游戏设计\\GameDemo\\Wanxi\\Assets\\Resources\\CartoonFlowers\\flower-orange-rose.png",
+    "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-6fe6020c-c865-4ebf-821e-d982894207b5.png",
+    "width": 1024,
+    "height": 1536,
+    "sha256": "96f7981ac9feb965a45aeb44fb2786b96a2527867c3ce6a0ea8d2ccccfcfc9cb",
+    "alpha_min": 0,
+    "alpha_max": 254
+  },
+  {
+    "id": "flower-red-rose",
+    "runtime": "D:\\codex project\\晚熙游戏设计\\GameDemo\\Wanxi\\Assets\\Resources\\CartoonFlowers\\flower-red-rose.png",
+    "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-a1acafcf-24b2-4741-822c-267f25b4c7a9.png",
+    "width": 1024,
+    "height": 1536,
+    "sha256": "fa6a3b7de99f62c482029120eb8a1951b698e57bd4e3ae578d9cee9552283db4",
+    "alpha_min": 0,
+    "alpha_max": 254
+  },
+  {
+    "id": "flower-lisianthus",
+    "runtime": "D:\\codex project\\晚熙游戏设计\\GameDemo\\Wanxi\\Assets\\Resources\\CartoonFlowers\\flower-lisianthus.png",
+    "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-0b9952b1-96a1-4b7e-9a8c-61c8fc6be405.png",
+    "width": 1024,
+    "height": 1536,
+    "sha256": "b266f697bd76dfc85310d2fef885776f932d88134c4d019d989ee47409d8bb59",
+    "alpha_min": 0,
+    "alpha_max": 254
+  },
+  {
+    "id": "flower-alstroemeria",
+    "runtime": "D:\\codex project\\晚熙游戏设计\\GameDemo\\Wanxi\\Assets\\Resources\\CartoonFlowers\\flower-alstroemeria.png",
+    "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-cb80847c-fe1d-4336-a839-70b64ccb8e0d.png",
+    "width": 1024,
+    "height": 1536,
+    "sha256": "46bc478594f5d9c4c128da2a78aca5a381caa2e6fe600a783483362a3ae5dfc2",
+    "alpha_min": 0,
+    "alpha_max": 254
+  },
+  {
+    "id": "flower-ranunculus",
+    "runtime": "D:\\codex project\\晚熙游戏设计\\GameDemo\\Wanxi\\Assets\\Resources\\CartoonFlowers\\flower-ranunculus.png",
+    "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-3c510811-c896-4f5f-95c1-10119c3c16fc.png",
+    "width": 1024,
+    "height": 1536,
+    "sha256": "6921385bc56c57b504a4195ef5ab4091540a283ee7648f61cda51559d06015c0",
+    "alpha_min": 0,
+    "alpha_max": 254
+  },
+  {
+    "id": "flower-red-tulip",
+    "runtime": "D:\\codex project\\晚熙游戏设计\\GameDemo\\Wanxi\\Assets\\Resources\\CartoonFlowers\\flower-red-tulip.png",
+    "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-d995b20a-f1f7-4bf0-85c0-699a5fa83648.png",
+    "width": 1024,
+    "height": 1536,
+    "sha256": "16e28e574052c0a7d98147af8d6a2221946ded3fcd760195c929f80dfe262040",
+    "alpha_min": 0,
+    "alpha_max": 254
+  },
+  {
+    "id": "card-campanula",
+    "runtime": "D:\\codex project\\晚熙游戏设计\\GameDemo\\Wanxi\\Assets\\Resources\\CartoonFlowers\\card-campanula.png",
+    "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-37c708a1-d1ae-4e06-8077-5e42c6258bec.png",
+    "width": 1254,
+    "height": 1254,
+    "sha256": "3466f833b2cea62014a8e41029010be09b7f7de7fc858cc2df0079e640eacca4",
+    "alpha_min": 255,
+    "alpha_max": 255
+  },
+  {
+    "id": "card-freesia",
+    "runtime": "D:\\codex project\\晚熙游戏设计\\GameDemo\\Wanxi\\Assets\\Resources\\CartoonFlowers\\card-freesia.png",
+    "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-1a766929-4112-46a3-8939-a385ca79430e.png",
+    "width": 1254,
+    "height": 1254,
+    "sha256": "c5f90bdb94d67d98057f2355528a420ce370daae0aeb74d29f7686b612973944",
+    "alpha_min": 255,
+    "alpha_max": 255
+  },
+  {
+    "id": "card-orange-rose",
+    "runtime": "D:\\codex project\\晚熙游戏设计\\GameDemo\\Wanxi\\Assets\\Resources\\CartoonFlowers\\card-orange-rose.png",
+    "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-e4040793-fd07-481f-8e44-fea374f045a3.png",
+    "width": 1254,
+    "height": 1254,
+    "sha256": "6b8600fabda29819e7474c3ee08393031e86a6d5f2b24cfe0798b52ccad74e23",
+    "alpha_min": 255,
+    "alpha_max": 255
+  },
+  {
+    "id": "card-red-rose",
+    "runtime": "D:\\codex project\\晚熙游戏设计\\GameDemo\\Wanxi\\Assets\\Resources\\CartoonFlowers\\card-red-rose.png",
+    "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-29c7a1af-00eb-45bf-80cb-b709152d6431.png",
+    "width": 1254,
+    "height": 1254,
+    "sha256": "0f8ce66553e417e23247e971d1880d39fdb7eb4d4301a3ba72e42646578457f9",
+    "alpha_min": 255,
+    "alpha_max": 255
+  },
+  {
+    "id": "card-lisianthus",
+    "runtime": "D:\\codex project\\晚熙游戏设计\\GameDemo\\Wanxi\\Assets\\Resources\\CartoonFlowers\\card-lisianthus.png",
+    "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-a2bfb1fb-4019-48fe-8f4f-13e900dfa95b.png",
+    "width": 1254,
+    "height": 1254,
+    "sha256": "cc1ecac295fd85dffaec8285a373bb549d14895ba5f9ca132eb3bd1696f4c225",
+    "alpha_min": 255,
+    "alpha_max": 255
+  },
+  {
+    "id": "card-alstroemeria",
+    "runtime": "D:\\codex project\\晚熙游戏设计\\GameDemo\\Wanxi\\Assets\\Resources\\CartoonFlowers\\card-alstroemeria.png",
+    "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-32bb92d3-4899-47a5-b404-bd4a76a8c97d.png",
+    "width": 1254,
+    "height": 1254,
+    "sha256": "0c6be7ceb817690604c39b0c5a240dffa32eb29e95866e3e44259a8efbadacad",
+    "alpha_min": 255,
+    "alpha_max": 255
+  },
+  {
+    "id": "card-ranunculus",
+    "runtime": "D:\\codex project\\晚熙游戏设计\\GameDemo\\Wanxi\\Assets\\Resources\\CartoonFlowers\\card-ranunculus.png",
+    "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-9fd695e3-1476-40c0-80a2-d02963d0d71b.png",
+    "width": 1254,
+    "height": 1254,
+    "sha256": "efc0ad08275eb54a56a7097169a5c7a6753aa388a246db1d9225b83ab01bc720",
+    "alpha_min": 255,
+    "alpha_max": 255
+  },
+  {
+    "id": "card-red-tulip",
+    "runtime": "D:\\codex project\\晚熙游戏设计\\GameDemo\\Wanxi\\Assets\\Resources\\CartoonFlowers\\card-red-tulip.png",
+    "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-4a1a5a71-0e69-45ee-bfe8-8069c0dc352a.png",
+    "width": 1254,
+    "height": 1254,
+    "sha256": "6ed4e417543f243f6639aefeabfcdb491dfd9e72cd2e44b46295c58b71dea66a",
+    "alpha_min": 255,
+    "alpha_max": 255
+  }
+]

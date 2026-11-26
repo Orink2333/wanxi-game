@@ -1,0 +1,20 @@
+{
+  "tool": "built-in image_gen",
+  "reference": "Wanxi/Assets/Resources/HomeLayout/desk-layout.png",
+  "assets": [
+    {
+      "asset": "desk-clean-plate.png",
+      "transparent_background": false,
+      "prompt": "Use case: precise-object-edit. Edit target: supplied original 1840x1035 game homepage illustration. Make a clean background plate for lifting ONLY the large pink spiral notebook at the extreme upper left. Remove the notebook, all its spiral rings, page edges and its cast shadow. Reveal the plain pale peach desk underneath, and reconstruct the small part of the purple drawing tablet that was hidden underneath that notebook, continuing the tablet's same perspective, outline, corner and muted purple fill naturally. Keep the nearby black-haired girl's polaroid photo exactly intact in position, size, framing and contents. Keep EVERY OTHER object, their cast shadows, layout, colors, text, logo, style and canvas framing unchanged. All edits confined to the notebook footprint at x0-505,y0-358, plus tiny necessary edge cleanup. Do not add objects, patterns, new text, decoration or texture. Match original restrained flat pastel hand-painted linework. Same landscape composition and alignment. This is a production clean plate, no notebook may remain in the upper-left.",
+      "path": "Wanxi/Assets/Resources/SettingsBook/desk-clean-plate.png",
+      "sha256": "bc7c7a4eb4dc5b331aebcb461c10b77867e3240bf3bc021a46e74b98b1b808f2"
+    },
+    {
+      "asset": "desk-book-cutout.png",
+      "transparent_background": true,
+      "prompt": "Use case: background-extraction. Extract ONLY the pink spiral notebook in the extreme upper-left from this original game illustration into a transparent sprite. Keep the SAME full 1840x1035 canvas framing and notebook position: notebook remains at x0-505,y0-358, clipped by the original top and left canvas edges. Do not center or enlarge it. Preserve original pixel appearance, pink cover, purple spiral rings, cream page edges, perspective and hand-painted outlines. Remove EVERYTHING ELSE to true transparent alpha: desk, blue/purple cast shadows, girl's photo, drawing tablet and every other object must be absent. In particular no triangular pale background wedges or fragments of the nearby photo/tablet may cling to the notebook lower/right edge. Keep crisp natural antialiasing and no added glow. Exact original notebook shape and placement, full canvas, transparent remainder.",
+      "path": "Wanxi/Assets/Resources/SettingsBook/desk-book-cutout.png",
+      "sha256": "123b61478b6313ea6eb4cea57f7ff180cd9f32f3029825a08bcc49e7f63f9591"
+    }
+  ]
+}

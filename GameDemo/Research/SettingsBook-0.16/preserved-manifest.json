@@ -1,0 +1,733 @@
+{
+  "baseline": "Wanxi-StudioLife-0.14-UnityProject.zip",
+  "files": [
+    {
+      "path": "Assets/Resources/CartoonFlowers/card-alstroemeria.png",
+      "sha256": "0c6be7ceb817690604c39b0c5a240dffa32eb29e95866e3e44259a8efbadacad"
+    },
+    {
+      "path": "Assets/Resources/CartoonFlowers/card-alstroemeria.png.meta",
+      "sha256": "dbc7d5556309ad72448f6da75283288200e69cde99013683d55287faa7eb4814"
+    },
+    {
+      "path": "Assets/Resources/CartoonFlowers/card-campanula.png",
+      "sha256": "3466f833b2cea62014a8e41029010be09b7f7de7fc858cc2df0079e640eacca4"
+    },
+    {
+      "path": "Assets/Resources/CartoonFlowers/card-campanula.png.meta",
+      "sha256": "6d78ed9c247d7fdc104d8ae11df6b0f578232e66bd5423841f6a3d4e88cab7df"
+    },
+    {
+      "path": "Assets/Resources/CartoonFlowers/card-freesia.png",
+      "sha256": "c5f90bdb94d67d98057f2355528a420ce370daae0aeb74d29f7686b612973944"
+    },
+    {
+      "path": "Assets/Resources/CartoonFlowers/card-freesia.png.meta",
+      "sha256": "0b2556bdeeefb5689ae22d4263284147b6409cfe02d77046d97046cbcaa2c8d2"
+    },
+    {
+      "path": "Assets/Resources/CartoonFlowers/card-lisianthus.png",
+      "sha256": "cc1ecac295fd85dffaec8285a373bb549d14895ba5f9ca132eb3bd1696f4c225"
+    },
+    {
+      "path": "Assets/Resources/CartoonFlowers/card-lisianthus.png.meta",
+      "sha256": "9a44018de6665ea18a5fae7f46b433ac8a25251480c2c129a9d9279ef008da3c"
+    },
+    {
+      "path": "Assets/Resources/CartoonFlowers/card-orange-rose.png",
+      "sha256": "6b8600fabda29819e7474c3ee08393031e86a6d5f2b24cfe0798b52ccad74e23"
+    },
+    {
+      "path": "Assets/Resources/CartoonFlowers/card-orange-rose.png.meta",
+      "sha256": "485d12f5e5e96a25682fc25a8794083dbb0eaa1bf646796e49936c099892f6e5"
+    },
+    {
+      "path": "Assets/Resources/CartoonFlowers/card-ranunculus.png",
+      "sha256": "efc0ad08275eb54a56a7097169a5c7a6753aa388a246db1d9225b83ab01bc720"
+    },
+    {
+      "path": "Assets/Resources/CartoonFlowers/card-ranunculus.png.meta",
+      "sha256": "3df561d1ecf16a27db8d6ba5a51c2bbc61417fcdce4b3a4fafbfd26505f07c31"
+    },
+    {
+      "path": "Assets/Resources/CartoonFlowers/card-red-rose.png",
+      "sha256": "0f8ce66553e417e23247e971d1880d39fdb7eb4d4301a3ba72e42646578457f9"
+    },
+    {
+      "path": "Assets/Resources/CartoonFlowers/card-red-rose.png.meta",
+      "sha256": "eb0611ee05a68fb213f71fb66f5642ced2549466d2deb2998b4eebe9a320cd7f"
+    },
+    {
+      "path": "Assets/Resources/CartoonFlowers/card-red-tulip.png",
+      "sha256": "6ed4e417543f243f6639aefeabfcdb491dfd9e72cd2e44b46295c58b71dea66a"
+    },
+    {
+      "path": "Assets/Resources/CartoonFlowers/card-red-tulip.png.meta",
+      "sha256": "28655f79fb464b1786ef613352369476fe3f456151a08dbe2b43b1406e2ec93e"
+    },
+    {
+      "path": "Assets/Resources/CartoonFlowers/catalog.json",
+      "sha256": "e61bafad48a76edbd1de25b95476fd7f470869b3e3be5b9f2596f2a648b26581"
+    },
+    {
+      "path": "Assets/Resources/CartoonFlowers/catalog.json.meta",
+      "sha256": "6d6fe00b76b8ae3328b395cd52f7e6cf229b4483310b762fdcdf1a1896282e83"
+    },
+    {
+      "path": "Assets/Resources/CartoonFlowers/flower-alstroemeria.png",
+      "sha256": "46bc478594f5d9c4c128da2a78aca5a381caa2e6fe600a783483362a3ae5dfc2"
+    },
+    {
+      "path": "Assets/Resources/CartoonFlowers/flower-alstroemeria.png.meta",
+      "sha256": "27f041c75ac63491f6634ac5b43f0634c252fd199ea1b92d16b9b9dd5558b77c"
+    },
+    {
+      "path": "Assets/Resources/CartoonFlowers/flower-campanula.png",
+      "sha256": "ac2c1ecabbdd23995bcb7f9d028b3fc6604430d54d20d98f19f5106704a2e162"
+    },
+    {
+      "path": "Assets/Resources/CartoonFlowers/flower-campanula.png.meta",
+      "sha256": "0a3655d002b74c34d869fdb802b29d8c62a88e9696b940c570804e8e62f10a5e"
+    },
+    {
+      "path": "Assets/Resources/CartoonFlowers/flower-freesia.png",
+      "sha256": "a93dc463bf43eeba08866a0e0a8b1f0d2fa5030540aed2e215cf03990444cf17"
+    },
+    {
+      "path": "Assets/Resources/CartoonFlowers/flower-freesia.png.meta",
+      "sha256": "e46f858ba2ac596067468eb1c4a853eb186867c44e2cb3d6cefc332ad31ae840"
+    },
+    {
+      "path": "Assets/Resources/CartoonFlowers/flower-lisianthus.png",
+      "sha256": "b266f697bd76dfc85310d2fef885776f932d88134c4d019d989ee47409d8bb59"
+    },
+    {
+      "path": "Assets/Resources/CartoonFlowers/flower-lisianthus.png.meta",
+      "sha256": "917fd194e256a1e0f43b3f7f7425d0885a260e376a8505acf1c413ecb6d4342c"
+    },
+    {
+      "path": "Assets/Resources/CartoonFlowers/flower-orange-rose.png",
+      "sha256": "96f7981ac9feb965a45aeb44fb2786b96a2527867c3ce6a0ea8d2ccccfcfc9cb"
+    },
+    {
+      "path": "Assets/Resources/CartoonFlowers/flower-orange-rose.png.meta",
+      "sha256": "904dcd8489e9fc9a1c382b3882e7f4dc55fe0e1a8c11d0caa99a1eb0e09e53c1"
+    },
+    {
+      "path": "Assets/Resources/CartoonFlowers/flower-ranunculus.png",
+      "sha256": "6921385bc56c57b504a4195ef5ab4091540a283ee7648f61cda51559d06015c0"
+    },
+    {
+      "path": "Assets/Resources/CartoonFlowers/flower-ranunculus.png.meta",
+      "sha256": "274b019e31c178c641073af9f191d6542f72880016c49a333573606016ebaaff"
+    },
+    {
+      "path": "Assets/Resources/CartoonFlowers/flower-red-rose.png",
+      "sha256": "fa6a3b7de99f62c482029120eb8a1951b698e57bd4e3ae578d9cee9552283db4"
+    },
+    {
+      "path": "Assets/Resources/CartoonFlowers/flower-red-rose.png.meta",
+      "sha256": "8742ec9b5e16f24abcf904b38bfd2997f7b245689d17b05faab32fb1c8ab7578"
+    },
+    {
+      "path": "Assets/Resources/CartoonFlowers/flower-red-tulip.png",
+      "sha256": "16e28e574052c0a7d98147af8d6a2221946ded3fcd760195c929f80dfe262040"
+    },
+    {
+      "path": "Assets/Resources/CartoonFlowers/flower-red-tulip.png.meta",
+      "sha256": "941c15162782506c4571a05bf0141315f988e166e7db9b121322efad68d61ba0"
+    },
+    {
+      "path": "Assets/Resources/Chapter02Layers/backs.png",
+      "sha256": "d77832d80161f0e67a7f2d158ccc4d5b5d17bbb9ad2126406ba0010bb8fbaa57"
+    },
+    {
+      "path": "Assets/Resources/Chapter02Layers/backs.png.meta",
+      "sha256": "15932e273be11af49134af31aa48cb8763a7b9b3025930f99632b7f4e22ebe8e"
+    },
+    {
+      "path": "Assets/Resources/Chapter02Layers/catalog.json",
+      "sha256": "248178c488c0a22abf8e7ebdc7cbcccc496dbaa2eeb3556e0fa3e237a060f019"
+    },
+    {
+      "path": "Assets/Resources/Chapter02Layers/catalog.json.meta",
+      "sha256": "e1c1e2c543bea1b69bb0698f32f4b968435c975c1e33216be8f7f466e4376cd3"
+    },
+    {
+      "path": "Assets/Resources/Chapter02Layers/clerk.png",
+      "sha256": "f1874e53759f9a6767ad3191090f8afc628287511d25211eb2ecac29647ed504"
+    },
+    {
+      "path": "Assets/Resources/Chapter02Layers/clerk.png.meta",
+      "sha256": "5e7f33a4c3aa299a7e9ed66e3bd95d32bf774f4569e0b408e1de54886e1c48a9"
+    },
+    {
+      "path": "Assets/Resources/Chapter02Layers/detail.png",
+      "sha256": "f0437550816b16a138d12da9e90f71c1597b8b58c3760c2da5f5aa7931d67814"
+    },
+    {
+      "path": "Assets/Resources/Chapter02Layers/detail.png.meta",
+      "sha256": "7118a2605bc25d878236e1faa715fef4e72796f1a8d48a63f8594cef72c16fb8"
+    },
+    {
+      "path": "Assets/Resources/Chapter02Layers/front.png",
+      "sha256": "baa9bca7a34803be9ebf7ab59fe3e69d8115c1a23f207b19e652a499ede30847"
+    },
+    {
+      "path": "Assets/Resources/Chapter02Layers/front.png.meta",
+      "sha256": "e8f21b2a73f47baedadc59694bfc40dd97df5c7bf240d9c4cc3de4db8882a895"
+    },
+    {
+      "path": "Assets/Resources/Chapter02Layers/heart.png",
+      "sha256": "40ccccf8542101dfc48e21d3f91ed030218df578bf50393c31345242742f6fb9"
+    },
+    {
+      "path": "Assets/Resources/Chapter02Layers/heart.png.meta",
+      "sha256": "d7b2030e45d9cf62ca437ea6b423cdb1e84c9b01a43a504b69d1b228a6286dde"
+    },
+    {
+      "path": "Assets/Resources/Chapter02Layers/hug.png",
+      "sha256": "dbc19413fbfd52a2de5b2d8df5aa71f40359f4eb706dae171985586d0175749c"
+    },
+    {
+      "path": "Assets/Resources/Chapter02Layers/hug.png.meta",
+      "sha256": "c8132e8a9514dcaa28fc1b4892e966fa186f880890180b6df5c4db1bdd3af3c9"
+    },
+    {
+      "path": "Assets/Resources/Chapter02Layers/lin-bubble.png",
+      "sha256": "74d146fb31afa29b36bf9298461d756867ac6b9b68ab916c4c570754e1dea881"
+    },
+    {
+      "path": "Assets/Resources/Chapter02Layers/lin-bubble.png.meta",
+      "sha256": "b3b664af986498ed5bdf42f887087e5ea8389791ac9ae8af62740e940ffe2715"
+    },
+    {
+      "path": "Assets/Resources/Chapter02Layers/parts.png",
+      "sha256": "e7182e52a9baed2de52a2fc290032334ebf9ccbe6d9d85a3b0c441508fd8a903"
+    },
+    {
+      "path": "Assets/Resources/Chapter02Layers/parts.png.meta",
+      "sha256": "91587e6a291a66bfffd20b1f0ef64af4fdf72d08190eb48464e62644da645185"
+    },
+    {
+      "path": "Assets/Resources/Chapter02Layers/question.png",
+      "sha256": "db0abd608a3ad84d921d496c8360dea89e169cbfc11608890ce48002654c8a48"
+    },
+    {
+      "path": "Assets/Resources/Chapter02Layers/question.png.meta",
+      "sha256": "0688ed2f41310c8d8b6b1e64ff861189a4a90afd2ff07a177b59544ac4e32185"
+    },
+    {
+      "path": "Assets/Resources/Chapter02Layers/shop.png",
+      "sha256": "b3ff2791370da7ff8335eb712ae401a3ef4d6049776fbc614aebeaa82931b40a"
+    },
+    {
+      "path": "Assets/Resources/Chapter02Layers/shop.png.meta",
+      "sha256": "20fb772ca3b7e7556375cb70d66656cf3b1955d3979f458261bd34418dbb2469"
+    },
+    {
+      "path": "Assets/Resources/Chapter02Layers/street.png",
+      "sha256": "07ced99faffbd7def5b684c4e36017fac90bd9782442bce1021a0ca35da35b73"
+    },
+    {
+      "path": "Assets/Resources/Chapter02Layers/street.png.meta",
+      "sha256": "494073e77ad1003ad1d086a524757425ccee924263d250539d9b42e18aab3531"
+    },
+    {
+      "path": "Assets/Resources/Chapter02Layers/surprise.png",
+      "sha256": "4b1a4441badedc24965a1af0cb15544b58aec64aa956e5c665022ae84bed5ee7"
+    },
+    {
+      "path": "Assets/Resources/Chapter02Layers/surprise.png.meta",
+      "sha256": "1d0b96666559d8ceb00af5db966ddb3f02c2a29731d3c9102c527c861596171b"
+    },
+    {
+      "path": "Assets/Resources/Chapter02Layers/vase.png",
+      "sha256": "143a602f9592d01eec6d71c911e43f7eb363e090767752b39eb1effaed444fc0"
+    },
+    {
+      "path": "Assets/Resources/Chapter02Layers/vase.png.meta",
+      "sha256": "aed7a3b6d1d351eab0920d61878ad315c95a333568036ea6e5bb2d587679d47e"
+    },
+    {
+      "path": "Assets/Resources/Chapter02Layers/walk.png",
+      "sha256": "8992ed315235503f839763c060f8cdbaaeba81d13c71f7eb541bc8b3cc163ac9"
+    },
+    {
+      "path": "Assets/Resources/Chapter02Layers/walk.png.meta",
+      "sha256": "fbbca1e0e2b13c8110f76158797fdacacfb463cbc46be65dc307b4683b2cfa1c"
+    },
+    {
+      "path": "Assets/Resources/Chapter02Layers/xia-bubble.png",
+      "sha256": "bab4a7a3e7c8b630df5430d09a6e5ad0fa351219b5c39b02a874071a521197d2"
+    },
+    {
+      "path": "Assets/Resources/Chapter02Layers/xia-bubble.png.meta",
+      "sha256": "92fee51f637c2c9ee3bc6d0669636f70afdbdeb16af385cbc13504b392cf455f"
+    },
+    {
+      "path": "Assets/Resources/FloristPolish/bow.png",
+      "sha256": "d05e4827cb1090670fc0a686cfb7cf66aaf869f4bacfd04a8631c9651d42e553"
+    },
+    {
+      "path": "Assets/Resources/FloristPolish/bow.png.meta",
+      "sha256": "b62378a66a5da0d10b3c162c8c6f211225bb7f1ddb702736812bf723921db4aa"
+    },
+    {
+      "path": "Assets/Resources/FloristPolish/catalog.json",
+      "sha256": "85ce9230f580bb12c5542ca1ff8b2b92e60a29b1477295b0c426cca22820e348"
+    },
+    {
+      "path": "Assets/Resources/FloristPolish/catalog.json.meta",
+      "sha256": "2f3fae3b6f3155e684fd162079dec7175f61ce0ab8be1bde44a7fda2b864cb41"
+    },
+    {
+      "path": "Assets/Resources/FloristPolish/filler.png",
+      "sha256": "2e77db7c12e957401b5c4dce9730d4644f71bba61377c5a91e1818672ca907e0"
+    },
+    {
+      "path": "Assets/Resources/FloristPolish/filler.png.meta",
+      "sha256": "4db7c407a03c9daaacfbc59cf392ced3313f8507eda99c3487df4da329bda723"
+    },
+    {
+      "path": "Assets/Resources/FloristPolish/flower-alstroemeria.png",
+      "sha256": "f6359881d0bb608f203abe3b1003f7af3011732ca2795562d791f47a2f532fa5"
+    },
+    {
+      "path": "Assets/Resources/FloristPolish/flower-alstroemeria.png.meta",
+      "sha256": "6e7b8e5af68ca8261fcada7bac544ca0560481a1403ecbd8f007c5b6802f4138"
+    },
+    {
+      "path": "Assets/Resources/FloristPolish/flower-bucket.png",
+      "sha256": "77fad5d1d1d5982f3523f327f7277f02205559b23b9d73d5736c3cdd46c045ed"
+    },
+    {
+      "path": "Assets/Resources/FloristPolish/flower-bucket.png.meta",
+      "sha256": "0f40388656f64b38e718e5bb67148be29a754e2411b3fd50a7bcaa6ca35bbfe5"
+    },
+    {
+      "path": "Assets/Resources/FloristPolish/flower-campanula.png",
+      "sha256": "38408989c6224f7c37765be0feae49bb45eda920345787ae5581817b5f666ffc"
+    },
+    {
+      "path": "Assets/Resources/FloristPolish/flower-campanula.png.meta",
+      "sha256": "84a4e6a0ad25c49c960f2c282ac9610a23739570c98e808eac0ada2405d74d53"
+    },
+    {
+      "path": "Assets/Resources/FloristPolish/flower-freesia.png",
+      "sha256": "f3bbd6a2b5a80406fadfa252ffdbd21042dc98a7a85b8fb5eb8dbf6c6463049f"
+    },
+    {
+      "path": "Assets/Resources/FloristPolish/flower-freesia.png.meta",
+      "sha256": "4bbda4d0455cd6e1ffed574a312dd4089999d4e7af07d86b85ff6543351e785c"
+    },
+    {
+      "path": "Assets/Resources/FloristPolish/flower-lisianthus.png",
+      "sha256": "9ad7763c0205fe2bd09e52608ddb55d7d4377d45c82a69d83ca57fa5e4561dbd"
+    },
+    {
+      "path": "Assets/Resources/FloristPolish/flower-lisianthus.png.meta",
+      "sha256": "24360b7a3f283f5cfed5c28dd319fb60fbfd11c0d4065e66a18804b453d530f2"
+    },
+    {
+      "path": "Assets/Resources/FloristPolish/flower-orange-rose.png",
+      "sha256": "fd52a2c7d1450662a77f7b2d1f70cd810ea3c53de5aa20206ef253c2b42132d2"
+    },
+    {
+      "path": "Assets/Resources/FloristPolish/flower-orange-rose.png.meta",
+      "sha256": "81d393c5078a743447b9f73f51455bbf540a47ec759cdb4a27119ec2f8c1882b"
+    },
+    {
+      "path": "Assets/Resources/FloristPolish/flower-ranunculus.png",
+      "sha256": "129033e07c2bfff1ad08a7001ac796436051a98237783715e859db6eb50ead51"
+    },
+    {
+      "path": "Assets/Resources/FloristPolish/flower-ranunculus.png.meta",
+      "sha256": "faee0e77d54233f0c150bd562b21d94596571e65c126c6bbd7dea9652ce76172"
+    },
+    {
+      "path": "Assets/Resources/FloristPolish/flower-red-rose.png",
+      "sha256": "cd6988c4845af4fd516f459c990a76d01a9c60f6d22e0bae07031587edfec43d"
+    },
+    {
+      "path": "Assets/Resources/FloristPolish/flower-red-rose.png.meta",
+      "sha256": "e1d2aac1a4f6deb6649527a8518c2c21853109df0e0bed189a7fc97b6e78d33c"
+    },
+    {
+      "path": "Assets/Resources/FloristPolish/flower-red-tulip.png",
+      "sha256": "92661e1aa925713ed5b75519f14813a40f4696a638437a6ddd133149ea954e80"
+    },
+    {
+      "path": "Assets/Resources/FloristPolish/flower-red-tulip.png.meta",
+      "sha256": "b25b5738172c0a2c9e0d29f03e28d327067817fe2b2a31f0e120080605e3463b"
+    },
+    {
+      "path": "Assets/Resources/FloristPolish/foliage.png",
+      "sha256": "16b5a1c460c2fd48d456b211f2311aad93d833aad26e1ec8c5ae7c745763c4f8"
+    },
+    {
+      "path": "Assets/Resources/FloristPolish/foliage.png.meta",
+      "sha256": "965605e297712f7f23752cf13e00db1e7ccd8fa7aeea81a191732a696c9cacb7"
+    },
+    {
+      "path": "Assets/Resources/FloristPolish/label-card.png",
+      "sha256": "fd06e4d41e66ef5d87e164864210fb1dcb934ed626de0401019f869392351175"
+    },
+    {
+      "path": "Assets/Resources/FloristPolish/label-card.png.meta",
+      "sha256": "a994617629f4060185d690b91d23d7e4eb3a1a26988bed3f9284a21f0f5f2c47"
+    },
+    {
+      "path": "Assets/Resources/FloristPolish/option-card.png",
+      "sha256": "830e852aa81e67421b00e35cf629542a23289b0063f4398218cfadf2b4e0704b"
+    },
+    {
+      "path": "Assets/Resources/FloristPolish/option-card.png.meta",
+      "sha256": "d6a7c59213dbaa10520e4c9627dedf86da2b59734930af2093de980c11738681"
+    },
+    {
+      "path": "Assets/Resources/FloristPolish/packing-mat.png",
+      "sha256": "a7fc3b11f38f08243958b5cc46ee2ab6bc2c7b05127772f101f7e69bc9a98d4f"
+    },
+    {
+      "path": "Assets/Resources/FloristPolish/packing-mat.png.meta",
+      "sha256": "4c5e3bb501a7398b954ed91ac7ebdf2b7eebb7c1533cd24bd5a1fdedfc5bef41"
+    },
+    {
+      "path": "Assets/Resources/FloristPolish/shelf-plank.png",
+      "sha256": "bb6fd824bd2650e0a6213c65776c3e8aead007af0140d02f7094c49794ae1117"
+    },
+    {
+      "path": "Assets/Resources/FloristPolish/shelf-plank.png.meta",
+      "sha256": "16ec8e2071dc2e2bfeae1626c933bc8f68c43a881dbb9b763f45eb0e70619fb5"
+    },
+    {
+      "path": "Assets/Resources/FloristPolish/statice.png",
+      "sha256": "0e85fc3aab72228b4b9efdb4a87914e1888e6fc1ad800dc4d1f56c78fc6d55d1"
+    },
+    {
+      "path": "Assets/Resources/FloristPolish/statice.png.meta",
+      "sha256": "9ba47a4c06cdbe5b15dc0c0ae5a142a434739e9de1676a5f690866866488cfbb"
+    },
+    {
+      "path": "Assets/Resources/FloristPolish/wrapping-papers.png",
+      "sha256": "887f954786e348cc784b51d541623a7f72e986606b44880f222e9dd35a367e17"
+    },
+    {
+      "path": "Assets/Resources/FloristPolish/wrapping-papers.png.meta",
+      "sha256": "d745fbcea60f9a0da2affc64b85a5dbc75b7d93b48710deb3845216d780bc9af"
+    },
+    {
+      "path": "Assets/Resources/HomeLayout/desk-layout.png",
+      "sha256": "c91136cfd542d48d1bf60889308a8535915de952c3ba094fb16fb7bd89bdc4be"
+    },
+    {
+      "path": "Assets/Resources/HomeLayout/desk-layout.png.meta",
+      "sha256": "8c78bef009a9a8b6f41548643b0757c0b0e397a844e68ec66af7fc2e8e6443b2"
+    },
+    {
+      "path": "Assets/Resources/Music/WanxiOriginalV2.mp3",
+      "sha256": "107de15b48bcc59567f60c59d12d918f83faf6710d8d0e2d870c04025ae115db"
+    },
+    {
+      "path": "Assets/Resources/Music/WanxiOriginalV2.mp3.meta",
+      "sha256": "014b60b97af66035ee112afac00346cc3d8b7a6c50e8daf3013ea416e1369e14"
+    },
+    {
+      "path": "Assets/Resources/Sounds/PageTurn.wav",
+      "sha256": "6a8866f598d41ade3d8d4a59d1decc914c6c1282a39cb318ef52573af0a76735"
+    },
+    {
+      "path": "Assets/Resources/Sounds/PageTurn.wav.meta",
+      "sha256": "68555da07f274f0bc209735b955c0e5c24133f6425c73a58f7a153044cf1a1df"
+    },
+    {
+      "path": "Assets/Resources/Sounds/PencilWriting.wav",
+      "sha256": "1683acb6f1a50ed9e0a5fa2809350c8bbec563dfa4705707edfcb243c7bd1a50"
+    },
+    {
+      "path": "Assets/Resources/Sounds/PencilWriting.wav.meta",
+      "sha256": "95759a403e95cdab61e74a7454c162f04c174e1ecd47966b7ea857cec58d57f7"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/bow.png",
+      "sha256": "3b2f60c2b0d9622ce001f84276f12a0363595037b4708683d6bb4a3e65dce429"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/bow.png.meta",
+      "sha256": "327364b995fab41e27e220480f1e11333076ed7ffe43647a0ff16735c42da8e4"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/card-alstroemeria.png",
+      "sha256": "53e00cdf6fb0ddd04160c8ea590ebc1f4b153006f3b7e0deeb8b76086df8d8ff"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/card-alstroemeria.png.meta",
+      "sha256": "1cc8b2a09fbb5ccce4fb29b3ce3a873942449c444aebc3e4d0f37283e53e0e3d"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/card-campanula.png",
+      "sha256": "332bea2db32796535db2f518e136fd1c127063af570ef989b56e2f092fc18906"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/card-campanula.png.meta",
+      "sha256": "d345e55ff1787e04b345a375d2699121a1e6f992a08eb4419e2f9a592c18a489"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/card-freesia.png",
+      "sha256": "21d8be874344027ca36d2477af0bb99a3cace4086a2710dd1586e9a5cb8ae027"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/card-freesia.png.meta",
+      "sha256": "1dbc9be488786ad659dd2b105b7f06d1f1429b63c063542b889482a431656df9"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/card-lisianthus.png",
+      "sha256": "82968d78e6e01f4a2406ebe9dcebac7c069e2795cb836abfd450d86a79ded0f7"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/card-lisianthus.png.meta",
+      "sha256": "2f093cbdd359ab4db9d0f158ba5f317de7476cc26fa3a2d45cca0faefa25679e"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/card-orange-rose.png",
+      "sha256": "528fc6956d1ed9273d395932c114316e313ba3becd7186f4d4c74cd36e657253"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/card-orange-rose.png.meta",
+      "sha256": "837550360f84b478d5b0fad379d1e4142560b282426c4c74f20bf4762bdaffb6"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/card-ranunculus.png",
+      "sha256": "56a3e6a2fcd3553909ad8b6961d77a7cc0815fda2429ece954a2896bc5896171"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/card-ranunculus.png.meta",
+      "sha256": "3b21c916229fbed822248be5573bfe1d3e76403589656c7aa7a7065378d76a85"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/card-red-rose.png",
+      "sha256": "dc2dfb360701bc2a8a3a2d2895f72dd938b62ab64bca940b335cbf50659836fb"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/card-red-rose.png.meta",
+      "sha256": "b892f74a78465cad9969d12b5b9dc68c423464cf19cfc493aad89dffd511a113"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/card-red-tulip.png",
+      "sha256": "5173bf11fc6226f4ea8e56bf08bc7489709a9a02e5c69451fd71337c2ef0b363"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/card-red-tulip.png.meta",
+      "sha256": "c2f1e5aebc1c352d00796129b431ddba91dc793f9c8ef36be0825269caa17b2f"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/catalog.json",
+      "sha256": "8e1003a57bc4794de1937b3dcafb686d22ca024847d7960b4e8b8d78af117e58"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/catalog.json.meta",
+      "sha256": "bc5d1ad3e71297e58704f129dda93133e8a199a01a8a4e888c88df64b664c9bf"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/checkout.png",
+      "sha256": "c669715019c1ffff5d98a8e83d5de83196ea75fa9c68bae87018fbb4820dd601"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/checkout.png.meta",
+      "sha256": "22fc7f853a779134d26d6d4474acb2c5e4dfaa02d3e2388c5e4689f1b6dd657d"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/filler.png",
+      "sha256": "bfa3d89c600369518cdc39df9bd20ee66161633e7457002822add3044a957e35"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/filler.png.meta",
+      "sha256": "a247e3365c24aa19e503391c00676505066f3079ac8eabf5dea0fe8518d49e9d"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/flower-alstroemeria.png",
+      "sha256": "69dd5eb86aa2b52c0085e8e312b8e66464911a4521ffedcef715f45fdcfc49a6"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/flower-alstroemeria.png.meta",
+      "sha256": "0acedec369dd5ed8c181394264b71e0514426ab892e5b2be4c3f4fcaf732815d"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/flower-campanula.png",
+      "sha256": "e39f1de4d5ea9ea82878baa8ebb0b32eee6ead0ad818775104207bc4b61908d3"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/flower-campanula.png.meta",
+      "sha256": "25f85da2d1661e1cf68f96c13d9a8dc18d4ef0150b76afc45e03d07866507205"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/flower-freesia.png",
+      "sha256": "c3f509cb10e0d6c25eb855653a6c6e4cd83775cf1f68d965eaf835a5e0728629"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/flower-freesia.png.meta",
+      "sha256": "0178972333ee11afdfbc4a8d732a7302cbccb20ef28687b763c19e4205f634df"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/flower-lisianthus.png",
+      "sha256": "3139383e3cff5afadbff2a572100706092676a5b2efab39be3d20668c24f0c6c"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/flower-lisianthus.png.meta",
+      "sha256": "51a48c8660b9c1c74ef325fd7a59292737b0fa65c252235d45edc14745be392c"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/flower-orange-rose.png",
+      "sha256": "e57c2d09322f20a35505910b38ae20e153501937e9f90c6c649657bb7dc5b0fe"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/flower-orange-rose.png.meta",
+      "sha256": "deda7c346042d3c717c8ff2a8864f1e86cab14a92fe038d1e1786012e85da827"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/flower-ranunculus.png",
+      "sha256": "aa62a1765f5d8ff1585793537c9b66de709f9fa64ebe1aa85be7e3ed7041a4dc"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/flower-ranunculus.png.meta",
+      "sha256": "9de0f840eba4d5fb3dd03cc8933f161e1f37a603ff5b1645d151e5940cd4fb3a"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/flower-red-rose.png",
+      "sha256": "a6b25fe641296e91d98358243a5204fbf8f7400f702aa1318ec8735f292eb9e4"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/flower-red-rose.png.meta",
+      "sha256": "3a83bd1deb6c36f5a4697f28fb3bdb063becc9bf6ff8f760ac21941b5a775bbd"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/flower-red-tulip.png",
+      "sha256": "d8bf2ca657c3d73687dd69f8cb8e20223a43d238db08ff049a6158f334fc9e38"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/flower-red-tulip.png.meta",
+      "sha256": "e86592870783aae0e3f78810b11d9eba35db7db43f8b5161c757c75a62bdabcb"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/foliage.png",
+      "sha256": "4c22aedd415e95d981b2e04a7d4a184690720e001c7bd8a712495e3c01c6a93a"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/foliage.png.meta",
+      "sha256": "f0d684073324f5f2548008a89de573a72252cec642d1dda77f7c6b7b00188c58"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/hand.png",
+      "sha256": "42ea734cea31762bb56e2c3e8d35e1079eeea4b1601da590f33c9c9da15bd7a0"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/hand.png.meta",
+      "sha256": "8bf64b1708d13052b3adaa7b986dcef78966ac56a4fdf009f14b3bdae565d2cb"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/home-sofa.png",
+      "sha256": "71b48608ec3b5b97c2132935b1f68e08fe6bfff4390e077427219daa2d7ca59e"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/home-sofa.png.meta",
+      "sha256": "4abdde4d9aebcb1f9ed046539c8b853f2c8a8c1b78adac430e37afd8235f42e0"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/inspection.png",
+      "sha256": "0a6a948c5cdd8580ed1951d38fec1d169a3124950c57fdfd4dc1f3cced5e125a"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/inspection.png.meta",
+      "sha256": "bca34369b27c6dd049ba668c93138222e9322dad95105ed7d6d1f9a5e8fbaf8c"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/leaving-front.png",
+      "sha256": "b4035da7fd94d127c2edfcaea350973eee65f05a6508f805212593891efd79ed"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/leaving-front.png.meta",
+      "sha256": "ca6df5537d24198a396ac698692e26862172dfa48aef885e6060773991ef0a01"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/shelf-final.png",
+      "sha256": "460cecd7c0f1c60f61b4c1f897a5df7f2a5ea9a836f4b763759be9101b8c0535"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/shelf-final.png.meta",
+      "sha256": "222a561409cb68962ebc6a4417b81f0575ed2da88ba8199fb2e3ffdbfea25ddc"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/statice.png",
+      "sha256": "8d2a234cade4fe8d3345cf1260d5dbf486c36a257a52cf355ef53c142d9fc89f"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/statice.png.meta",
+      "sha256": "8542a28825b5eec34d1263fbf0e639668b1d56cd11e7170ddac5a7b8001afc43"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/tabletop.png",
+      "sha256": "005d35c403837d5e02bc95eebd704747e13c71f3c5e6669bd9d7622c8bc0e84c"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/tabletop.png.meta",
+      "sha256": "900c757032e6019eab75c34c1a5c3ff70aa449c8718bf63e6cfff066b8ad3f2c"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/wrapping-papers.png",
+      "sha256": "2797ae8fe89379e4a94e2496e9f27bb0abed63085fc378465dbc6078d2f2660a"
+    },
+    {
+      "path": "Assets/Resources/StoryboardTeam/wrapping-papers.png.meta",
+      "sha256": "94a8914954010eb4060404a7e85cc1e71bbd2c667359a05d8a957906fc92993d"
+    },
+    {
+      "path": "Assets/Shell/Runtime/BouquetState.cs",
+      "sha256": "46a1ff5b08241a97c4e707dfe7490a225e07b9e1df8011addf8b5c639d1a5b57"
+    },
+    {
+      "path": "Assets/Shell/Runtime/BouquetView.cs",
+      "sha256": "19564d563219e92acb8adecf9be00cb1f9e48ab5efad5bcc6a6517fc3d779b7c"
+    },
+    {
+      "path": "Assets/Shell/Runtime/ChapterOpening.cs",
+      "sha256": "d8582f8872a7231f4e383ecc4c4a6a847adf10ef27202c3ff2e560280f48112c"
+    },
+    {
+      "path": "Assets/Shell/Runtime/DeskClock.cs",
+      "sha256": "db952ef6c75afdd2db012864cf9a9d974223208926d7f2a375fac083d87e96d4"
+    },
+    {
+      "path": "Assets/Shell/Runtime/HomeDesk.cs",
+      "sha256": "c58a6b250fd43c50a5eff404f921ce3864f5b9a3253edb005daa6b9a88eef178"
+    },
+    {
+      "path": "Assets/Shell/Runtime/LayeredAftermath.cs",
+      "sha256": "31137e1085242ee5ce0a654ecb0b2366897026ea78eecbf11a1f3cdd186cd751"
+    },
+    {
+      "path": "Assets/Shell/Runtime/LayeredPrologue.cs",
+      "sha256": "2952cf6d48e1af8329394577188606cab7082bb5a355529c9f14e9d07225c843"
+    },
+    {
+      "path": "Assets/Shell/Runtime/NotebookCategoryTurn.cs",
+      "sha256": "ea1bbd232a1d598ab3342d8b7d9930b91cfb2455c2bf404e734f874e0ccf2810"
+    },
+    {
+      "path": "Assets/Shell/Runtime/NotebookFoley.cs",
+      "sha256": "08ab7ef938536f02c60aa952d4685f5a4dc71655bff7090cff85ffb0fceba1e2"
+    },
+    {
+      "path": "Assets/Shell/Runtime/OpeningSequence.cs",
+      "sha256": "c48bfced57e9865efc0600c32a894e7b33e519416dc4317a7d02042f53bb3146"
+    },
+    {
+      "path": "Assets/Shell/Runtime/StoryboardChapter.cs",
+      "sha256": "7b4c04efdf894da002161217e0b2f0b03769339c5a8163f11bf4ed32ba416ea6"
+    },
+    {
+      "path": "Assets/Shell/Runtime/StoryboardFlorist.cs",
+      "sha256": "91cad063e6538ae9c6f1d372db0070aeb50f04b07627f9e0d8ef8236f4f726f1"
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+[
+  {
+    "id": "flower-campanula",
+    "prompt": "Use case: illustration-story. Production sprite for our handmade chibi narrative game. Image 1 is the PRIMARY flower drawing style reference; image 2 is the team's character line-and-fill style reference. Draw the flower in exactly the same SIMPLE CARTOON vocabulary as the flowers held by the two girls in image 1: rounded chunky shapes, bold slightly irregular dark cocoa outline, muted opaque flat pastel color fills, at most ONE simple broad shadow patch per flower, almost no internal lines. Childlike hand drawn and readable at thumbnail size. Not botanical illustration, not delicate detailed watercolor petals, no realistic veins, no engraving, no gradients, no tiny stamens. Single upright CUT stem sprite with blossoms on upper half, two or three simple olive-sage leaves, lower stem visible to grip. Centered portrait composition, entire object within generous transparent margins. True transparent background, no shadow or halo, no pot, no character, no text. Draw exactly THREE off-white downturned CAMPANULA BELLS on a gently branching stem. Each bell is a simple rounded closed upside-down cup with just three scalloped tips and no visible stamens or detailed interior. Match the three small white bells held by Lin in image 1, enlarged into a clean game sprite. Creamy white fill, very faint lavender single shadow only. Keep flowers few and wonderfully simple.",
+    "references": [
+      "D:/codex project/晚熙游戏设计/GameDemo/Wanxi/Assets/Resources/StoryboardTeam/card-campanula.png",
+      "D:/codex project/晚熙游戏设计/GameDemo/Wanxi/Assets/Resources/Chapter02Layers/front.png"
+    ],
+    "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-0b35ed9d-2679-4e65-9551-4235a6f29a61.png",
+    "tool": "built-in image_gen",
+    "output": "GameDemo/Wanxi/Assets/Resources/CartoonFlowers/flower-campanula.png"
+  },
+  {
+    "id": "flower-freesia",
+    "prompt": "Use case: illustration-story. Production sprite for our handmade chibi narrative game. Image 1 is the PRIMARY flower drawing style reference; image 2 is the team's character line-and-fill style reference. Draw the flower in exactly the same SIMPLE CARTOON vocabulary as the flowers held by the two girls in image 1: rounded chunky shapes, bold slightly irregular dark cocoa outline, muted opaque flat pastel color fills, at most ONE simple broad shadow patch per flower, almost no internal lines. Childlike hand drawn and readable at thumbnail size. Not botanical illustration, not delicate detailed watercolor petals, no realistic veins, no engraving, no gradients, no tiny stamens. Single upright CUT stem sprite with blossoms on upper half, two or three simple olive-sage leaves, lower stem visible to grip. Centered portrait composition, entire object within generous transparent margins. True transparent background, no shadow or halo, no pot, no character, no text. Draw a YELLOW FREESIA SPRIG matching exactly the simple yellow flowers held by Xia in image 1: THREE cheerful chunky five-lobed shallow trumpet-cups with a single small ochre three-prong line in each center, two oval yellow buds, a gently curved branching stem and two narrow blade leaves. Pale butter yellow, muted olive stems. Broad flat fills, no detailed ruffled petals.",
+    "references": [
+      "D:/codex project/晚熙游戏设计/GameDemo/Wanxi/Assets/Resources/StoryboardTeam/card-campanula.png",
+      "D:/codex project/晚熙游戏设计/GameDemo/Wanxi/Assets/Resources/Chapter02Layers/front.png"
+    ],
+    "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-4a552c6c-f5cb-47c1-b282-7d01dd3449d2.png",
+    "tool": "built-in image_gen",
+    "output": "GameDemo/Wanxi/Assets/Resources/CartoonFlowers/flower-freesia.png"
+  },
+  {
+    "id": "flower-orange-rose",
+    "prompt": "Use case: illustration-story. Make ONE upright cut-flower sprite for a handmade chibi narrative game. Image 1 PRIMARY STYLE reference: simple flowers drawn in the same cartoon manner as the girls, thick dark cocoa wobbly contours, flat pastel fills, one broad simple shadow patch, sparse interior marks. Image 2 is the matching sister flower sprite for line weight and simplification ONLY; ignore its surrounding haze. Thick chunky rounded silhouettes and tiny-sticker legibility. NOT a botanical painting: no fine petal layers, no fine veins, no realistic texture, no gradients, no glitter. One flower stem, two simple sage olive leaves, stem extends down for holding. Head at upper third, whole object within transparent margins. Genuine transparent background with ZERO glow, haze or shadow around object; everything outside dark contour must have zero alpha. No pot, no person, no text. An APRICOT ORANGE ROSE: one plump round flower head with a wavy scalloped outer edge, just FIVE broad overlapping petal shapes and ONE short spiral in center. No more than six internal strokes. Muted warm apricot, one peach shadow patch. Clearly a cute rose, not a realistic layered bloom. Two rounded-pointed sage leaves on a stout gently curved stem.",
+    "references": [
+      "D:/codex project/晚熙游戏设计/GameDemo/Wanxi/Assets/Resources/StoryboardTeam/card-campanula.png",
+      "C:/Users/Administrator/.codex/generated_images/01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41/exec-4a552c6c-f5cb-47c1-b282-7d01dd3449d2.png"
+    ],
+    "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-6fe6020c-c865-4ebf-821e-d982894207b5.png",
+    "tool": "built-in image_gen",
+    "output": "GameDemo/Wanxi/Assets/Resources/CartoonFlowers/flower-orange-rose.png"
+  },
+  {
+    "id": "flower-red-rose",
+    "prompt": "Use case: illustration-story. Make ONE upright cut-flower sprite for a handmade chibi narrative game. Image 1 PRIMARY STYLE reference: simple flowers drawn in the same cartoon manner as the girls, thick dark cocoa wobbly contours, flat pastel fills, one broad simple shadow patch, sparse interior marks. Image 2 is the matching sister flower sprite for line weight and simplification ONLY; ignore its surrounding haze. Thick chunky rounded silhouettes and tiny-sticker legibility. NOT a botanical painting: no fine petal layers, no fine veins, no realistic texture, no gradients, no glitter. One flower stem, two simple sage olive leaves, stem extends down for holding. Head at upper third, whole object within transparent margins. Genuine transparent background with ZERO glow, haze or shadow around object; everything outside dark contour must have zero alpha. No pot, no person, no text. A DUSTY RED ROSE: one plump round flower head with a wavy scalloped outer edge, just FIVE broad overlapping petal shapes and ONE short spiral in center. No more than six internal strokes. Muted raspberry rose red, one dusty-rose shadow patch, not vivid red. Clearly a cute rose, not a realistic layered bloom. Two rounded-pointed sage leaves on a stout gently curved stem.",
+    "references": [
+      "D:/codex project/晚熙游戏设计/GameDemo/Wanxi/Assets/Resources/StoryboardTeam/card-campanula.png",
+      "C:/Users/Administrator/.codex/generated_images/01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41/exec-4a552c6c-f5cb-47c1-b282-7d01dd3449d2.png"
+    ],
+    "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-a1acafcf-24b2-4741-822c-267f25b4c7a9.png",
+    "tool": "built-in image_gen",
+    "output": "GameDemo/Wanxi/Assets/Resources/CartoonFlowers/flower-red-rose.png"
+  },
+  {
+    "id": "flower-lisianthus",
+    "prompt": "Use case: illustration-story. Make ONE upright cut-flower sprite for a handmade chibi narrative game. Image 1 PRIMARY STYLE reference: simple flowers drawn in the same cartoon manner as the girls, thick dark cocoa wobbly contours, flat pastel fills, one broad simple shadow patch, sparse interior marks. Image 2 is the matching sister flower sprite for line weight and simplification ONLY; ignore its surrounding haze. Thick chunky rounded silhouettes and tiny-sticker legibility. NOT a botanical painting: no fine petal layers, no fine veins, no realistic texture, no gradients, no glitter. One flower stem, two simple sage olive leaves, stem extends down for holding. Head at upper third, whole object within transparent margins. Genuine transparent background with ZERO glow, haze or shadow around object; everything outside dark contour must have zero alpha. No pot, no person, no text. PALE LAVENDER LISIANTHUS: exactly TWO softly cupped flowers on one short branching stem, and one simple closed teardrop bud. Each head a rounded five-scallop cup with just TWO inner petal arcs, no detailed nested petals. Very pale lilac fill, small dull lavender shadow patch, two broad oval sage leaves. Clearly softer and more open than the rose.",
+    "references": [
+      "D:/codex project/晚熙游戏设计/GameDemo/Wanxi/Assets/Resources/StoryboardTeam/card-campanula.png",
+      "C:/Users/Administrator/.codex/generated_images/01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41/exec-4a552c6c-f5cb-47c1-b282-7d01dd3449d2.png"
+    ],
+    "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-0b9952b1-96a1-4b7e-9a8c-61c8fc6be405.png",
+    "tool": "built-in image_gen",
+    "output": "GameDemo/Wanxi/Assets/Resources/CartoonFlowers/flower-lisianthus.png"
+  },
+  {
+    "id": "flower-alstroemeria",
+    "prompt": "Use case: illustration-story. ONE upright cut-flower sprite for a handmade chibi narrative game. Image 1 PRIMARY STYLE reference: flowers use the SAME simple cartoon language as the characters, bold dark cocoa imperfect contours, flat pastel fills, at most one simple broad shadow patch. Image 2 matching sister sprite is line weight and simplification reference ONLY; ignore surrounding haze. Rounded chunky silhouettes, sticker-like small-size readability. No botanical detail, no realistic petal layers, no fine veins, no textured watercolor flecks, no fine stamens. One single stem, two simple olive sage leaves, long lower stem to grip. Flower head in upper third, entire upright object within transparent margins. True transparent background, no backdrop, no glow, haze, shadow, pot, characters or text. Keep all outline edges crisp not airbrushed. PALE LILAC ALSTROEMERIA: TWO clearly separated open flowers on short branches. Each flower has exactly SIX broad oval petals around a tiny butter yellow center; draw only THREE short purple dashes on upper petals to distinguish the species. One simple closed bud. Lilac and light pink flat fills, one simple lavender shadow. Cute and straightforward.",
+    "references": [
+      "D:/codex project/晚熙游戏设计/GameDemo/Wanxi/Assets/Resources/StoryboardTeam/card-campanula.png",
+      "C:/Users/Administrator/.codex/generated_images/01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41/exec-4a552c6c-f5cb-47c1-b282-7d01dd3449d2.png"
+    ],
+    "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-cb80847c-fe1d-4336-a839-70b64ccb8e0d.png",
+    "tool": "built-in image_gen",
+    "output": "GameDemo/Wanxi/Assets/Resources/CartoonFlowers/flower-alstroemeria.png"
+  },
+  {
+    "id": "flower-ranunculus",
+    "prompt": "Use case: illustration-story. ONE upright cut-flower sprite for a handmade chibi narrative game. Image 1 PRIMARY STYLE reference: flowers use the SAME simple cartoon language as the characters, bold dark cocoa imperfect contours, flat pastel fills, at most one simple broad shadow patch. Image 2 matching sister sprite is line weight and simplification reference ONLY; ignore surrounding haze. Rounded chunky silhouettes, sticker-like small-size readability. No botanical detail, no realistic petal layers, no fine veins, no textured watercolor flecks, no fine stamens. One single stem, two simple olive sage leaves, long lower stem to grip. Flower head in upper third, entire upright object within transparent margins. True transparent background, no backdrop, no glow, haze, shadow, pot, characters or text. Keep all outline edges crisp not airbrushed. PALE BLUSH RANUNCULUS: ONE rounded rosette flower. Its silhouette has 7 rounded scallops, inside only THREE wide concentric wavy rings around a small round center. Blush pink with pale peach center, one dull rose shadow. One tiny ball bud on short side branch, two simple sage leaves. Bold readable cartoon flower, not 30 fine petals.",
+    "references": [
+      "D:/codex project/晚熙游戏设计/GameDemo/Wanxi/Assets/Resources/StoryboardTeam/card-campanula.png",
+      "C:/Users/Administrator/.codex/generated_images/01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41/exec-4a552c6c-f5cb-47c1-b282-7d01dd3449d2.png"
+    ],
+    "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-3c510811-c896-4f5f-95c1-10119c3c16fc.png",
+    "tool": "built-in image_gen",
+    "output": "GameDemo/Wanxi/Assets/Resources/CartoonFlowers/flower-ranunculus.png"
+  },
+  {
+    "id": "flower-red-tulip",
+    "prompt": "Use case: illustration-story. ONE upright cut-flower sprite for a handmade chibi narrative game. Image 1 PRIMARY STYLE reference: flowers use the SAME simple cartoon language as the characters, bold dark cocoa imperfect contours, flat pastel fills, at most one simple broad shadow patch. Image 2 matching sister sprite is line weight and simplification reference ONLY; ignore surrounding haze. Rounded chunky silhouettes, sticker-like small-size readability. No botanical detail, no realistic petal layers, no fine veins, no textured watercolor flecks, no fine stamens. One single stem, two simple olive sage leaves, long lower stem to grip. Flower head in upper third, entire upright object within transparent margins. True transparent background, no backdrop, no glow, haze, shadow, pot, characters or text. Keep all outline edges crisp not airbrushed. A CLASSIC CORAL RED TULIP: exactly ONE upright closed egg-shaped cup with THREE softly pointed petal tips and only TWO interior curved lines. Muted warm coral red, one dusty rose simple shadow. Two long tapering sage leaves that curve outward from one stem. No extra buds or petals, no rose spiral. Unmistakable simple cute tulip cup.",
+    "references": [
+      "D:/codex project/晚熙游戏设计/GameDemo/Wanxi/Assets/Resources/StoryboardTeam/card-campanula.png",
+      "C:/Users/Administrator/.codex/generated_images/01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41/exec-4a552c6c-f5cb-47c1-b282-7d01dd3449d2.png"
+    ],
+    "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-d995b20a-f1f7-4bf0-85c0-699a5fa83648.png",
+    "tool": "built-in image_gen",
+    "output": "GameDemo/Wanxi/Assets/Resources/CartoonFlowers/flower-red-tulip.png"
+  },
+  {
+    "id": "card-campanula",
+    "prompt": "Use case: precise-object-edit. Image 1 is the EDIT TARGET: an approved reaction illustration. Image 2 is the NEW MAIN FLOWER DESIGN to insert. Image 3 is the NEW YELLOW FREESIA DESIGN to insert wherever Xia holds freesia. Edit ONLY the depicted FLOWERS AND THEIR LEAVES/STEMS, by painting their cartoon shape to match the design references at the natural small scale in the target. Absolutely preserve both characters: identical faces, exact facial expressions, eye directions, blush, silhouettes, poses, hands, hair, clothing, positions, relative size, all background, counter and warm cream paper. Preserve canvas size and crop. Flowers must remain in the SAME HANDS with stems gripped and fingers in front. No characters, expression, scenery or narrative changes. The flowers must match the new sprites' chunky dark cocoa contours, plain pastel filled shapes, very few interior lines, one simple shadow patch. NO detailed botanical petals or many fine marks. Never import the transparent sprites' external haze into the scene. No text. Lin keeps THREE simple creamy white downturned campanula bells with scalloped cup tips and NO stamens, just as image 2. Xia keeps THREE yellow cartoon freesia cups and two buds exactly as image 3. Change matching bell and freesia flowers in the two small vases to those same simplified flower designs.",
+    "references": [
+      "D:/codex project/晚熙游戏设计/GameDemo/Wanxi/Assets/Resources/StoryboardTeam/card-campanula.png",
+      "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-0b35ed9d-2679-4e65-9551-4235a6f29a61.png",
+      "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-4a552c6c-f5cb-47c1-b282-7d01dd3449d2.png"
+    ],
+    "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-37c708a1-d1ae-4e06-8077-5e42c6258bec.png",
+    "tool": "built-in image_gen",
+    "output": "GameDemo/Wanxi/Assets/Resources/CartoonFlowers/card-campanula.png"
+  },
+  {
+    "id": "card-freesia",
+    "prompt": "Use case: precise-object-edit. Image 1 is the EDIT TARGET: an approved reaction illustration. Image 2 is the NEW MAIN FLOWER DESIGN to insert. Image 3 is the NEW YELLOW FREESIA DESIGN to insert wherever Xia holds freesia. Edit ONLY the depicted FLOWERS AND THEIR LEAVES/STEMS, by painting their cartoon shape to match the design references at the natural small scale in the target. Absolutely preserve both characters: identical faces, exact facial expressions, eye directions, blush, silhouettes, poses, hands, hair, clothing, positions, relative size, all background, counter and warm cream paper. Preserve canvas size and crop. Flowers must remain in the SAME HANDS with stems gripped and fingers in front. No characters, expression, scenery or narrative changes. The flowers must match the new sprites' chunky dark cocoa contours, plain pastel filled shapes, very few interior lines, one simple shadow patch. NO detailed botanical petals or many fine marks. Never import the transparent sprites' external haze into the scene. No text. BOTH girls hold the same yellow freesia design from images 2 and 3: THREE chunky yellow shallow cups and two oval buds with the simple three-prong center line. Keep their delighted and surprised reactions unchanged. Matching yellow freesia in the right bucket should use the same simplified design.",
+    "references": [
+      "D:/codex project/晚熙游戏设计/GameDemo/Wanxi/Assets/Resources/StoryboardTeam/card-freesia.png",
+      "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-4a552c6c-f5cb-47c1-b282-7d01dd3449d2.png",
+      "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-4a552c6c-f5cb-47c1-b282-7d01dd3449d2.png"
+    ],
+    "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-1a766929-4112-46a3-8939-a385ca79430e.png",
+    "tool": "built-in image_gen",
+    "output": "GameDemo/Wanxi/Assets/Resources/CartoonFlowers/card-freesia.png"
+  },
+  {
+    "id": "card-orange-rose",
+    "prompt": "Use case: precise-object-edit. Image 1 is the EDIT TARGET: an approved reaction illustration. Image 2 is the NEW MAIN FLOWER DESIGN to insert. Image 3 is the NEW YELLOW FREESIA DESIGN to insert wherever Xia holds freesia. Edit ONLY the depicted FLOWERS AND THEIR LEAVES/STEMS, by painting their cartoon shape to match the design references at the natural small scale in the target. Absolutely preserve both characters: identical faces, exact facial expressions, eye directions, blush, silhouettes, poses, hands, hair, clothing, positions, relative size, all background, counter and warm cream paper. Preserve canvas size and crop. Flowers must remain in the SAME HANDS with stems gripped and fingers in front. No characters, expression, scenery or narrative changes. The flowers must match the new sprites' chunky dark cocoa contours, plain pastel filled shapes, very few interior lines, one simple shadow patch. NO detailed botanical petals or many fine marks. Never import the transparent sprites' external haze into the scene. No text. Lin keeps ONE clearly APRICOT ORANGE rose with five broad cartoon petals and a short spiral center, exactly image 2. Xia keeps the YELLOW freesia in image 3. Keep Xia's hand touching cheek, small blush and Lin's shy look unchanged. Only change those flower drawings.",
+    "references": [
+      "D:/codex project/晚熙游戏设计/GameDemo/Wanxi/Assets/Resources/StoryboardTeam/card-orange-rose.png",
+      "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-6fe6020c-c865-4ebf-821e-d982894207b5.png",
+      "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-4a552c6c-f5cb-47c1-b282-7d01dd3449d2.png"
+    ],
+    "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-e4040793-fd07-481f-8e44-fea374f045a3.png",
+    "tool": "built-in image_gen",
+    "output": "GameDemo/Wanxi/Assets/Resources/CartoonFlowers/card-orange-rose.png"
+  },
+  {
+    "id": "card-red-rose",
+    "prompt": "Use case: precise-object-edit. Image 1 is the EDIT TARGET: an approved reaction illustration. Image 2 is the NEW MAIN FLOWER DESIGN to insert. Image 3 is the NEW YELLOW FREESIA DESIGN to insert wherever Xia holds freesia. Edit ONLY the depicted FLOWERS AND THEIR LEAVES/STEMS, by painting their cartoon shape to match the design references at the natural small scale in the target. Absolutely preserve both characters: identical faces, exact facial expressions, eye directions, blush, silhouettes, poses, hands, hair, clothing, positions, relative size, all background, counter and warm cream paper. Preserve canvas size and crop. Flowers must remain in the SAME HANDS with stems gripped and fingers in front. No characters, expression, scenery or narrative changes. The flowers must match the new sprites' chunky dark cocoa contours, plain pastel filled shapes, very few interior lines, one simple shadow patch. NO detailed botanical petals or many fine marks. Never import the transparent sprites' external haze into the scene. No text. Lin's offered flower becomes ONE dusty raspberry RED ROSE matching image 2: five broad round petals, one bold simple spiral. Xia's other flower becomes the small THREE yellow cartoon freesia cups and two buds of image 3. Preserve the very strong embarrassed blush on BOTH girls, Lin's downward gaze and Xia's widened eyes, all hands and pose exactly. Do not add another rose.",
+    "references": [
+      "D:/codex project/晚熙游戏设计/GameDemo/Wanxi/Assets/Resources/StoryboardTeam/card-red-rose.png",
+      "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-a1acafcf-24b2-4741-822c-267f25b4c7a9.png",
+      "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-4a552c6c-f5cb-47c1-b282-7d01dd3449d2.png"
+    ],
+    "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-29c7a1af-00eb-45bf-80cb-b709152d6431.png",
+    "tool": "built-in image_gen",
+    "output": "GameDemo/Wanxi/Assets/Resources/CartoonFlowers/card-red-rose.png"
+  },
+  {
+    "id": "card-lisianthus",
+    "prompt": "Use case: precise-object-edit. Image 1 is the EDIT TARGET: an approved reaction illustration. Image 2 is the NEW MAIN FLOWER DESIGN to insert. Image 3 is the NEW YELLOW FREESIA DESIGN to insert wherever Xia holds freesia. Edit ONLY the depicted FLOWERS AND THEIR LEAVES/STEMS, by painting their cartoon shape to match the design references at the natural small scale in the target. Absolutely preserve both characters: identical faces, exact facial expressions, eye directions, blush, silhouettes, poses, hands, hair, clothing, positions, relative size, all background, counter and warm cream paper. Preserve canvas size and crop. Flowers must remain in the SAME HANDS with stems gripped and fingers in front. No characters, expression, scenery or narrative changes. The flowers must match the new sprites' chunky dark cocoa contours, plain pastel filled shapes, very few interior lines, one simple shadow patch. NO detailed botanical petals or many fine marks. Never import the transparent sprites' external haze into the scene. No text. Lin's stem becomes TWO very pale lilac LISIANTHUS cups and one closed bud exactly as image 2: five rounded scallops, just two simple inner arcs. Xia keeps THREE yellow cartoon freesia cups and two oval buds like image 3. Keep both girls' calm tender smiles and eye contact exactly.",
+    "references": [
+      "D:/codex project/晚熙游戏设计/GameDemo/Wanxi/Assets/Resources/StoryboardTeam/card-lisianthus.png",
+      "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-0b9952b1-96a1-4b7e-9a8c-61c8fc6be405.png",
+      "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-4a552c6c-f5cb-47c1-b282-7d01dd3449d2.png"
+    ],
+    "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-a2bfb1fb-4019-48fe-8f4f-13e900dfa95b.png",
+    "tool": "built-in image_gen",
+    "output": "GameDemo/Wanxi/Assets/Resources/CartoonFlowers/card-lisianthus.png"
+  },
+  {
+    "id": "card-alstroemeria",
+    "prompt": "Use case: precise-object-edit. Image 1 is the EDIT TARGET: an approved reaction illustration. Image 2 is the NEW MAIN FLOWER DESIGN to insert. Image 3 is the NEW YELLOW FREESIA DESIGN to insert wherever Xia holds freesia. Edit ONLY the depicted FLOWERS AND THEIR LEAVES/STEMS, by painting their cartoon shape to match the design references at the natural small scale in the target. Absolutely preserve both characters: identical faces, exact facial expressions, eye directions, blush, silhouettes, poses, hands, hair, clothing, positions, relative size, all background, counter and warm cream paper. Preserve canvas size and crop. Flowers must remain in the SAME HANDS with stems gripped and fingers in front. No characters, expression, scenery or narrative changes. The flowers must match the new sprites' chunky dark cocoa contours, plain pastel filled shapes, very few interior lines, one simple shadow patch. NO detailed botanical petals or many fine marks. Never import the transparent sprites' external haze into the scene. No text. Lin's stem becomes TWO open six-petal lilac ALSTROEMERIA flowers and one bud matching image 2, yellow small center and just three short purple marks on upper petals. Xia's stem becomes THREE chunky yellow freesia cups and two buds of image 3. Preserve Lin's eyes-closed happy smile and Xia's friendly waving hand and playful smile. Do not cover faces with flowers.",
+    "references": [
+      "D:/codex project/晚熙游戏设计/GameDemo/Wanxi/Assets/Resources/StoryboardTeam/card-alstroemeria.png",
+      "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-cb80847c-fe1d-4336-a839-70b64ccb8e0d.png",
+      "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-4a552c6c-f5cb-47c1-b282-7d01dd3449d2.png"
+    ],
+    "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-32bb92d3-4899-47a5-b404-bd4a76a8c97d.png",
+    "tool": "built-in image_gen",
+    "output": "GameDemo/Wanxi/Assets/Resources/CartoonFlowers/card-alstroemeria.png"
+  },
+  {
+    "id": "card-ranunculus",
+    "prompt": "Use case: precise-object-edit. Image 1 is the EDIT TARGET: an approved reaction illustration. Image 2 is the NEW MAIN FLOWER DESIGN to insert. Image 3 is the NEW YELLOW FREESIA DESIGN to insert wherever Xia holds freesia. Edit ONLY the depicted FLOWERS AND THEIR LEAVES/STEMS, by painting their cartoon shape to match the design references at the natural small scale in the target. Absolutely preserve both characters: identical faces, exact facial expressions, eye directions, blush, silhouettes, poses, hands, hair, clothing, positions, relative size, all background, counter and warm cream paper. Preserve canvas size and crop. Flowers must remain in the SAME HANDS with stems gripped and fingers in front. No characters, expression, scenery or narrative changes. The flowers must match the new sprites' chunky dark cocoa contours, plain pastel filled shapes, very few interior lines, one simple shadow patch. NO detailed botanical petals or many fine marks. Never import the transparent sprites' external haze into the scene. No text. Lin's held flower becomes ONE pale BLUSH RANUNCULUS with rounded scalloped outline, just THREE broad concentric wavy rings and round peach center, plus a small ball bud exactly as image 2. Xia keeps THREE simple yellow freesia cups and two buds like image 3. Preserve Lin's shy sidelong glance and Xia's teasing half-lidded expression EXACTLY; they remain distinct from all other reaction cards.",
+    "references": [
+      "D:/codex project/晚熙游戏设计/GameDemo/Wanxi/Assets/Resources/StoryboardTeam/card-ranunculus.png",
+      "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-3c510811-c896-4f5f-95c1-10119c3c16fc.png",
+      "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-4a552c6c-f5cb-47c1-b282-7d01dd3449d2.png"
+    ],
+    "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-9fd695e3-1476-40c0-80a2-d02963d0d71b.png",
+    "tool": "built-in image_gen",
+    "output": "GameDemo/Wanxi/Assets/Resources/CartoonFlowers/card-ranunculus.png"
+  },
+  {
+    "id": "card-red-tulip",
+    "prompt": "Use case: precise-object-edit. Image 1 is the EDIT TARGET: an approved reaction illustration. Image 2 is the NEW MAIN FLOWER DESIGN to insert. Image 3 is the NEW YELLOW FREESIA DESIGN to insert wherever Xia holds freesia. Edit ONLY the depicted FLOWERS AND THEIR LEAVES/STEMS, by painting their cartoon shape to match the design references at the natural small scale in the target. Absolutely preserve both characters: identical faces, exact facial expressions, eye directions, blush, silhouettes, poses, hands, hair, clothing, positions, relative size, all background, counter and warm cream paper. Preserve canvas size and crop. Flowers must remain in the SAME HANDS with stems gripped and fingers in front. No characters, expression, scenery or narrative changes. The flowers must match the new sprites' chunky dark cocoa contours, plain pastel filled shapes, very few interior lines, one simple shadow patch. NO detailed botanical petals or many fine marks. Never import the transparent sprites' external haze into the scene. No text. Lin's held flower becomes exactly ONE simple muted coral red TULIP CUP, three pointed petal tips and just two interior curves, two tapering leaves exactly image 2. The yellow freesia lying on the counter must use the same THREE shallow cartoon cups and two buds of image 3, rotated to lie naturally horizontally. Keep it ON THE COUNTER and keep Xia's two hands at her scarf. Preserve her surprised shy expression and all poses.",
+    "references": [
+      "D:/codex project/晚熙游戏设计/GameDemo/Wanxi/Assets/Resources/StoryboardTeam/card-red-tulip.png",
+      "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-d995b20a-f1f7-4bf0-85c0-699a5fa83648.png",
+      "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-4a552c6c-f5cb-47c1-b282-7d01dd3449d2.png"
+    ],
+    "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-4a1a5a71-0e69-45ee-bfe8-8069c0dc352a.png",
+    "tool": "built-in image_gen",
+    "output": "GameDemo/Wanxi/Assets/Resources/CartoonFlowers/card-red-tulip.png"
+  }
+]

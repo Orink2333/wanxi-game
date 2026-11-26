@@ -1,0 +1,57 @@
+{
+  "version": "晚熙_结び主题曲_完整版_3分30秒",
+  "bpm": 107.0,
+  "duration_seconds": 210.8411214953271,
+  "total_measures": 94,
+  "emotional_curve_phases": [
+    {
+      "phase": 1,
+      "time": "00:00 - 00:34",
+      "name": "第一阶段：只要钢琴",
+      "description": "纯钢琴独奏，由静谧的 R&B 律动引出，诉说日常与独处的平淡生活"
+    },
+    {
+      "phase": 2,
+      "time": "00:34 - 01:00",
+      "name": "第二阶段：弦乐加入",
+      "description": "花店相遇，大提琴与柔和弦乐合奏加入，温润承托钢琴，心绪初动"
+    },
+    {
+      "phase": 3,
+      "time": "01:00 - 01:41",
+      "name": "第三阶段：激烈的小提琴钢琴合奏",
+      "description": "情感全面爆发！小提琴与钢琴激情碰撞，高速琶音与宏大管弦合奏推向极峰"
+    },
+    {
+      "phase": 4,
+      "time": "01:41 - 02:17",
+      "name": "第四阶段：变回只有钢琴，但偏向悲伤",
+      "description": "弦乐骤停，转入 B 小调悲戚空灵独白，孤独、泪光、回忆与内心脆弱的沉淀"
+    },
+    {
+      "phase": 5,
+      "time": "02:17 - 02:48",
+      "name": "第五阶段：也是只有钢琴，但更开心了",
+      "description": "依然只有钢琴，但转入 D 大调欢快断奏与轻盈切分，阳光破云，重拾欢笑与希望"
+    },
+    {
+      "phase": 6,
+      "time": "02:48 - 03:31",
+      "name": "第六阶段：回到和弦乐合奏，温暖情感",
+      "description": "终章大团圆！小提琴温润如歌、大提琴与弦乐群全面拥抱，在永恒温暖中柔和定格"
+    }
+  ],
+  "track_note_counts": {
+    "Piano_Bass": 467,
+    "Piano_Comp": 1134,
+    "Piano_Melody": 162,
+    "Violin_Lead": 170,
+    "Viola_Warmth": 170,
+    "Cello": 99,
+    "Strings_Pad": 123,
+    "Glockenspiel": 29,
+    "Pizzicato": 116
+  },
+  "audio_peak": 0.8600000143051147,
+  "audio_rms": 0.11000829935073853
+}

@@ -1,0 +1,190 @@
+{
+  "status": "pending-user-art-review",
+  "generator": "built-in image_gen",
+  "chapter": "A01 林晚独自生活",
+  "selected": [
+    {
+      "id": "00-six-shots-review",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-4a10780a-437b-466e-a05c-94a498b8cd2f.png",
+      "destination": "D:/codex project/晚熙游戏设计/美术审核/第一幕_独自生活_2026-11-24/00-six-shots-review.png"
+    },
+    {
+      "id": "01-room-background",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-3201a10c-23f5-489f-ab31-ee2130c453f8.png",
+      "destination": "D:/codex project/晚熙游戏设计/美术审核/第一幕_独自生活_2026-11-24/01-room-background.png"
+    },
+    {
+      "id": "02-desktop-background",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-71ff05b4-ef00-4ce0-b898-e60776b6f866.png",
+      "destination": "D:/codex project/晚熙游戏设计/美术审核/第一幕_独自生活_2026-11-24/02-desktop-background.png"
+    },
+    {
+      "id": "03-lin-seated",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-f506f650-70e1-4fd2-8baa-71324b395706.png",
+      "destination": "D:/codex project/晚熙游戏设计/美术审核/第一幕_独自生活_2026-11-24/03-lin-seated.png"
+    },
+    {
+      "id": "04-lin-window",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-0a45ee9e-83a4-41d5-b226-1a5e973a1865.png",
+      "destination": "D:/codex project/晚熙游戏设计/美术审核/第一幕_独自生活_2026-11-24/04-lin-window.png"
+    },
+    {
+      "id": "05-lin-door",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-ec05c6d3-da4f-41c6-9062-d7cd368ff889.png",
+      "destination": "D:/codex project/晚熙游戏设计/美术审核/第一幕_独自生活_2026-11-24/05-lin-door.png"
+    },
+    {
+      "id": "06-desk-chair-layers",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-e00773e3-f985-4ac6-884c-8be5383823d6.png",
+      "destination": "D:/codex project/晚熙游戏设计/美术审核/第一幕_独自生活_2026-11-24/06-desk-chair-layers.png"
+    },
+    {
+      "id": "07-interactive-props",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-670c9ef5-0102-4815-b0aa-1c3063c9a7e0.png",
+      "destination": "D:/codex project/晚熙游戏设计/美术审核/第一幕_独自生活_2026-11-24/07-interactive-props.png"
+    },
+    {
+      "id": "08-book-and-hands",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-a826e170-679f-4560-89c1-e3f5bac40ca1.png",
+      "destination": "D:/codex project/晚熙游戏设计/美术审核/第一幕_独自生活_2026-11-24/08-book-and-hands.png",
+      "selectedGeneration": "08-book-and-hands-clean"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "00-six-shots-review",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-4a10780a-437b-466e-a05c-94a498b8cd2f.png"
+    },
+    {
+      "id": "01-room-background",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-3201a10c-23f5-489f-ab31-ee2130c453f8.png"
+    },
+    {
+      "id": "02-desktop-background",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-71ff05b4-ef00-4ce0-b898-e60776b6f866.png"
+    },
+    {
+      "id": "03-lin-seated",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-f506f650-70e1-4fd2-8baa-71324b395706.png"
+    },
+    {
+      "id": "04-lin-window",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-0a45ee9e-83a4-41d5-b226-1a5e973a1865.png"
+    },
+    {
+      "id": "05-lin-door",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-ec05c6d3-da4f-41c6-9062-d7cd368ff889.png"
+    },
+    {
+      "id": "06-desk-chair-layers",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-e00773e3-f985-4ac6-884c-8be5383823d6.png"
+    },
+    {
+      "id": "07-interactive-props",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-670c9ef5-0102-4815-b0aa-1c3063c9a7e0.png"
+    },
+    {
+      "id": "08-book-and-hands",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-1a0d1f13-2ff9-4be3-b667-cb7823816e83.png"
+    },
+    {
+      "id": "06-desk-chair-layers-alpha-fix",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-296af4b7-4baf-4459-90b3-b24003dae623.png"
+    },
+    {
+      "id": "07-interactive-props-alpha-fix",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-f796b68f-fcef-4f32-9fcc-7db94b2c565e.png"
+    },
+    {
+      "id": "08-book-and-hands-alpha-fix",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-9f16fa76-c457-4edc-95f7-10e41c58bf4d.png"
+    },
+    {
+      "id": "06-desk-chair-clean",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-93878fe1-3b82-41c3-909f-f9517186b767.png"
+    },
+    {
+      "id": "07-interactive-props-clean",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-5786d2ad-f345-454e-8f36-023e8f46e0ca.png"
+    },
+    {
+      "id": "08-book-and-hands-clean",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ac59-d1cf-7ce2-864e-7c41b6dbdc41\\exec-a826e170-679f-4560-89c1-e3f5bac40ca1.png"
+    }
+  ],
+  "prompts": [
+    {
+      "id": "00-six-shots-review",
+      "prompt": "Use case: illustration-story. Create a SIX-PANEL art direction review storyboard for an original 2D narrative game '晚熙', first act '林晚独自生活'. Reference image is ONLY character identity and drawing style: use ONLY the long-haired girl on the RIGHT (Lin Wan), never the orange-haired character. Preserve chibi large expressive almond eyes, rounded cheeks, blunt uneven fringe, long straight hair and collared jacket silhouette. Adapt ALL art to stage one: warm ivory/apricot paper background with monochrome cocoa graphite outlines; hair, skin, clothing and furniture remain paper-colored with minimal same-ink hatching. NO multicolor fills, no colored hair, no watercolor, no shiny digital rendering, no dot eyes. Independent and calm, not sad or abandoned. Landscape review sheet, six equal widescreen panels in 2 columns by 3 rows, airy warm margins. Consistent studio geography: window at left, drawing desk center-right, simple chair, pinned blank note above desktop, closed plain door far right. Each panel has a small handwritten number 01–06 only. Panel 01 empty studio morning wide shot, unlit adjustable desk lamp. Panel 02 Lin Wan seated at same desk looking at pinned note. Panel 03 overhead desk closeup: three loose art tools (brush, tape roll, pencil cup) and empty landing spaces. Panel 04 paper closeup: simple unfinished sketch of the same window, a hand adding two short lines. Panel 05 medium shot of Lin Wan turning quietly toward left window, same outfit/hair. Panel 06 Lin Wan closing sketchbook and looking toward right door after implied knock; no visitor visible. Avoid extra narrative, dialogue, hearts, flowers, Xia Xi, score/UI/buttons, complex decoration, written words except numbers. Edges lightly dissolve into warm paper and compositions occupy about 75 percent of each panel. This is review art, not game screenshot. Match user's simple cartoon linework and modest detail."
+    },
+    {
+      "id": "01-room-background",
+      "transparent": false,
+      "prompt": "Use case: illustration-story. Production bitmap art for first act of original 2D narrative game 晚熙. Match reference storyboard monochrome pencil aesthetic exactly: warm ivory peach paper, thin slightly irregular cocoa graphite outlines, very sparse same-color hatching, large quiet empty areas, no watercolor, NO colored fills, no 3D, no gloss, no text/UI. User-drawn simple cartoon style. Do NOT make a six-panel sheet: ONE single asset. ONE wide 16:9 environment layer, EMPTY studio, front three-quarter view. Same architecture as reference: large curtained window at LEFT with distant foliage, plain blank wall center, closed simple door FAR RIGHT, simple floor baseline. OMIT desk, chair, lamp, note, all movable props and all people, these will be separate foreground sprites. Centre-right ample empty space for a desk and seated person. Room occupies central 78 percent with broad unmarked warm ivory margins and softly dissipating pencil edges. Flat morning light, calm comfortable independent life."
+    },
+    {
+      "id": "02-desktop-background",
+      "transparent": false,
+      "prompt": "Use case: illustration-story. Production bitmap art for first act of original 2D narrative game 晚熙. Match reference storyboard monochrome pencil aesthetic exactly: warm ivory peach paper, thin slightly irregular cocoa graphite outlines, very sparse same-color hatching, large quiet empty areas, no watercolor, NO colored fills, no 3D, no gloss, no text/UI. User-drawn simple cartoon style. Do NOT make a six-panel sheet: ONE single asset. ONE wide 16:9 close-up background of the drawing desk surface from reference, top-down oblique angle, warm blank ivory paper fills entire background. A simple thin line indicating the back edge of desk near top 15 percent, very sparse woodgrain lines at perimeter only. Large empty center and lower area for an open sketchbook and draggable tools. Do not paint any tools, cup, tape, hands, paper, notebook, people or UI. A clean spacious matching gameplay surface, no fixed frames."
+    },
+    {
+      "id": "03-lin-seated",
+      "transparent": true,
+      "prompt": "Use case: illustration-story. ONE isolated character sprite for original 2D game 晚熙 first act. Image 1: identity reference, ONLY right-hand long-haired girl Lin Wan. Image 2: approved-direction monochrome review sheet, style reference. Preserve large expressive almond eyes with iris outline (not dot eyes), softly rounded chibi cheeks, tiny mouth, uneven straight fringe, straight long hair behind shoulders, collared casual jacket over plain shirt. Approximately three-heads-tall chibi proportions. Render exclusively cocoa pencil linework with light same-ink hatching, no colored hair/skin/clothes, no multicolor, no watercolor, no glossy shading. Paper-colored flat solid silhouette INSIDE the outline, genuine transparent background OUTSIDE, no paper rectangle, no fake checkerboard. Entire figure visible head to upper thighs with full arms and hands, 10 percent padding, straight-on seated waist-up sprite meant to be occluded by a separate desk at lower waist. No furniture, no props, no scenery, no shadows outside silhouette, no second character, no text. Match reference simple user-drawn character carefully. Pose: seated calmly facing three-quarter left, head angled slightly down at a drawing sheet, relaxed focused expression, both forearms extending in front with hands resting at waist height, no held object."
+    },
+    {
+      "id": "04-lin-window",
+      "transparent": true,
+      "prompt": "Use case: illustration-story. ONE isolated character sprite for original 2D game 晚熙 first act. Image 1: identity reference, ONLY right-hand long-haired girl Lin Wan. Image 2: approved-direction monochrome review sheet, style reference. Preserve large expressive almond eyes with iris outline (not dot eyes), softly rounded chibi cheeks, tiny mouth, uneven straight fringe, straight long hair behind shoulders, collared casual jacket over plain shirt. Approximately three-heads-tall chibi proportions. Render exclusively cocoa pencil linework with light same-ink hatching, no colored hair/skin/clothes, no multicolor, no watercolor, no glossy shading. Paper-colored flat solid silhouette INSIDE the outline, genuine transparent background OUTSIDE, no paper rectangle, no fake checkerboard. Entire figure visible head to upper thighs with full arms and hands, 10 percent padding, straight-on seated waist-up sprite meant to be occluded by a separate desk at lower waist. No furniture, no props, no scenery, no shadows outside silhouette, no second character, no text. Match reference simple user-drawn character carefully. Pose: same seated framing and torso position, head turned distinctly LEFT toward window, quiet curious restful expression, both forearms and hands at waist height. Long hair moves subtly right as head turns, no dramatically sad expression."
+    },
+    {
+      "id": "05-lin-door",
+      "transparent": true,
+      "prompt": "Use case: illustration-story. ONE isolated character sprite for original 2D game 晚熙 first act. Image 1: identity reference, ONLY right-hand long-haired girl Lin Wan. Image 2: approved-direction monochrome review sheet, style reference. Preserve large expressive almond eyes with iris outline (not dot eyes), softly rounded chibi cheeks, tiny mouth, uneven straight fringe, straight long hair behind shoulders, collared casual jacket over plain shirt. Approximately three-heads-tall chibi proportions. Render exclusively cocoa pencil linework with light same-ink hatching, no colored hair/skin/clothes, no multicolor, no watercolor, no glossy shading. Paper-colored flat solid silhouette INSIDE the outline, genuine transparent background OUTSIDE, no paper rectangle, no fake checkerboard. Entire figure visible head to upper thighs with full arms and hands, 10 percent padding, straight-on seated waist-up sprite meant to be occluded by a separate desk at lower waist. No furniture, no props, no scenery, no shadows outside silhouette, no second character, no text. Match reference simple user-drawn character carefully. Pose: same seated framing and torso position, head turned distinctly RIGHT toward the door after hearing a knock, mildly alert curious open eyes, small neutral mouth, both hands at waist height as if resting on a closed book (do not draw book)."
+    },
+    {
+      "id": "06-desk-chair-layers",
+      "transparent": true,
+      "prompt": "Use case: illustration-story. Production layered game sprite sheet for first act of original 2D narrative game 晚熙. Match reference storyboard: simple hand-drawn slightly irregular cocoa graphite outline and sparse same-color pencil hatching. Single monochrome ink only, solid warm ivory interiors, no other color fill, no watercolor, no glossy shading, no bevel. Genuine transparent background outside each object's silhouette, no checkerboard or opaque paper rectangle. Clean separated silhouettes with generous clear gutters; no overlapping sprites, no labels, no text, no UI. ONE transparent atlas with TWO sprites in two spacious rows. Upper row: front-three-quarter wooden drawing desk matching storyboard geography, broad top with clear empty surface, two simple drawers at left, open kneehole at middle/right, four legs; desk occupies full row. Lower row: a separate matching simple chair shown front-three-quarter, straight slat back and complete legs. No lamp, stationery, person or notebook. Desk is a foreground occluder, chair is behind character. All extents visible, not cropped."
+    },
+    {
+      "id": "07-interactive-props",
+      "transparent": true,
+      "prompt": "Use case: illustration-story. Production layered game sprite sheet for first act of original 2D narrative game 晚熙. Match reference storyboard: simple hand-drawn slightly irregular cocoa graphite outline and sparse same-color pencil hatching. Single monochrome ink only, solid warm ivory interiors, no other color fill, no watercolor, no glossy shading, no bevel. Genuine transparent background outside each object's silhouette, no checkerboard or opaque paper rectangle. Clean separated silhouettes with generous clear gutters; no overlapping sprites, no labels, no text, no UI. ONE transparent sprite atlas in an even THREE columns by TWO rows. Exactly six isolated objects, large padding around each. Top left: adjustable jointed desk lamp UNLIT, plain shade, same model as storyboard. Top centre: same lamp identical angle and shape but ON indicated only by three tiny pencil light rays inside shade, no colored glow. Top right: blank square pinned note, just a single pin and paper outline, no marks. Bottom left: one full length drawing brush diagonal. Bottom centre: one masking tape roll at matching oblique angle. Bottom right: one simple empty cylindrical pencil cup at matching oblique angle. No duplicate tools, no shelves, no background. Each cell exactly one independent sprite."
+    },
+    {
+      "id": "08-book-and-hands",
+      "transparent": true,
+      "prompt": "Use case: illustration-story. Production layered game sprite sheet for first act of original 2D narrative game 晚熙. Match reference storyboard: simple hand-drawn slightly irregular cocoa graphite outline and sparse same-color pencil hatching. Single monochrome ink only, solid warm ivory interiors, no other color fill, no watercolor, no glossy shading, no bevel. Genuine transparent background outside each object's silhouette, no checkerboard or opaque paper rectangle. Clean separated silhouettes with generous clear gutters; no overlapping sprites, no labels, no text, no UI. ONE atlas in even TWO columns by TWO rows, four isolated sprites. Top left: open ring-bound sketchbook viewed obliquely from above, left-side rings, both pages blank, no writing. Top right: same book CLOSED in same orientation with plain cover and rings at left. Bottom left: right hand with collared jacket sleeve holding a drawing brush, shown from above, poised to draw leftward, clean simple anatomy thumb and four fingers. Bottom right: two separated relaxed hands with same jacket sleeves, palms down as if gently closing a book (do not draw the book in this cell), same top-down angle. No extra arms, no backgrounds, no text."
+    },
+    {
+      "id": "06-desk-chair-layers-alpha-fix",
+      "prompt": "Precise technical transparency correction. Edit the attached sprite atlas only. Keep ALL object shapes, positions, proportions, pencil outlines, interior warm ivory paper colors, number of sprites and canvas layout EXACTLY unchanged. REMOVE the large cloudy beige/gray glow/halo/drop-shadow OUTSIDE every object. All space outside the crisp object silhouettes and all holes BETWEEN desk legs/chair bars and the gaps between different sprites must have true alpha ZERO. No feathered glow, no ambient shadow, no smoky backdrop, no rectangle, no checkerboard. Preserve opaque paper-colored interiors and delicate anti-aliasing on actual pencil edges. Do not redraw objects or invent any detail. This is for a layered Unity 2D game and background must be completely clear between sprites."
+    },
+    {
+      "id": "07-interactive-props-alpha-fix",
+      "prompt": "Precise technical transparency correction. Edit the attached sprite atlas only. Keep ALL object shapes, positions, proportions, pencil outlines, interior warm ivory paper colors, number of sprites and canvas layout EXACTLY unchanged. REMOVE the large cloudy beige/gray glow/halo/drop-shadow OUTSIDE every object. All space outside the crisp object silhouettes and all holes BETWEEN desk legs/chair bars and the gaps between different sprites must have true alpha ZERO. No feathered glow, no ambient shadow, no smoky backdrop, no rectangle, no checkerboard. Preserve opaque paper-colored interiors and delicate anti-aliasing on actual pencil edges. Do not redraw objects or invent any detail. This is for a layered Unity 2D game and background must be completely clear between sprites."
+    },
+    {
+      "id": "08-book-and-hands-alpha-fix",
+      "prompt": "Precise technical transparency correction. Edit the attached sprite atlas only. Keep ALL object shapes, positions, proportions, pencil outlines, interior warm ivory paper colors, number of sprites and canvas layout EXACTLY unchanged. REMOVE the large cloudy beige/gray glow/halo/drop-shadow OUTSIDE every object. All space outside the crisp object silhouettes and all holes BETWEEN desk legs/chair bars and the gaps between different sprites must have true alpha ZERO. No feathered glow, no ambient shadow, no smoky backdrop, no rectangle, no checkerboard. Preserve opaque paper-colored interiors and delicate anti-aliasing on actual pencil edges. Do not redraw objects or invent any detail. This is for a layered Unity 2D game and background must be completely clear between sprites."
+    },
+    {
+      "id": "06-desk-chair-clean",
+      "prompt": "Generate a NEW clean 2D game SPRITE ATLAS, genuinely transparent background. Reference image is the Lin Wan character sprite; match ONLY its cocoa pencil contour linework. Draw FLAT shapes, hard clean silhouettes, pale solid ivory interiors. IMPORTANT: completely EMPTY invisible background with alpha=0 outside contours, no shadows whatsoever, no blurred blobs, no lighting, no glow, no soft-edge matte, no aura, no paper backdrop or paper texture outside contours. Use subtle pencil texture ONLY ON the actual drawn outline. This is ink cutout art, not a photographed sheet. No text or labels, generous gutters. Two separate objects arranged vertically: top a complete small wooden drawing desk with two left drawers and open kneehole and four legs, frontal three-quarter view. Bottom a complete simple slat-back wooden chair in same perspective. No other objects. All holes between chair slats and table legs also completely transparent. Wide enough padding around both."
+    },
+    {
+      "id": "07-interactive-props-clean",
+      "prompt": "Generate a NEW clean 2D game SPRITE ATLAS, genuinely transparent background. Reference image is the Lin Wan character sprite; match ONLY its cocoa pencil contour linework. Draw FLAT shapes, hard clean silhouettes, pale solid ivory interiors. IMPORTANT: completely EMPTY invisible background with alpha=0 outside contours, no shadows whatsoever, no blurred blobs, no lighting, no glow, no soft-edge matte, no aura, no paper backdrop or paper texture outside contours. Use subtle pencil texture ONLY ON the actual drawn outline. This is ink cutout art, not a photographed sheet. No text or labels, generous gutters. Six separated stationery sprites in a 3 columns x 2 rows regular grid: top row adjustable desk lamp off, same lamp on shown with just three short pencil rays inside its shade, blank pinned square note. Bottom row brush, masking tape roll, empty pencil cup. Each has own clear invisible cell, no shadows or backgrounds. Lamp designs match. No broad shading, no atmospheric pencil marks."
+    },
+    {
+      "id": "08-book-and-hands-clean",
+      "prompt": "Generate a NEW clean 2D game SPRITE ATLAS, genuinely transparent background. Reference image is the Lin Wan character sprite; match ONLY its cocoa pencil contour linework. Draw FLAT shapes, hard clean silhouettes, pale solid ivory interiors. IMPORTANT: completely EMPTY invisible background with alpha=0 outside contours, no shadows whatsoever, no blurred blobs, no lighting, no glow, no soft-edge matte, no aura, no paper backdrop or paper texture outside contours. Use subtle pencil texture ONLY ON the actual drawn outline. This is ink cutout art, not a photographed sheet. No text or labels, generous gutters. Four separated sprites in a 2 columns x 2 rows grid: top row blank open ring-bound sketchbook, matching closed ring-bound sketchbook; bottom row single right hand in cuff holding a brush with five anatomically coherent fingers, then pair of hands in cuffs palms down preparing to close a book (no book in bottom row). No scene, no glow, no lighting, empty space between every sprite. Brush hand points left. Match simple chibi character hand linework."
+    }
+  ],
+  "technicalNotes": [
+    "Furniture/props atlases have semi-transparent halos and are pending clean-up before integration.",
+    "Character pivots, scales and drawing poses need alignment after approval.",
+    "Book drawing strokes, note content and light overlay pending integration."
+  ]
+}

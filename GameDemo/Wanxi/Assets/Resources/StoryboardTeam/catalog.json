@@ -1,0 +1,284 @@
+{
+  "entries": [
+    {
+      "id": "card-campanula",
+      "width": 1254,
+      "height": 1254,
+      "x": 0,
+      "y": 0,
+      "w": 1254,
+      "h": 1254,
+      "crop": false
+    },
+    {
+      "id": "card-freesia",
+      "width": 1254,
+      "height": 1254,
+      "x": 0,
+      "y": 0,
+      "w": 1254,
+      "h": 1254,
+      "crop": false
+    },
+    {
+      "id": "card-orange-rose",
+      "width": 1254,
+      "height": 1254,
+      "x": 0,
+      "y": 0,
+      "w": 1254,
+      "h": 1254,
+      "crop": false
+    },
+    {
+      "id": "card-red-rose",
+      "width": 1254,
+      "height": 1254,
+      "x": 0,
+      "y": 0,
+      "w": 1254,
+      "h": 1254,
+      "crop": false
+    },
+    {
+      "id": "card-lisianthus",
+      "width": 1254,
+      "height": 1254,
+      "x": 0,
+      "y": 0,
+      "w": 1254,
+      "h": 1254,
+      "crop": false
+    },
+    {
+      "id": "card-alstroemeria",
+      "width": 1254,
+      "height": 1254,
+      "x": 0,
+      "y": 0,
+      "w": 1254,
+      "h": 1254,
+      "crop": false
+    },
+    {
+      "id": "card-ranunculus",
+      "width": 1254,
+      "height": 1254,
+      "x": 0,
+      "y": 0,
+      "w": 1254,
+      "h": 1254,
+      "crop": false
+    },
+    {
+      "id": "card-red-tulip",
+      "width": 1254,
+      "height": 1254,
+      "x": 0,
+      "y": 0,
+      "w": 1254,
+      "h": 1254,
+      "crop": false
+    },
+    {
+      "id": "flower-campanula",
+      "width": 724,
+      "height": 2172,
+      "x": 51,
+      "y": 251,
+      "w": 626,
+      "h": 1728,
+      "crop": true
+    },
+    {
+      "id": "flower-freesia",
+      "width": 724,
+      "height": 2172,
+      "x": 24,
+      "y": 149,
+      "w": 650,
+      "h": 1891,
+      "crop": true
+    },
+    {
+      "id": "flower-orange-rose",
+      "width": 724,
+      "height": 2172,
+      "x": 23,
+      "y": 158,
+      "w": 674,
+      "h": 1858,
+      "crop": true
+    },
+    {
+      "id": "flower-red-rose",
+      "width": 724,
+      "height": 2172,
+      "x": 25,
+      "y": 245,
+      "w": 657,
+      "h": 1750,
+      "crop": true
+    },
+    {
+      "id": "flower-lisianthus",
+      "width": 724,
+      "height": 2172,
+      "x": 8,
+      "y": 273,
+      "w": 712,
+      "h": 1693,
+      "crop": true
+    },
+    {
+      "id": "flower-alstroemeria",
+      "width": 724,
+      "height": 2172,
+      "x": 12,
+      "y": 197,
+      "w": 704,
+      "h": 1807,
+      "crop": true
+    },
+    {
+      "id": "flower-ranunculus",
+      "width": 724,
+      "height": 2172,
+      "x": 19,
+      "y": 215,
+      "w": 678,
+      "h": 1805,
+      "crop": true
+    },
+    {
+      "id": "flower-red-tulip",
+      "width": 724,
+      "height": 2172,
+      "x": 98,
+      "y": 167,
+      "w": 532,
+      "h": 1882,
+      "crop": true
+    },
+    {
+      "id": "shelf-final",
+      "width": 1672,
+      "height": 941,
+      "x": 0,
+      "y": 0,
+      "w": 1672,
+      "h": 941,
+      "crop": false
+    },
+    {
+      "id": "inspection",
+      "width": 1672,
+      "height": 941,
+      "x": 0,
+      "y": 0,
+      "w": 1672,
+      "h": 941,
+      "crop": false
+    },
+    {
+      "id": "tabletop",
+      "width": 1672,
+      "height": 941,
+      "x": 0,
+      "y": 0,
+      "w": 1672,
+      "h": 941,
+      "crop": false
+    },
+    {
+      "id": "checkout",
+      "width": 1672,
+      "height": 941,
+      "x": 0,
+      "y": 0,
+      "w": 1672,
+      "h": 941,
+      "crop": false
+    },
+    {
+      "id": "leaving-front",
+      "width": 1672,
+      "height": 941,
+      "x": 0,
+      "y": 0,
+      "w": 1672,
+      "h": 941,
+      "crop": false
+    },
+    {
+      "id": "home-sofa",
+      "width": 1672,
+      "height": 941,
+      "x": 0,
+      "y": 0,
+      "w": 1672,
+      "h": 941,
+      "crop": false
+    },
+    {
+      "id": "hand",
+      "width": 1774,
+      "height": 887,
+      "x": 0,
+      "y": 0,
+      "w": 1774,
+      "h": 887,
+      "crop": false
+    },
+    {
+      "id": "wrapping-papers",
+      "width": 1536,
+      "height": 1024,
+      "x": 0,
+      "y": 0,
+      "w": 1536,
+      "h": 1024,
+      "crop": false
+    },
+    {
+      "id": "foliage",
+      "width": 1024,
+      "height": 1536,
+      "x": 326,
+      "y": 304,
+      "w": 372,
+      "h": 957,
+      "crop": true
+    },
+    {
+      "id": "filler",
+      "width": 1024,
+      "height": 1536,
+      "x": 185,
+      "y": 230,
+      "w": 641,
+      "h": 1090,
+      "crop": true
+    },
+    {
+      "id": "statice",
+      "width": 1070,
+      "height": 1470,
+      "x": 326,
+      "y": 398,
+      "w": 412,
+      "h": 736,
+      "crop": true
+    },
+    {
+      "id": "bow",
+      "width": 1536,
+      "height": 1024,
+      "x": 459,
+      "y": 407,
+      "w": 614,
+      "h": 302,
+      "crop": true
+    }
+  ]
+}

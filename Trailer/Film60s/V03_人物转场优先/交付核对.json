@@ -1,0 +1,17 @@
+{
+  "music_seconds": 60.037,
+  "film_seconds": 60,
+  "music_play_count": 1,
+  "total_frames": 1800,
+  "shot_count": 16,
+  "gameplay_shot_count": 4,
+  "gameplay_seconds": 18,
+  "other_seconds": 42,
+  "category_seconds": {
+    "实机待录": 18.0,
+    "人物展示": 22.433333333333334,
+    "转场预留": 10.733333333333333,
+    "开场片名": 8.833333333333334
+  },
+  "new_recorded_video_count": 0
+}

@@ -1,0 +1,77 @@
+{
+  "素材\\团队人物原画\\front.png": {
+    "source": "GameDemo\\Wanxi\\Assets\\Resources\\Chapter02Layers\\front.png",
+    "sha256": "baa9bca7a34803be9ebf7ab59fe3e69d8115c1a23f207b19e652a499ede30847",
+    "bytes": 2948393
+  },
+  "素材\\团队人物原画\\hug.png": {
+    "source": "GameDemo\\Wanxi\\Assets\\Resources\\Chapter02Layers\\hug.png",
+    "sha256": "dbc19413fbfd52a2de5b2d8df5aa71f40359f4eb706dae171985586d0175749c",
+    "bytes": 2372124
+  },
+  "素材\\团队人物原画\\heart.png": {
+    "source": "GameDemo\\Wanxi\\Assets\\Resources\\Chapter02Layers\\heart.png",
+    "sha256": "40ccccf8542101dfc48e21d3f91ed030218df578bf50393c31345242742f6fb9",
+    "bytes": 490528
+  },
+  "素材\\团队人物原画\\catalog.json": {
+    "source": "GameDemo\\Wanxi\\Assets\\Resources\\Chapter02Layers\\catalog.json",
+    "sha256": "248178c488c0a22abf8e7ebdc7cbcccc496dbaa2eeb3556e0fa3e237a060f019",
+    "bytes": 4080
+  },
+  "素材\\团队照片原画\\black-photo.png": {
+    "source": "GameDemo\\Wanxi\\Assets\\ArtLibrary\\black-photo.png",
+    "sha256": "81cc39232d1ace5f82083de509fe13e3c0b24834baac7b3c611dda8cfa016f8e",
+    "bytes": 415988
+  },
+  "素材\\团队照片原画\\red-photo.png": {
+    "source": "GameDemo\\Wanxi\\Assets\\ArtLibrary\\red-photo.png",
+    "sha256": "88eb147e7fdf4dfee3c620e84055e1ed01220f0c3ab98db51e207e49dbb05382",
+    "bytes": 699693
+  },
+  "素材\\花材\\flower-alstroemeria.png": {
+    "source": "GameDemo\\Wanxi\\Assets\\Resources\\FloristPolish\\flower-alstroemeria.png",
+    "sha256": "f6359881d0bb608f203abe3b1003f7af3011732ca2795562d791f47a2f532fa5",
+    "bytes": 997591
+  },
+  "素材\\花材\\catalog.json": {
+    "source": "GameDemo\\Wanxi\\Assets\\Resources\\FloristPolish\\catalog.json",
+    "sha256": "85ce9230f580bb12c5542ca1ff8b2b92e60a29b1477295b0c426cca22820e348",
+    "bytes": 4288
+  },
+  "素材\\团队原画\\logo.jpg": {
+    "source": "GameDemo\\Wanxi\\Assets\\Resources\\GameArt\\logo.jpg",
+    "sha256": "b62cadb7e53d5ff2a8c7992c801f3d120034815e9c3283da94f4895fa7226ff0",
+    "bytes": 43405
+  },
+  "素材\\团队原画\\desk-layout.png": {
+    "source": "GameDemo\\Wanxi\\Assets\\Resources\\HomeLayout\\desk-layout.png",
+    "sha256": "c91136cfd542d48d1bf60889308a8535915de952c3ba094fb16fb7bd89bdc4be",
+    "bytes": 1354553
+  },
+  "素材\\实机截帧\\08b-independent-card-turns.png": {
+    "source": "GameDemo\\QA-Florist\\1600x900\\08b-independent-card-turns.png",
+    "sha256": "2410dbb4b5ed7e0ce4db3bd5ddb5fdeea70b3a339544848672b4570ba614588e",
+    "bytes": 135210
+  },
+  "素材\\实机截帧\\11-inspection-alstroemeria.png": {
+    "source": "GameDemo\\QA-Florist\\1600x900\\11-inspection-alstroemeria.png",
+    "sha256": "81477eb6264fbefd415206267f6225e1802779b8ab3bed988112e1afc75a090c",
+    "bytes": 856326
+  },
+  "素材\\实机截帧\\14-arrangement-packed.png": {
+    "source": "GameDemo\\QA-Florist\\1600x900\\14-arrangement-packed.png",
+    "sha256": "8527d774120b239533f3ccb00a86ffa7950731897c2e171313aa5eca0d915831",
+    "bytes": 688716
+  },
+  "素材\\实机截帧\\16-leaving-held-bouquet.png": {
+    "source": "GameDemo\\QA-Florist\\1600x900\\16-leaving-held-bouquet.png",
+    "sha256": "b1bfbee66eab56f2c3aae92659e89d39ea9cb09bdf04b8389d0d5ceba6656115",
+    "bytes": 790755
+  },
+  "素材\\音乐\\WanxiOriginalV2.mp3": {
+    "source": "宣传片_分镜_2026-11-14\\素材\\音乐\\WanxiOriginalV2.mp3",
+    "sha256": "107de15b48bcc59567f60c59d12d918f83faf6710d8d0e2d870c04025ae115db",
+    "bytes": 2401964
+  }
+}

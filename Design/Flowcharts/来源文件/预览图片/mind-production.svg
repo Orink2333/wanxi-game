@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1940" height="1800" viewBox="0 0 1940 1800" role="img" aria-label="05 制作与交付结构">
+<rect width="100%" height="100%" fill="#FAF8F3"/>
+<polyline points="370,835.0 440.0,835.0 440.0,285.0 510,285.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="370,835.0 440.0,835.0 440.0,530.0 510,530.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="370,835.0 440.0,835.0 440.0,775.0 510,775.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="370,835.0 440.0,835.0 440.0,1020.0 510,1020.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="370,835.0 440.0,835.0 440.0,1265.0 510,1265.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<polyline points="370,835.0 440.0,835.0 440.0,1510.0 510,1510.0" fill="none" stroke="#788D94" stroke-width="1.7"/>
+<text x="77" y="68.52000000000001" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="32" font-weight="700">
+<tspan x="77" dy="0">晚熙｜美术、声音与实现范围</tspan>
+</text>
+<text x="79" y="125.98" text-anchor="start" fill="#627279" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400">
+<tspan x="79" dy="0">区分现有素材、新制作图片和后续接入工作，避免把设计稿视为已完成的游戏功能。</tspan>
+</text>
+<rect x="60" y="760" width="310" height="150" rx="16" fill="#344F5B" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="215.0" y="825.5" text-anchor="middle" fill="#FFFFFF" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700">
+<tspan x="215.0" dy="0">制作资产</tspan>
+<tspan x="215.0" dy="37.0">与交付边界</tspan>
+</text>
+<rect x="510" y="190" width="1360" height="190" rx="16" fill="#E8EFE5" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="527" y="260.36" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="400">
+<tspan x="527" dy="0">已生成的新增图片</tspan>
+<tspan x="527" dy="32.56">8 张场景背景 + 12 个人物姿态 + 48 个道具 + 6 个手部 + 16 个 UI，共 90 个拆分 PNG。</tspan>
+<tspan x="527" dy="32.56">以 20 张源图 / 图集组织；仍需校准比例、锚点和遮挡，接入后逐镜验收。</tspan>
+</text>
+<rect x="510" y="435" width="1360" height="190" rx="16" fill="#F5E6DA" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="527" y="505.35999999999996" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="400">
+<tspan x="527" dy="0">现有买花资产</tspan>
+<tspan x="527" dy="32.56">108 个既有素材候选，按场景与花材复用；当前第三幕为 11 镜流程。</tspan>
+<tspan x="527" dy="32.56">结账、手持与沙发镜头沿用玩家真实花束，不重置为默认花束。</tspan>
+</text>
+<rect x="510" y="680" width="1360" height="190" rx="16" fill="#E5EDF1" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="527" y="750.36" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="400">
+<tspan x="527" dy="0">画面与翻页层次</tspan>
+<tspan x="527" dy="32.56">远景背景 / 人物 / 近景道具分层；翻页时使用不同位移速度产生视差。</tspan>
+<tspan x="527" dy="32.56">人物和手中物件归同一移动组；碰撞区跟随画面，停稳后对齐。</tspan>
+</text>
+<rect x="510" y="925" width="1360" height="190" rx="16" fill="#ECE7F3" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="527" y="995.36" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="400">
+<tspan x="527" dy="0">音乐进度与建议</tspan>
+<tspan x="527" dy="32.56">已有两段配乐规则：章节选择前循环；选定章节正式进入剧情后第二段播放一次。</tspan>
+<tspan x="527" dy="32.56">九幕 A / B / C 的 27 个提示点属于后续编曲和接入建议，尚未制作新音乐。</tspan>
+</text>
+<rect x="510" y="1170" width="1360" height="190" rx="16" fill="#E5EDF1" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="527" y="1240.3600000000001" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="400">
+<tspan x="527" dy="0">交互与无障碍</tspan>
+<tspan x="527" dy="32.56">滚轮推进 / 回看；方向键和屏幕箭头可替代。拖动有点选替代，误操作可撤回。</tspan>
+<tspan x="527" dy="32.56">缩减动态时关闭视差和额外缩放；关键反馈不能只依靠颜色或声音。</tspan>
+</text>
+<rect x="510" y="1415" width="1360" height="190" rx="16" fill="#E8EFE5" stroke="#B7C3C7" stroke-width="1.5"/>
+<text x="527" y="1485.3600000000001" text-anchor="start" fill="#26373D" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="400">
+<tspan x="527" dy="0">本次图件范围</tspan>
+<tspan x="527" dy="32.56">可编辑脑图 + 主线流程 + 通用交互流程 + 九幕逐幕流程 + 状态关系图。</tspan>
+<tspan x="527" dy="32.56">所有节点和连线均可单独修改；本次未修改游戏程序和美术原文件。</tspan>
+</text>
+<text x="79" y="1763.4" text-anchor="start" fill="#627279" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15" font-weight="400">
+<tspan x="79" dy="0">晚熙 · 玩法设计讨论稿  |  2026-11-13  |  所有框、文字、连线均可编辑</tspan>
+</text></svg>

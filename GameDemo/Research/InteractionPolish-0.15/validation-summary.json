@@ -1,0 +1,16 @@
+[
+  {
+    "resolution": "1600x900",
+    "version": "0.15.0",
+    "passed": true,
+    "checks": 273,
+    "failures": []
+  },
+  {
+    "resolution": "1280x800",
+    "version": "0.15.0",
+    "passed": true,
+    "checks": 273,
+    "failures": []
+  }
+]

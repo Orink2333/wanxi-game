@@ -1,0 +1,5 @@
+歌曲：用户提供的 Ayumu Imazu《結び》。本文件是原曲的自动转谱配器小样，并非原创曲或官方伴奏。
+前段钢琴，后段钢琴、小提琴、大提琴、中提琴，少量钟琴。60秒。
+音符转录：Spotify Basic Pitch，Apache 2.0。
+虚拟音色：S. Christian Collins / GeneralUser GS v2.0.3。音色授权原文保留于 AudioTools/soundfonts/LICENSE.txt。
+旋律转录与真实乐器表情尚需听校。

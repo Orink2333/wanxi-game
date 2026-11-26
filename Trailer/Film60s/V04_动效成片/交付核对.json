@@ -1,0 +1,17 @@
+{
+  "version": "V04",
+  "duration_seconds": 60,
+  "frames": 1800,
+  "fps": 30,
+  "size": [
+    1280,
+    720
+  ],
+  "music": "WanxiOriginalV2.mp3",
+  "source_music_seconds": 60.037,
+  "music_loops": 1,
+  "music_time_stretch": false,
+  "gameplay_placeholder_seconds": 13.0,
+  "compositing_seconds": 47.0,
+  "gameplay_status": "Not a new runtime capture. All four slots continuously labelled screenshot placeholders."
+}
