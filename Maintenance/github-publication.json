@@ -1,0 +1,48 @@
+{
+  "repository": {
+    "defaultBranchRef": {
+      "name": "main"
+    },
+    "isPrivate": true,
+    "nameWithOwner": "Orink2333/wanxi-game",
+    "url": "https://github.com/Orink2333/wanxi-game"
+  },
+  "release_url": "https://github.com/Orink2333/wanxi-game/releases/tag/v0.23.0",
+  "tag": "v0.23.0",
+  "assets": [
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 215,
+      "sha256": "sha256:94f9cfff861364edc7f658902d6fa3c3e042b1f5068a136c2d458eb969e4bbf6",
+      "verified": true
+    },
+    {
+      "name": "Wanxi-PhotoOriginals-0.23-UnityProject.zip",
+      "bytes": 269008788,
+      "sha256": "sha256:242e5e34a285a60db362f9f7fe8367cc4f94b5194a5eae2371c7e0030a6eb2d2",
+      "verified": true
+    },
+    {
+      "name": "Wanxi-PhotoOriginals-0.23-Windows.zip",
+      "bytes": 161072190,
+      "sha256": "sha256:f019d71d7c66ae730b906df02c93cd0cd3b325e60444c76c51939ecb98099f63",
+      "verified": true
+    }
+  ],
+  "categories": [
+    ".gitignore",
+    "Art",
+    "Audio",
+    "Design",
+    "GameDemo",
+    "Maintenance",
+    "Publish-GitHub.ps1",
+    "README.md",
+    "THIRD_PARTY.md",
+    "Tools",
+    "Trailer"
+  ],
+  "verified_at_utc": "2026-11-27T08:54:44.8897130Z",
+  "verified_content_commit": "d84c0cedc00aa0a5fb93013541b58d3b97a74126",
+  "verified_content_file_count": 1676
+}

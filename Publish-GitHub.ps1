@@ -1,5 +1,15 @@
 param([string]$Repository='Orink2333/wanxi-game',[string]$GitHubCLI=(Join-Path $PSScriptRoot 'Tools/GitHubCLI/gh.exe'),[switch]$PublishRelease)
 $ErrorActionPreference='Stop'
+# GitHub CLI does not automatically inherit the Windows system proxy.
+if(-not $env:HTTPS_PROXY -and [Environment]::OSVersion.Platform -eq [PlatformID]::Win32NT){
+ $wanxiProxy=Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Internet Settings' -ErrorAction SilentlyContinue
+ if($wanxiProxy.ProxyEnable -eq 1 -and $wanxiProxy.ProxyServer -match '^(https?://)?[^;=]+:\d+$'){
+  $wanxiProxyUrl=$wanxiProxy.ProxyServer
+  if($wanxiProxyUrl -notmatch '^https?://'){$wanxiProxyUrl='http://'+$wanxiProxyUrl}
+  $env:HTTPS_PROXY=$wanxiProxyUrl
+ }
+}
+if(-not $env:GODEBUG){$env:GODEBUG='http2client=0'}
 if(-not (Test-Path -LiteralPath $GitHubCLI)){$GitHubCLI='gh'}
 $env:GIT_TERMINAL_PROMPT='0'
 $env:GCM_INTERACTIVE='never'

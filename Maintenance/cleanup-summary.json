@@ -30,6 +30,6 @@
     }
   ],
   "retained_original_source_records": 89,
-  "repository_status": "Local main branch prepared; GitHub CLI user authorization pending.",
+  "repository_status": "Published and verified private repository: https://github.com/Orink2333/wanxi-game",
   "note": "Removed-byte total includes generated C: temporary caches and ZIP reduction. It does not subtract the new local Git object database."
 }

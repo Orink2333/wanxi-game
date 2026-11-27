@@ -2,6 +2,8 @@
 
 基于 Unity 的 2D 叙事游戏。当前保留最新版 **0.23**，包含「林晚独自生活」与「互相试探·买花」两个可玩章节。
 
+[下载最新版试玩与 Unity 工程](https://github.com/Orink2333/wanxi-game/releases/latest) · [查看发布校验记录](Maintenance/github-publication.json)
+
 ## 目录
 
 | 目录 | 内容 |
@@ -33,3 +35,5 @@
 林晚独自生活阶段使用暖色纸面与单色线条；夏熙出现后进入淡水彩阶段；相恋后为全彩阶段。三套 UI 是对应阶段的不同设计，均保留。
 
 原创剧本、角色、美术及用户提供的音乐不因上传 GitHub 而获得开源授权。第三方代码、字体、音效分别遵循其原有许可，详见 [THIRD_PARTY.md](THIRD_PARTY.md)。配乐制作参考文件与改编试听的公开发布权需另行确认；仓库默认私有。
+
+后续同步：运行 `./Publish-GitHub.ps1 -PublishRelease`。脚本复用 Git Credential Manager 中的 Orink2333 登录，在本次进程内读取现有 Windows 代理配置，检查私有仓库和压缩包校验值后上传。
