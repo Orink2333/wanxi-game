@@ -1,6 +1,22 @@
-param([int]$Width=1600,[int]$Height=900)
+param([int]$Width=1600,[int]$Height=900,[switch]$Comic)
 $ErrorActionPreference='Stop'
 $wanxiExe=Join-Path $PSScriptRoot 'Windows\Wanxi.exe'
+if($Comic){
+    $wanxiRoot=(Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
+    $wanxiComicLog=Join-Path $PSScriptRoot 'QA-StudioLife/comic-preview.log'
+    $wanxiArgs=@('-screen-fullscreen','0','-screen-width',$Width,'-screen-height',$Height,
+        '-force-d3d11','-wanxi-comic-test','-logFile',('"'+$wanxiComicLog+'"'))
+    $wanxiPlayer=Start-Process -FilePath $wanxiExe -ArgumentList $wanxiArgs -WorkingDirectory $wanxiRoot -WindowStyle Hidden -PassThru
+    if(-not $wanxiPlayer.WaitForExit(90000)){
+        Stop-Process -Id $wanxiPlayer.Id -ErrorAction SilentlyContinue
+        throw 'Comic preview validation timed out.'
+    }
+    if($wanxiPlayer.ExitCode -ne 0 -or -not (Select-String -LiteralPath $wanxiComicLog -SimpleMatch 'WANXI_COMIC_QA_PASS' -Quiet)){
+        throw ('Comic preview validation failed. See '+$wanxiComicLog)
+    }
+    Write-Output ('Comic preview validation passed: '+$wanxiComicLog)
+    return
+}
 $wanxiQa=Join-Path $env:TEMP ('WanxiStudioLifeQA-'+$Width+'x'+$Height)
 New-Item -ItemType Directory -Path $wanxiQa -Force | Out-Null
 $wanxiArgs=@('-batchmode','-screen-fullscreen','0','-screen-width',$Width,'-screen-height',$Height,'-force-d3d11','-wanxi-game-test','-wanxi-output',$wanxiQa,'-logFile',(Join-Path $wanxiQa 'player.log'))
@@ -14,7 +30,7 @@ $wanxiReport=Get-Item -LiteralPath (Join-Path $wanxiQa 'runtime-report.json') -E
 if($wanxiReport.LastWriteTime -lt $wanxiRunStart){throw 'No fresh runtime report was produced.'}
 $wanxiResult=Get-Content -LiteralPath $wanxiReport.FullName -Raw | ConvertFrom-Json
 if(-not $wanxiResult.passed){throw ('Runtime report contains failures. See '+$wanxiQaCopy)}
-if($wanxiResult.version -ne '0.23.0'){throw 'Runtime report is not from the new 0.23 build.'}
+if($wanxiResult.version -ne '0.26.0'){throw 'Runtime report is not from the new 0.25 build.'}
 Write-Output ('Runtime check passed: '+$wanxiQaCopy)
 
 

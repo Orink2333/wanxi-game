@@ -355,7 +355,7 @@
         <mxCell id="a2-leaf1" value="玩家交互与出口&#10;拆封三段胶带、掀箱盖、查看画笔、选择握手回应；拖拽都提供点击替代。&#10;过关：画笔收妥且双方完成介绍。" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="500" y="1042" width="1370" height="114" />
         </mxCell>
-        <mxCell id="a2-leaf2" value="小节与分镜&#10;打开快递 → 门口相遇 → 回应与收纳&#10;A02-S01 至 A02-S06，共 6 镜；每镜一个主要动作。" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+        <mxCell id="a2-leaf2" value="小节与分镜&#10;快递箱内仰视 → 门口相遇 → 回应收纳&#10;A02-S01 至 A02-S06，共 6 镜；每镜一个主要动作。" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="500" y="1174" width="1370" height="114" />
         </mxCell>
         <mxCell id="a2-leaf3" value="美术与分层&#10;玄关远景、开箱道具、画笔盒、初见人物、交接与握手手部&#10;背景、人物、近景道具独立分层；拖动道具有透明底和锚点。" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">

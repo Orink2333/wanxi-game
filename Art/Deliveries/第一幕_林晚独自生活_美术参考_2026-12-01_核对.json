@@ -1,0 +1,14 @@
+{
+  "output": "D:\\codex project\\晚熙游戏设计\\Art\\Deliveries\\第一幕_林晚独自生活_美术参考_2026-12-01",
+  "zip": "D:\\codex project\\晚熙游戏设计\\Art\\Deliveries\\第一幕_林晚独自生活_美术参考_2026-12-01.zip",
+  "zip_bytes": 46281461,
+  "original_artboards": 9,
+  "runtime_cropped_references": 16,
+  "ui_icons": 9,
+  "runtime_screenshots": 18,
+  "manifest_entries": 61,
+  "total_files": 69,
+  "zip_sha256": "518f96e3dc97d9a9b56f1dd1aba3f1d7195123cae666c953b2191a028ccec211",
+  "zip_test": "PASS",
+  "all_images_verify": "PASS"
+}

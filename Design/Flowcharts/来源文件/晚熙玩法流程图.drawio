@@ -434,7 +434,7 @@
         <mxCell id="A02-S01" value="A02-S01 · 画材包裹放在桌边&#10;操作：点击包裹观察&#10;完成条件：箱体轻抬，显示三段胶带提示" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="650" y="340" width="720" height="116" />
         </mxCell>
-        <mxCell id="A02-S02" value="A02-S02 · 近景拆胶带、开箱&#10;操作：拖过胶带或点三次；点箱盖&#10;完成条件：三段完成后开箱，失误可重试" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
+        <mxCell id="A02-S02" value="A02-S02 · 快递箱内仰视&#10;操作：拖过胶带或点三次；点箱盖&#10;完成条件：三段完成后开箱，失误可重试" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="650" y="528" width="720" height="116" />
         </mxCell>
         <mxCell id="A02-S03" value="A02-S03 · 门口出现夏熙&#10;操作：点击门铃回应；滚轮看门口&#10;完成条件：切到双人站位，门框在中景" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#26373D;fontStyle=0;spacing=16;fillColor=#FFFFFF;strokeColor=#B7C3C7;strokeWidth=1.5;" vertex="1" parent="1">

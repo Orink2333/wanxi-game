@@ -1,7 +1,7 @@
 {
     "passed": true,
     "engine": "2022.3.62f3c1",
-    "version": "0.23.0",
+    "version": "0.26.0",
     "width": 1600,
     "height": 900,
     "checks": [

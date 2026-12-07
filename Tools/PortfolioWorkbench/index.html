@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>晚熙 · 素材工作台</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="navigation">
+      <div class="project-mark"><span class="mark" aria-hidden="true">晚</span><div><strong>晚熙</strong><small>作品集素材库</small></div></div>
+      <nav id="filters" aria-label="素材分类"></nav>
+      <div class="nav-foot"><button id="refresh" type="button" class="ghost">↻　刷新素材库</button></div>
+    </aside>
+    <main class="workspace">
+      <header class="hero">
+        <div class="hero-copy"><h1>素材工作台</h1><p id="overview">正在读取项目素材…</p></div>
+        <img id="hero-art" class="hero-art" alt="" hidden>
+      </header>
+      <section class="library" aria-labelledby="listing-title">
+        <div class="library-title"><h2 id="listing-title">全部素材</h2><span id="result-count"></span></div>
+        <div class="toolbar">
+          <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜索文件名、镜号或路径" aria-label="搜索文件名、镜号或路径"></label>
+          <select id="sort" aria-label="排序"><option value="curated">项目顺序</option><option value="name">文件名</option><option value="recent">最新添加</option><option value="size">文件大小</option></select>
+          <button type="button" id="select-page" class="secondary" disabled>全选本页</button>
+        </div>
+        <p id="scan-issues" class="inline-notice" hidden></p>
+        <div id="asset-grid" class="grid" aria-live="off"></div>
+        <div id="empty" class="empty" hidden>没有匹配的素材</div>
+        <div class="pagination" id="pagination" hidden>
+          <button class="secondary" id="previous" type="button">上一页</button>
+          <span id="page-number"></span>
+          <button class="secondary" id="next" type="button">下一页</button>
+        </div>
+      </section>
+    </main>
+    <aside class="tray" aria-labelledby="tray-title">
+      <div class="tray-header">
+        <h2 id="tray-title">待上传 <span id="selected-count">0</span></h2>
+        <button class="ghost clear" id="clear" type="button" disabled>清空</button>
+      </div>
+      <div class="target">
+        <small>目标仓库</small>
+        <a id="repo" target="_blank" rel="noopener" href="https://github.com/guangyu17/PortfolioWeb">guangyu17 / PortfolioWeb ↗</a>
+      </div>
+      <div id="selection" class="selection"></div>
+      <div class="tray-bottom">
+        <div class="size-line"><span>所选文件大小</span><strong id="selected-size">0 B</strong></div>
+        <p id="large-info" class="inline-notice" hidden>超过 100 MiB 的单个文件将通过 Git LFS 上传。</p>
+        <button id="review-upload" class="primary" type="button" disabled>核对后上传</button>
+        <p id="job-message" class="job-message" role="status"></p>
+        <div class="job-links" id="job-links" hidden><a id="view-upload" target="_blank" rel="noopener">查看文件</a><a id="create-pr" target="_blank" rel="noopener">打开 PR 对比</a></div>
+      </div>
+    </aside>
+  </div>
+
+  <dialog id="preview" class="preview">
+    <div class="dialog-heading"><h2 id="preview-name"></h2><form method="dialog"><button class="ghost close" aria-label="关闭预览">×</button></form></div>
+    <div id="preview-media" class="preview-media"></div>
+    <div id="preview-info" class="preview-info"></div>
+    <div class="dialog-actions"><a id="download" class="secondary">下载原文件</a><button id="preview-select" class="primary" type="button">加入待上传</button></div>
+  </dialog>
+
+  <dialog id="confirm" class="confirm">
+    <div class="dialog-heading"><h2>确认上传素材</h2><form method="dialog"><button class="ghost close" aria-label="取消上传">×</button></form></div>
+    <p id="confirm-summary"></p>
+    <ol id="confirm-files"></ol>
+    <p id="confirm-large" class="inline-notice" hidden>其中的大文件将通过 Git LFS 上传。</p>
+    <div class="dialog-actions">
+      <form method="dialog"><button class="secondary">返回</button></form>
+      <button id="upload" class="primary" type="button">上传到新分支</button>
+    </div>
+  </dialog>
+</body>
+</html>

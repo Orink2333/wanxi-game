@@ -14,4 +14,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/StudioLife.unity
     guid: 35525e02458603442a2ce950e17fd8b4
+  - enabled: 1
+    path: Assets/Scenes/ComicPreview.unity
+    guid: a2c7c1ac368ef084cb98813a3e2a86fe
   m_configObjects: {}

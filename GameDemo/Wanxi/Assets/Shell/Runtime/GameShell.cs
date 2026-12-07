@@ -12,6 +12,7 @@ using Wanxi.Demo;
 namespace Wanxi.Game {
     public sealed class GameShell : MonoBehaviour {
         public static GameShell Instance {get;private set;}
+        internal static bool ReturnToChapters { get; set; }
         public string ActivePage {get;private set;}="loading";
         public PageContainer Navigator {get;private set;}
         public ChapterCatalog Chapters {get;private set;}
@@ -44,7 +45,29 @@ namespace Wanxi.Game {
             if(FindObjectOfType<EventSystem>()==null)new GameObject("UI input",typeof(EventSystem),typeof(StandaloneInputModule));
             if(GameSettings.Testing&&FindObjectOfType<StoryboardRuntimeQA>()==null) {var qa=new GameObject("Storyboard validation");DontDestroyOnLoad(qa);qa.AddComponent<StoryboardRuntimeQA>();}
         }
-        IEnumerator Start(){yield return Navigator.Push("Pages/Home",false,pageId:"home");yield return null;SettingsDeskCache.Prepare();Navigator.Preload("Pages/Settings");}
+        IEnumerator Start() {
+            yield return Navigator.Push("Pages/Home", false, pageId: "home");
+            yield return null;
+            SettingsDeskCache.Prepare();
+            Navigator.Preload("Pages/Settings");
+            if (ReturnToChapters) {
+                ReturnToChapters = false;
+                opening.Complete();
+                yield return Navigator.Push("Pages/Chapters", false);
+            }
+            if (ComicPreview.IsValidation) yield return TestComicEntry();
+        }
+        IEnumerator TestComicEntry() {
+            while (!Ready) yield return null;
+            if (ActivePage != "chapters") Buttons["start"].onClick.Invoke();
+            while (ActivePage != "chapters" || !Ready) yield return null;
+            if (ComicPreview.ValidationChapter == "meeting") {
+                yield return new WaitForSecondsRealtime(.45f);
+                ScreenCapture.CaptureScreenshot(System.IO.Path.GetFullPath("GameDemo/QA-StudioLife/chapter-grid.png"));
+                yield return new WaitForSecondsRealtime(.25f);
+            }
+            Buttons["chapter-" + ComicPreview.ValidationChapter].onClick.Invoke();
+        }
         void RefreshMotion(){foreach(var page in book.GetComponentsInChildren<NarrativePage>(true))page.RefreshMotion();}
         public void Push(string name){if(!Ready||launching)return;SettingsTransition=name=="Settings";RefreshMotion();Navigator.Push("Pages/"+name,true);}
         public void Back(){if(!Ready||launching)return;if(ActivePage=="settings"&&settingsMovie!=null){StartCoroutine(CloseSettings());return;}RefreshMotion();if(Navigator.OrderedPagesIds.Count>1)Navigator.Pop(true);}
@@ -82,25 +105,42 @@ namespace Wanxi.Game {
             GameArt.Text("chapter heading",page,"选择章节",new Vector2(0,320),new Vector2(800,65),40);
             var back=B("chapters-back",page,"返回",new Vector2(-485,312),new Vector2(180,50),Back,false,21);SuppliedIcons.Draw(DeskIcon.Left,back.transform,new Vector2(-61,0),30);
             B("chapters-settings",page,"设置",new Vector2(480,312),new Vector2(150,50),()=>Push("Settings"),false,21);
-            int i=0;
-            foreach(var entry in Chapters.chapters) {
-                if(!entry.playable)continue;
-                var current=entry;
-                bool studio=entry.id=="studio";
-                var card=B("chapter-"+entry.id,page,"",new Vector2(-330+i*660,-5),new Vector2(620,520),()=>StartChapter(current),false);
-                card.GetComponent<Image>().color=Color.clear;
-                var preview=GameArt.Rect(studio?"Studio chapter cover":"Current storyboard chapter cover",card.transform,new Vector2(0,60),new Vector2(510,290)).gameObject.AddComponent<UnityEngine.UI.RawImage>();preview.texture=Resources.Load<Texture2D>(studio?"StudioLife/01-room-background":"ChapterCovers/flower-chapter");preview.uvRect=studio?new Rect(0,0,1,1):new Rect(250f/1600,1-775f/900,1100f/1600,625f/900);preview.raycastTarget=false;
-                if(studio)BuildStudioCover(preview.rectTransform);
-                GameArt.Text("chapter number",card.transform,studio?"第一幕":"第三幕 · 原买花样章",new Vector2(0,-95),new Vector2(500,45),25,null,TextAnchor.MiddleCenter,true);
-                GameArt.Text("chapter title",card.transform,entry.title,new Vector2(0,-140),new Vector2(540,45),31);
-                GameArt.Text("chapter subtitle",card.transform,studio?"暖纸线稿 · 整理与绘画":"水彩故事 · 滚轮翻阅",new Vector2(0,-182),new Vector2(600,35),17,GameArt.Plum);
-                i++;
+            foreach (var entry in Chapters.chapters) {
+                if (!entry.playable) continue;
+                if (entry.id == "studio")
+                    BuildChapterCard(page, 1, entry, "林晚独自生活", "StudioLife/01-room-background");
+                else if (entry.id == "flower")
+                    BuildChapterCard(page, 3, entry, "升温 · 买花", "ChapterCovers/flower-chapter");
             }
-            GameArt.Text("available chapters",page,"开放第一幕与原买花样章 · 相遇章节尚未制作",new Vector2(0,-330),new Vector2(950,40),18,GameArt.Plum);
+            foreach (var act in ComicPreview.Acts)
+                BuildChapterCard(page, act.Number, act.Entry, act.Title, act.Cover, act);
+        }
+        void BuildChapterCard(Transform page, int number, ChapterEntry entry, string title, string cover,
+            ComicPreview.Act act = null) {
+            int slot = number - 1;
+            var center = new Vector2((slot % 3 - 1) * 355, 191 - slot / 3 * 196);
+            var card = B("chapter-" + entry.id, page, "", center, new Vector2(324, 181), () => {
+                ComicPreview.SelectedAct = act;
+                StartChapter(entry);
+            }, false);
+            card.GetComponent<Image>().color = new Color(.99f, .965f, .935f, .94f);
+            bool studio = entry.id == "studio";
+            string imageName = entry.id == "flower" ? "Current storyboard chapter cover" : title + " · 封面";
+            var preview = GameArt.Rect(imageName, card.transform, new Vector2(0, 16), new Vector2(246, 138))
+                .gameObject.AddComponent<RawImage>();
+            preview.texture = Resources.Load<Texture2D>(cover);
+            preview.raycastTarget = false;
+            if (entry.id == "flower") preview.uvRect = new Rect(250f / 1600, 1 - 775f / 900, 1100f / 1600, 625f / 900);
+            if (studio) BuildStudioCover(preview.rectTransform);
+            const string numerals = "一二三四五六七八九";
+            var label = GameArt.Text("chapter title", card.transform, $"第{numerals[slot]}幕  {title}",
+                new Vector2(0, -68), new Vector2(310, 35), 22);
+            label.font = GameArt.ChineseHand;
+            label.raycastTarget = false;
         }
         static void BuildStudioCover(RectTransform preview){
             preview.gameObject.AddComponent<RectMask2D>();
-            var scene=GameArt.Rect("Lin in her studio cover",preview,Vector2.zero,new Vector2(1440,810));scene.localScale=Vector3.one*(510f/1440);
+            var scene=GameArt.Rect("Lin in her studio cover",preview,Vector2.zero,new Vector2(1440,810));scene.localScale=Vector3.one*(preview.sizeDelta.x/1440);
             StudioArt.Draw("chair",scene,new Vector2(70,-170),200);
             StudioArt.Draw("lin-work",scene,new Vector2(70,100),315,"In-game Lin chapter portrait");
             StudioArt.Draw("desk",scene,new Vector2(-40,-205),760);

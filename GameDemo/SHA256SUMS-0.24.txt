@@ -1,0 +1,2 @@
+5a552e4b2ce5e72aec15e819e028b6a4dd46c01d26fa4a2308549f7c217f71da  Wanxi-ComicPreview-0.24-Windows.zip
+429192492dffc4109ab7fc52d99a4343121a263203fd5cc51dd5ae8eec06424a  Wanxi-ComicPreview-0.24-UnityProject.zip

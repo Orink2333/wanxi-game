@@ -1,0 +1,620 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+using UnityEngine.Video;
+
+namespace Wanxi.Game {
+    public sealed class ComicPreview : MonoBehaviour {
+        const string Root = "ComicPreview/";
+        static readonly Color Paper = GameArt.Hex("F8EFE3");
+        static readonly Color Edge = GameArt.Hex("B49F90");
+
+        internal sealed class Spread {
+            public readonly string Title;
+            public readonly string[] Art;
+            public readonly string Clip;
+            public readonly int VideoPanel;
+            public readonly bool Comparison;
+            public readonly ActionBeat[] Actions;
+            public readonly bool Choice;
+            public Spread(string title, string[] art, string clip = null, int videoPanel = 0,
+                bool comparison = false, ActionBeat[] actions = null, bool choice = false) {
+                Title = title;
+                Art = art;
+                Clip = clip;
+                VideoPanel = videoPanel;
+                Comparison = comparison;
+                Actions = actions;
+                Choice = choice;
+            }
+        }
+
+        internal sealed class ActionBeat {
+            public readonly string Label, Result, Art;
+            public ActionBeat(string label, string result, string art = null) {
+                Label = label; Result = result; Art = art;
+            }
+        }
+
+        internal sealed class Act {
+            public readonly int Number;
+            public readonly string Id, Title, Cover;
+            public readonly ChapterEntry Entry;
+            internal readonly Spread[] Pages;
+            internal Act(int number, string id, string title, string cover, Spread[] pages) {
+                Number = number; Id = id; Title = title; Cover = Root + cover;
+                Entry = new ChapterEntry { id = id, title = title, scene = "ComicPreview" };
+                Pages = pages;
+            }
+        }
+
+        static Spread Still(string title, params string[] art) => new Spread(title, art);
+        static Spread Film(string title, string clip, params string[] art) => new Spread(title, art, clip);
+        static Spread Compare(string title, params string[] art) => new Spread(title, art, comparison: true);
+        static Spread Do(string title, string art, bool choice, params ActionBeat[] actions) =>
+            new Spread(title, new[] { art }, actions: actions, choice: choice);
+
+        internal static readonly Act[] Acts = {
+            new Act(2, "meeting", "相遇", "08", new[] {
+                Still("门的两边", "01", "02"),
+                Still("门口的小猫", "03"),
+                Still("两个人", "04", "05"),
+                Do("拆开画材快递", "06", false,
+                    new ActionBeat("拆左侧胶带", "左侧胶带撕开了。"),
+                    new ActionBeat("拆中间胶带", "箱盖松开了一点。"),
+                    new ActionBeat("拆右侧胶带", "三段胶带都拆开了。"),
+                    new ActionBeat("掀开箱盖", "门外传来脚步声。", "07")),
+                Still("门口见面", "07", "08"),
+                Do("误投的画笔", "09", false,
+                    new ActionBeat("接过画笔", "夏熙把误投的画笔递给林晚。", "10"),
+                    new ActionBeat("介绍自己", "我是住在这边的林晚。", "11"),
+                    new ActionBeat("回应握手", "两人在门边握手，画笔也收妥了。", "08"))
+            }),
+            new Act(4, "romance", "相恋", "23", new[] {
+                Still("黄昏的天台", "23"),
+                Do("两人的明信片", "24", false,
+                    new ActionBeat("翻看明信片", "明信片上画着一把空椅子。"),
+                    new ActionBeat("回应夏熙", "林晚说，她也想试着开始交往。"),
+                    new ActionBeat("牵住手", "两人确认了彼此的心意。", "25"))
+            }),
+            new Act(5, "daily", "甜蜜日常", "13", new[] {
+                Still("一起看鱼", "12", "13"),
+                Film("鱼群游过", "FishMove", "Aquarium", "Fish"),
+                Still("冰箱上的第一张便签", "14", "15"),
+                Do("把共同的日子贴起来", "16", false,
+                    new ActionBeat("贴上便签", "给对方留了一条提醒。", "14"),
+                    new ActionBeat("贴上照片", "冰箱逐渐有了两个人的生活痕迹。", "17")),
+                Do("一起备餐", "18", false,
+                    new ActionBeat("准备点心", "食材准备好了。"),
+                    new ActionBeat("把点心摆上桌", "蛋糕出炉，可以一起吃了。", "19")),
+                Still("试裙", "20", "21"),
+                Film("裙摆", "DressMove", "22"),
+                Still("林晚的回应", "22A")
+            }),
+            new Act(6, "conflict", "矛盾", "26", new[] {
+                Do("撞在一起的安排", "26", false,
+                    new ActionBeat("查看约好的见面", "两人原本约在傍晚见面。"),
+                    new ActionBeat("查看画稿截稿", "交稿和见面撞在了同一时段。")),
+                Do("发一条改约消息", "26", true,
+                    new ActionBeat("改到今晚交稿后", "林晚发出「等我交完稿再见，好吗？」消息暂时没有回音。"),
+                    new ActionBeat("改到明天傍晚", "林晚发出「明天傍晚还能见吗？」消息暂时没有回音。"))
+            }),
+            new Act(7, "argument", "争吵", "27", new[] {
+                Still("争执", "27"),
+                Do("让谈话停下来", "27", false,
+                    new ActionBeat("先听完", "两人终于把各自着急的事说了出来。"),
+                    new ActionBeat("请求暂停", "她们约定先冷静一段时间。"),
+                    new ActionBeat("收起各自的物件", "房间安静下来，只剩桌上的日记。", "Diary1")),
+                Still("日记", "Diary1", "Diary2", "Diary3", "Diary4", "Diary5")
+            }),
+            new Act(8, "growth", "独自成长", "28", new[] {
+                Still("各自的日子", "28", "29"),
+                Film("回到画桌", "DrawMove", "28"),
+                Film("忙碌的办公室", "OfficeMove", "29"),
+                Still("各自的节奏", "30", "31"),
+                Film("一杯咖啡", "CoffeeMove", "30"),
+                Film("汇报", "ReportMove", "31"),
+                Do("准备展览", "32", false,
+                    new ActionBeat("选中百合画", "林晚选出桌上的百合画。"),
+                    new ActionBeat("把画挂上展墙", "百合画有了自己的位置。", "33")),
+                Film("展墙前", "GalleryMove", "32"),
+                Compare("同一朵百合", "32", "33")
+            }),
+            new Act(9, "reunion", "重逢", "33", new[] {
+                Compare("邀约与回应", "33A", "33B"),
+                Compare("林晚的表情", "33C", "33D"),
+                Compare("独处与人群", "33E", "33F"),
+                Do("展墙前重逢", "33", true,
+                    new ActionBeat("继续了解彼此", "她们约好下次再聊，先听听彼此现在的生活。"),
+                    new ActionBeat("先做朋友", "她们从朋友开始，给彼此留一点空间。")),
+                Do("留言册", "Diary1", false,
+                    new ActionBeat("合上留言册", "展览的一天结束了。"))
+            })
+        };
+
+        internal static Act SelectedAct { get; set; }
+        static int validationAct;
+        internal static string ValidationChapter => Acts[validationAct].Id;
+
+        sealed class Panel {
+            public RectTransform Frame;
+            public CanvasGroup Opacity;
+            public RawImage Art;
+            public RectTransform ImageArea;
+            public Vector2 Home;
+        }
+
+        RectTransform panels;
+        Text title, number;
+        Button previous, next, replay;
+        RectTransform strip;
+        CanvasGroup stripOpacity;
+        Coroutine sequence;
+        VideoPlayer player;
+        RawImage movieImage;
+        RenderTexture movieTarget;
+        ChapterPopSound pop;
+        NotebookFoley pageSound;
+        int index = -1;
+        int pageChange;
+        Act act;
+        Spread[] Pages => act.Pages;
+        readonly Dictionary<int, int> actionStage = new Dictionary<int, int>();
+        readonly Dictionary<int, int> chosenAction = new Dictionary<int, int>();
+        readonly List<Button> actionButtons = new List<Button>();
+        Text actionResult, nextLabel;
+        bool CanAdvance => Pages[index].Actions == null || actionStage[index] == Pages[index].Actions.Length;
+        internal int VisibleMessageCount { get; private set; }
+
+        void Awake() {
+            act = SelectedAct ?? Acts[0];
+            GameSettings.Load();
+            LeanTween.init(2000);
+            if (Camera.main != null) Camera.main.backgroundColor = Paper;
+            var canvas = new GameObject("Chapter play", typeof(RectTransform), typeof(Canvas),
+                typeof(CanvasScaler), typeof(GraphicRaycaster));
+            canvas.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
+            var scale = canvas.GetComponent<CanvasScaler>();
+            scale.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scale.referenceResolution = new Vector2(1600, 900);
+            scale.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+            if (FindObjectOfType<EventSystem>() == null)
+                new GameObject("Comic input", typeof(EventSystem), typeof(StandaloneInputModule));
+
+            var paper = canvas.GetComponent<RectTransform>().gameObject.AddComponent<Image>();
+            paper.color = Paper;
+            var page = GameArt.Rect("Paper layout", canvas.transform, Vector2.zero, new Vector2(1600, 900));
+            panels = GameArt.Rect("Page viewport", page, new Vector2(0, -4), new Vector2(1272, 694));
+            panels.gameObject.AddComponent<RectMask2D>();
+            title = HandText("Story beat", page, "", new Vector2(0, 383), new Vector2(620, 55), 36);
+            number = HandText("Page number", page, "", new Vector2(0, -388), new Vector2(220, 40), 22);
+            actionResult = HandText("Action result", page, "", new Vector2(0, -341), new Vector2(1050, 40), 20);
+            GameArt.Button("comic-home", page, "返回章节", new Vector2(-590, 383), new Vector2(150, 48), Home, false, 22);
+            previous = GameArt.Button("comic-previous", page, "↑ 回看", new Vector2(-558, -388), new Vector2(150, 48), () => Move(-1), false, 22);
+            next = GameArt.Button("comic-next", page, "继续 ↓", new Vector2(558, -388), new Vector2(190, 48), Advance, false, 22);
+            nextLabel = next.GetComponentInChildren<Text>();
+            replay = GameArt.Button("comic-replay", page, "重播", new Vector2(570, 383), new Vector2(120, 48), () => Show(index, 0), false, 22);
+            foreach (var label in page.GetComponentsInChildren<Text>()) label.font = GameArt.ChineseHand;
+
+            pop = gameObject.AddComponent<ChapterPopSound>();
+            pop.Initialize();
+            pageSound = gameObject.AddComponent<NotebookFoley>();
+            pageSound.Initialize();
+            player = gameObject.AddComponent<VideoPlayer>();
+            player.playOnAwake = false;
+            player.source = VideoSource.VideoClip;
+            player.audioOutputMode = VideoAudioOutputMode.None;
+            player.renderMode = VideoRenderMode.RenderTexture;
+            player.skipOnDrop = true;
+            Show(0, 0);
+        }
+
+        IEnumerator Start() {
+            if (!IsValidation) yield break;
+            Application.runInBackground = true;
+            for (int i = 0; i < Pages.Length; i++) {
+                var spread = Pages[i];
+                if (index != i || strip.childCount < 1) {
+                    Application.Quit(2);
+                    yield break;
+                }
+                if (spread.Clip != null) {
+                    float deadline = Time.realtimeSinceStartup + 12f;
+                    while ((movieImage == null || !movieImage.enabled) && Time.realtimeSinceStartup < deadline) yield return null;
+                    if (movieImage == null || !movieImage.enabled) {
+                        Debug.LogError("Chapter video failed: " + spread.Clip);
+                        Application.Quit(3);
+                        yield break;
+                    }
+                }
+                if (spread.Art[0] == "27" && spread.Actions == null) {
+                    float deadline = Time.realtimeSinceStartup + 6f;
+                    while (VisibleMessageCount < 3 && Time.realtimeSinceStartup < deadline) yield return null;
+                    if (VisibleMessageCount < 3) {
+                        Debug.LogError("Chapter dialogue bubbles did not appear.");
+                        Application.Quit(4);
+                        yield break;
+                    }
+                }
+                if (spread.Actions != null) {
+                    if (next.interactable || actionButtons.Count == 0) { Application.Quit(5); yield break; }
+                    Move(1);
+                    if (index != i) { Application.Quit(5); yield break; }
+                    while (!CanAdvance) {
+                        var drag = strip.GetComponentInChildren<GalleryDrawingDrag>();
+                        if (drag != null) {
+                            var wall = actionButtons[1].transform;
+                            var pointer = new PointerEventData(EventSystem.current) {
+                                position = RectTransformUtility.WorldToScreenPoint(null, wall.position)
+                            };
+                            drag.OnBeginDrag(pointer);
+                            drag.OnEndDrag(pointer);
+                            if (!CanAdvance) {
+                                Debug.LogError("Gallery drawing could not be dropped on the wall.");
+                                Application.Quit(8);
+                                yield break;
+                            }
+                        } else actionButtons[spread.Choice ? 1 : 0].onClick.Invoke();
+                        yield return null;
+                    }
+                    if (!next.interactable || string.IsNullOrEmpty(actionResult.text)) {
+                        Application.Quit(6);
+                        yield break;
+                    }
+                }
+                if (spread.Comparison) {
+                    var left = strip.Find("Comic panel " + spread.Art[0]) as RectTransform;
+                    var right = strip.Find("Comic panel " + spread.Art[1]) as RectTransform;
+                    if (left == null || right == null || left.anchoredPosition.x >= right.anchoredPosition.x) {
+                        Application.Quit(7);
+                        yield break;
+                    }
+                }
+                yield return new WaitForSecondsRealtime(.65f);
+                while (Time.frameCount < pageChange) yield return null;
+                if (i == Pages.Length - 1 || spread.Comparison) {
+                    ScreenCapture.CaptureScreenshot(System.IO.Path.GetFullPath(
+                        $"GameDemo/QA-StudioLife/chapter-{act.Id}-{i + 1}.png"));
+                    yield return new WaitForSecondsRealtime(.25f);
+                }
+                if (i + 1 < Pages.Length) next.onClick.Invoke();
+            }
+            Debug.Log($"WANXI_CHAPTER_QA_PASS {act.Id}: {Pages.Length} scenes");
+            if (++validationAct == Acts.Length) {
+                Debug.Log("WANXI_COMIC_QA_PASS seven chapter cards, interactions, videos and ordered comparisons");
+                Application.Quit(0);
+            } else next.onClick.Invoke();
+        }
+
+        internal static bool IsValidation => Array.Exists(Environment.GetCommandLineArgs(), arg => arg == "-wanxi-comic-test");
+
+        void Update() {
+            if (Input.GetKeyDown(KeyCode.Escape)) { Home(); return; }
+            float wheel = Input.mouseScrollDelta.y;
+            if (wheel < -.025f || Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.RightArrow)) Move(1);
+            else if (wheel > .025f || Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.LeftArrow)) Move(-1);
+        }
+
+        void Move(int direction) {
+            if (index + direction < 0 || index + direction >= Pages.Length || Time.frameCount < pageChange ||
+                (direction > 0 && !CanAdvance)) return;
+            pageSound.Play(.45f);
+            Show(index + direction, direction);
+        }
+
+        void Advance() {
+            if (!CanAdvance || Time.frameCount < pageChange) return;
+            if (index == Pages.Length - 1) Home();
+            else Move(1);
+        }
+
+        void Home() {
+            GameShell.ReturnToChapters = true;
+            SceneManager.LoadScene("MainMenu");
+        }
+
+        void Show(int pageIndex, int direction) {
+            if (sequence != null) StopCoroutine(sequence);
+            StopVideo();
+            if (strip != null) {
+                strip.gameObject.SetActive(false);
+                Destroy(strip.gameObject);
+            }
+            index = pageIndex;
+            VisibleMessageCount = 0;
+            pageChange = Time.frameCount + (direction == 0 ? 0 : 22);
+            var spread = Pages[index];
+            title.text = spread.Title;
+            number.text = $"{act.Title}  ·  {index + 1}/{Pages.Length}";
+            previous.interactable = index > 0;
+            nextLabel.text = index == Pages.Length - 1 ? "结束本章" : "继续 ↓";
+            if (!actionStage.ContainsKey(index)) actionStage[index] = 0;
+            next.interactable = CanAdvance;
+            actionResult.text = "";
+            replay.gameObject.SetActive(spread.Clip != null || spread.Art[0] == "27" || spread.Art[0] == "Diary1");
+
+            strip = GameArt.Rect("Page contents", panels, Vector2.zero, panels.sizeDelta);
+            stripOpacity = strip.gameObject.AddComponent<CanvasGroup>();
+            var frames = new List<Panel>();
+            var art = spread.Art;
+            if (spread.Actions != null) {
+                var frame = AddPanel(art[0], new Vector2(0, 39), new Vector2(1040, 535), false);
+                frames.Add(frame);
+                BuildActions(spread, frame);
+            } else if (art.Length == 1 || art[0] == "Diary1") {
+                frames.Add(AddPanel(art[0], Vector2.zero, new Vector2(1172, 654)));
+            } else if (spread.Comparison) {
+                frames.Add(AddPanel(art[0], new Vector2(-307, 0), new Vector2(590, 346)));
+                frames.Add(AddPanel(art[1], new Vector2(307, 0), new Vector2(590, 346)));
+            } else if (art.Length == 2) {
+                frames.Add(AddPanel(art[0], new Vector2(-307, 24), new Vector2(590, 540)));
+                frames.Add(AddPanel(art[1], new Vector2(307, -24), new Vector2(590, 540)));
+            } else {
+                frames.Add(AddPanel(art[0], new Vector2(-312, 0), new Vector2(580, 610)));
+                frames.Add(AddPanel(art[1], new Vector2(304, 158), new Vector2(600, 292)));
+                frames.Add(AddPanel(art[2], new Vector2(304, -158), new Vector2(600, 292)));
+            }
+            sequence = StartCoroutine(Perform(spread, frames, direction));
+        }
+
+        void BuildActions(Spread spread, Panel panel) {
+            foreach (var button in actionButtons) {
+                if (button == null) continue;
+                button.gameObject.SetActive(false);
+                Destroy(button.gameObject);
+            }
+            actionButtons.Clear();
+            int stage = actionStage[index];
+            int selected = spread.Choice && chosenAction.TryGetValue(index, out var choice) ? choice : stage - 1;
+            if (selected >= 0) actionResult.text = spread.Actions[selected].Result;
+            for (int n = Math.Min(selected, spread.Actions.Length - 1); n >= 0; n--) {
+                if (spread.Actions[n].Art == null) continue;
+                SetArt(panel.Art, spread.Actions[n].Art, panel.ImageArea.sizeDelta);
+                break;
+            }
+            if (CanAdvance) return;
+            if (spread.Choice) {
+                for (int n = 0; n < spread.Actions.Length; n++)
+                    AddAction(spread, panel, n, (n - (spread.Actions.Length - 1) * .5f) * 300);
+            } else AddAction(spread, panel, stage, 0);
+        }
+
+        void AddAction(Spread spread, Panel panel, int action, float x) {
+            bool hanging = spread.Art[0] == "32" && action == 1;
+            void Apply() {
+                if (CanAdvance || (!spread.Choice && action != actionStage[index])) return;
+                pop.Pop(.42f);
+                if (spread.Choice) chosenAction[index] = action;
+                actionStage[index] = spread.Choice ? spread.Actions.Length : action + 1;
+                next.interactable = CanAdvance;
+                BuildActions(spread, panel);
+            }
+            var button = GameArt.Button("Story action " + action, strip, spread.Actions[action].Label,
+                new Vector2(x, -270), new Vector2(270, 55), Apply, true, 22);
+            button.GetComponentInChildren<Text>().font = GameArt.ChineseHand;
+            actionButtons.Add(button);
+            if (spread.Art[0] == "06" && action < 3) {
+                var position = new Vector2((action - 1) * 310, action == 1 ? -150 : -70);
+                var tape = GameArt.Button("Box tape", panel.Frame, "撕", position,
+                    new Vector2(70, 57), Apply, true, 22);
+                tape.GetComponentInChildren<Text>().font = GameArt.ChineseHand;
+                actionButtons.Add(tape);
+            }
+            if (!hanging) return;
+            actionResult.text = "把百合画拖到展墙，或点击挂画按钮。";
+            var mount = GameArt.Button("Gallery wall", strip, "挂到这里", new Vector2(480, 182),
+                new Vector2(160, 75), Apply, true, 19);
+            mount.GetComponentInChildren<Text>().font = GameArt.ChineseHand;
+            actionButtons.Add(mount);
+            var drag = panel.Art.gameObject.AddComponent<GalleryDrawingDrag>();
+            panel.Art.raycastTarget = true;
+            drag.Setup(panel.Art, mount.transform as RectTransform, Apply);
+        }
+
+        Panel AddPanel(string id, Vector2 place, Vector2 size, bool framed = true) {
+            var frame = GameArt.Rect("Comic panel " + id, strip, place, size);
+            if (framed) {
+                Paint("Paper shadow", frame, new Vector2(3, -5), size, new Color(.26f, .18f, .15f, .10f));
+                Paint("Ink frame", frame, Vector2.zero, size, Edge);
+                Paint("Paper mount", frame, Vector2.zero, size - Vector2.one * 3, GameArt.Hex("FFFDF8"));
+            }
+            var area = GameArt.Rect("Picture opening", frame, Vector2.zero, framed ? size - Vector2.one * 16 : size);
+            var raw = GameArt.Rect("Original artwork", area, Vector2.zero, area.sizeDelta).gameObject.AddComponent<RawImage>();
+            raw.raycastTarget = false;
+            SetArt(raw, id, area.sizeDelta);
+            return new Panel { Frame = frame, Art = raw, ImageArea = area,
+                Opacity = frame.gameObject.AddComponent<CanvasGroup>(), Home = place };
+        }
+
+        static void SetArt(RawImage target, string id, Vector2 bounds) {
+            var texture = Resources.Load<Texture2D>(Root + id);
+            if (texture == null) throw new InvalidOperationException("Missing comic art: " + id);
+            target.texture = texture;
+            target.rectTransform.sizeDelta = Fit(texture.width, texture.height, bounds);
+        }
+
+        static Vector2 Fit(float width, float height, Vector2 bounds) {
+            float scale = Mathf.Min(bounds.x / width, bounds.y / height);
+            return new Vector2(width * scale, height * scale);
+        }
+
+        IEnumerator Perform(Spread spread, List<Panel> frames, int direction) {
+            bool reduced = GameSettings.Data.reduceMotion;
+            if (!reduced) {
+                float age = 0;
+                float duration = .4f + (frames.Count - 1) * .105f;
+                do {
+                    float turn = Mathf.Clamp01(age / .33f);
+                    strip.anchoredPosition = new Vector2(direction * 100 * Mathf.Pow(1 - turn, 3), 0);
+                    stripOpacity.alpha = Mathf.SmoothStep(0, 1, turn);
+                    for (int i = 0; i < frames.Count; i++) {
+                        var panel = frames[i];
+                        float reveal = Mathf.Clamp01((age - i * .105f) / .38f);
+                        panel.Opacity.alpha = Mathf.SmoothStep(0, 1, reveal);
+                        panel.Frame.anchoredPosition = panel.Home + Vector2.down * (28 * Mathf.Pow(1 - reveal, 3));
+                    }
+                    yield return null;
+                    age += Time.unscaledDeltaTime;
+                } while (age < duration);
+            }
+            strip.anchoredPosition = Vector2.zero;
+            stripOpacity.alpha = 1;
+            foreach (var panel in frames) {
+                panel.Opacity.alpha = 1;
+                panel.Frame.anchoredPosition = panel.Home;
+            }
+
+            if (spread.Actions != null) yield break;
+            if (spread.Art[0] == "27") yield return Messages(frames[0]);
+            else if (spread.Art[0] == "Diary1") {
+                for (int i = 1; i < spread.Art.Length; i++) {
+                    yield return new WaitForSecondsRealtime(.48f);
+                    SetArt(frames[0].Art, spread.Art[i], frames[0].ImageArea.sizeDelta);
+                }
+            }
+            else if (spread.Clip != null && !reduced) yield return PlayClip(spread.Clip, frames[spread.VideoPanel]);
+        }
+
+        IEnumerator PlayClip(string id, Panel panel) {
+            var clip = Resources.Load<VideoClip>(Root + id);
+            if (clip == null) yield break;
+            int width = (int)clip.width, height = (int)clip.height;
+            if (width < 1 || height < 1) yield break;
+            var area = Fit(width, height, panel.ImageArea.sizeDelta);
+            movieTarget = new RenderTexture(width, height, 0, RenderTextureFormat.ARGB32);
+            player.clip = clip;
+            player.targetTexture = movieTarget;
+            player.Prepare();
+            float deadline = Time.realtimeSinceStartup + 4f;
+            while (!player.isPrepared && Time.realtimeSinceStartup < deadline) yield return null;
+            if (!player.isPrepared) { StopVideo(); yield break; }
+            movieImage = GameArt.Rect("Team animation", panel.ImageArea, Vector2.zero, area).gameObject.AddComponent<RawImage>();
+            movieImage.texture = movieTarget;
+            movieImage.raycastTarget = false;
+            movieImage.enabled = false;
+            player.Play();
+            while (player.frame < 0 && Time.realtimeSinceStartup < deadline) yield return null;
+            if (player.frame < 0) { StopVideo(); yield break; }
+            movieImage.enabled = true;
+            yield return null;
+            // Keep the final frame in the panel so readers control when the story moves on.
+        }
+
+        void StopVideo() {
+            if (player == null) return;
+            player.Stop();
+            player.targetTexture = null;
+            player.clip = null;
+            if (movieImage != null) {
+                movieImage.enabled = false;
+                Destroy(movieImage.gameObject);
+                movieImage = null;
+            }
+            if (movieTarget != null) {
+                movieTarget.Release();
+                Destroy(movieTarget);
+                movieTarget = null;
+            }
+        }
+
+        IEnumerator Messages(Panel panel) {
+            string[] glyphs = { "…", "？", "……", "？！", "！", "……", "……", "…" };
+            float[] beats = { .48f, .62f, .48f, .37f, .29f, .30f, .45f, .54f };
+            var bubbles = new Queue<RectTransform>();
+            bool reduced = GameSettings.Data.reduceMotion;
+            for (;;) {
+                for (int i = 0; i < glyphs.Length; i++) {
+                    yield return new WaitForSecondsRealtime(beats[i]);
+                    bool left = i % 2 == 0;
+                    int slot = (i / 2) % 3;
+                    var position = new Vector2(left ? -122 - slot * 22 : 122 + slot * 22, 194 - slot * 67);
+                    var bubble = GameArt.Rect("Message " + (left ? "left" : "right"), panel.ImageArea, position, new Vector2(142, 53));
+                    Paint("Shadow", bubble, new Vector2(3, -4), bubble.sizeDelta, new Color(.28f, .19f, .16f, .14f));
+                    Paint("Bubble outline", bubble, Vector2.zero, bubble.sizeDelta, GameArt.Hex("896B62"));
+                    Paint("Paper inside", bubble, Vector2.zero, bubble.sizeDelta - Vector2.one * 3,
+                        left ? GameArt.Hex("F8F0E4") : GameArt.Hex("F1DED8"));
+                    var tail = Paint("Message tail", bubble, new Vector2(left ? -69 : 69, -11), new Vector2(13, 13), GameArt.Hex("896B62"));
+                    tail.rectTransform.localEulerAngles = new Vector3(0, 0, 45);
+                    tail.transform.SetSiblingIndex(1);
+                    HandText("Unread punctuation", bubble, glyphs[i], Vector2.zero, bubble.sizeDelta, 31);
+                    bubbles.Enqueue(bubble);
+                    if (bubbles.Count > 5) Retire(bubbles.Dequeue(), reduced);
+                    VisibleMessageCount = bubbles.Count;
+                    if (!reduced) {
+                        bubble.localScale = Vector3.one * .6f;
+                        LeanTween.scale(bubble.gameObject, Vector3.one, .29f).setEaseOutBack().setIgnoreTimeScale(true);
+                    }
+                    pop.Pop(.30f + i * .025f);
+                }
+                yield return new WaitForSecondsRealtime(1.45f);
+                while (bubbles.Count > 0) Retire(bubbles.Dequeue(), reduced);
+                VisibleMessageCount = 0;
+                if (reduced) yield break;
+                yield return new WaitForSecondsRealtime(.9f);
+            }
+        }
+
+        static void Retire(RectTransform bubble, bool reduced) {
+            LeanTween.cancel(bubble.gameObject);
+            if (reduced) { Destroy(bubble.gameObject); return; }
+            var opacity = bubble.gameObject.AddComponent<CanvasGroup>();
+            LeanTween.alphaCanvas(opacity, 0, .22f).setIgnoreTimeScale(true).setOnComplete(() => {
+                if (bubble != null) Destroy(bubble.gameObject);
+            });
+        }
+
+        static Text HandText(string name, Transform parent, string value, Vector2 position, Vector2 size, int points) {
+            var text = GameArt.Text(name, parent, value, position, size, points, GameArt.Hex("574844"));
+            text.font = GameArt.ChineseHand;
+            return text;
+        }
+
+        static Image Paint(string name, Transform parent, Vector2 position, Vector2 size, Color color) {
+            var image = GameArt.Rect(name, parent, position, size).gameObject.AddComponent<Image>();
+            image.color = color;
+            image.raycastTarget = false;
+            return image;
+        }
+
+        void OnDestroy() => StopVideo();
+    }
+
+    sealed class GalleryDrawingDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler {
+        RawImage picture;
+        RectTransform target;
+        Action mount;
+        RawImage preview;
+
+        public void Setup(RawImage source, RectTransform wall, Action finish) {
+            picture = source;
+            target = wall;
+            mount = finish;
+        }
+
+        public void OnBeginDrag(PointerEventData eventData) {
+            if (target == null) return;
+            preview = GameArt.Rect("Drawing in hand", target.parent, Vector2.zero, new Vector2(200, 112))
+                .gameObject.AddComponent<RawImage>();
+            preview.texture = picture.texture;
+            preview.uvRect = new Rect(.31f, .28f, .34f, .43f);
+            preview.raycastTarget = false;
+            OnDrag(eventData);
+        }
+
+        public void OnDrag(PointerEventData eventData) {
+            if (preview != null && RectTransformUtility.ScreenPointToLocalPointInRectangle(
+                (RectTransform)preview.transform.parent, eventData.position, eventData.pressEventCamera, out var point))
+                preview.rectTransform.anchoredPosition = point;
+        }
+
+        public void OnEndDrag(PointerEventData eventData) {
+            if (preview != null) Destroy(preview.gameObject);
+            if (target != null && RectTransformUtility.RectangleContainsScreenPoint(
+                target, eventData.position, eventData.pressEventCamera)) mount();
+        }
+    }
+}

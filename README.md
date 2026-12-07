@@ -1,8 +1,8 @@
 # 晚熙 · Dusk & Night
 
-基于 Unity 的 2D 叙事游戏。当前保留最新版 **0.23**，包含「林晚独自生活」与「互相试探·买花」两个可玩章节。
+基于 Unity 的 2D 叙事游戏。当前本地试玩版为 **0.26.0**，可从章节选择进入「林晚独自生活」到「重逢」的九幕。
 
-[下载最新版试玩与 Unity 工程](https://github.com/Orink2333/wanxi-game/releases/latest) · [查看发布校验记录](Maintenance/github-publication.json)
+[查看本地试玩说明](GameDemo/README.md) · [查看历史发布校验记录](Maintenance/github-publication.json)
 
 ## 目录
 
@@ -22,18 +22,16 @@
 
 ## 运行与构建
 
-- **直接试玩**：从 GitHub Releases 下载 Windows ZIP，完整解压后打开 `Windows/Wanxi.exe`。本地运行版位于 `GameDemo/Windows/Wanxi.exe`。
+- **直接试玩**：打开 `GameDemo/Windows/Wanxi.exe`。
 - **开发**：用 Unity **2022.3.62f3c1** 打开 `GameDemo/Wanxi`，入口为 `Assets/Scenes/MainMenu.unity`。首次导入会重新生成 Library。
 - **构建**：在项目根目录运行 `./GameDemo/Build.ps1 -EditorPath '你的Unity.exe路径'`。脚本默认编辑器路径与临时构建日志位置可查看脚本参数。
-- **验证**：运行 `./GameDemo/Test.ps1 -Width 1600 -Height 900` 与 `./GameDemo/Test.ps1 -Width 1280 -Height 800`。
-- **打包**：完成验证后运行 `./GameDemo/Package.ps1`。Windows 和 Unity 工程 ZIP 放入 Releases，避免在 Git 历史保存重复二进制包。
+- **验证**：运行 `./GameDemo/Test.ps1 -Comic` 检查新纳入的七幕，运行 `./GameDemo/Test.ps1` 检查独居与买花章节。
+- **打包**：仅在明确要求制作供他人接收的压缩包时进行。
 
-`Library`、临时录制帧、Python 环境、可下载模型、EXE 构建和 ZIP 均不进入 Git。当前版本仅保留一套发布包。
+`Library`、临时录制帧、Python 环境、可下载模型、EXE 构建和 ZIP 均不进入 Git。
 
 ## 美术与权利
 
 林晚独自生活阶段使用暖色纸面与单色线条；夏熙出现后进入淡水彩阶段；相恋后为全彩阶段。三套 UI 是对应阶段的不同设计，均保留。
 
 原创剧本、角色、美术及用户提供的音乐不因上传 GitHub 而获得开源授权。第三方代码、字体、音效分别遵循其原有许可，详见 [THIRD_PARTY.md](THIRD_PARTY.md)。配乐制作参考文件与改编试听的公开发布权需另行确认；仓库默认私有。
-
-后续同步：运行 `./Publish-GitHub.ps1 -PublishRelease`。脚本复用 Git Credential Manager 中的 Orink2333 登录，在本次进程内读取现有 Windows 代理配置，检查私有仓库和压缩包校验值后上传。
