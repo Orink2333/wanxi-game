@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using FancyScrollView;
@@ -34,7 +34,8 @@ namespace Wanxi.Game {
   public readonly Dictionary<string,Button> Buttons=new Dictionary<string,Button>();
   public Scroller Pager {get;private set;}
   const float Scale=.76f,Spacing=940;
-  Canvas canvas;RectTransform viewport,overlay,noteModal,pauseModal,introRoot;
+  Canvas canvas;RectTransform viewport,overlay,noteModal,introRoot;
+  ChapterSettings chapterSettings;
   CanvasGroup introGroup;OpeningWritingSound pencil;ChapterPopSound pop;WanxiSound sound;AudioSource foley;
   Text pageLabel,hint,noteText;Button next,finish;
   readonly List<RectTransform> pages=new List<RectTransform>();
@@ -72,11 +73,11 @@ namespace Wanxi.Game {
    var scroll=GameArt.Rect("Studio FancyScrollView pager",go.transform,Vector2.zero,new Vector2(1600,900));Pager=scroll.gameObject.AddComponent<Scroller>();JsonUtility.FromJsonOverwrite("{\"viewport\":null,\"scrollSensitivity\":1}",Pager);Pager.Draggable=false;Pager.Inertia=false;Pager.MovementType=MovementType.Clamped;Pager.SetTotalCount(5);Pager.OnValueChanged(RenderScroll);
    overlay=GameArt.Rect("Studio reading controls",go.transform,Vector2.zero,new Vector2(1600,900));
    Buttons["previous"]=StudioArt.Icon("previous",2,overlay,new Vector2(-750,-390),Previous,48);next=StudioArt.Icon("next",3,overlay,new Vector2(750,-390),Next,48);Buttons["next"]=next;
-   var menu=GameArt.Button("studio-menu",overlay,"菜单",new Vector2(710,380),new Vector2(120,45),()=>SetPaused(true),false,20);menu.GetComponentInChildren<Text>().font=GameArt.ChineseHand;Buttons["menu"]=menu;
+   var menu=GameArt.Button("studio-menu",overlay,"菜单",new Vector2(710,380),new Vector2(120,45),()=>{if(NoteOpen)CloseNote();else SetPaused(true);},false,20);menu.GetComponentInChildren<Text>().font=GameArt.ChineseHand;Buttons["menu"]=menu;
    pageLabel=StudioArt.Label("Studio page heading",overlay,"",new Vector2(0,365),new Vector2(950,50),23);
    hint=StudioArt.Label("Studio interaction hint",overlay,"",new Vector2(0,-355),new Vector2(1150,48),20);hint.gameObject.SetActive(false);
    StudioArt.Label("Studio page count",overlay,"",new Vector2(0,-425),new Vector2(1000,30),15);
-   finish=GameArt.Button("studio-finish",overlay,"完成本幕",new Vector2(0,-290),new Vector2(230,52),Complete,false,24);finish.GetComponentInChildren<Text>().font=GameArt.ChineseHand;Buttons["finish"]=finish;
+   finish=GameArt.Button("studio-finish",overlay,DemoChapterFlow.UseLegacyValidation?"完成本幕":"继续 · 相遇",new Vector2(0,-290),new Vector2(230,52),Complete,false,24);finish.GetComponentInChildren<Text>().font=GameArt.ChineseHand;Buttons["finish"]=finish;
    BuildNote();BuildPause();BuildObjectFeedback();BuildPerformance();if(FindObjectOfType<EventSystem>()==null)new GameObject("Studio input",typeof(EventSystem),typeof(StandaloneInputModule));
   }
   void BuildRoom(int index,bool actor){var p=pages[index];StudioArt.Draw("room",p,Vector2.zero,1440,"Studio room background");
@@ -111,8 +112,14 @@ namespace Wanxi.Game {
    noteText=StudioArt.Label("Today schedule",notePaper,"今日安排\n\n整理画具\n画一会儿",Vector2.zero,new Vector2(340,350),30);
    Buttons["note-close"]=StudioArt.Icon("note-close",8,notePaper,new Vector2(210,240),CloseNote,46);noteModal.gameObject.SetActive(false);
   }
-  void BuildPause(){pauseModal=GameArt.Rect("Studio pause",overlay,Vector2.zero,new Vector2(1600,900));var bg=pauseModal.gameObject.AddComponent<Image>();bg.color=StudioArt.Paper;StudioArt.Label("Pause title",pauseModal,"稍作停留",new Vector2(0,220),new Vector2(650,65),36);
-   string[] names={"继续阅读","重新开始本幕","回到主页"};Action[] actions={()=>SetPaused(false),Restart,Home};string[] keys={"resume","restart","home"};for(int i=0;i<3;i++){var b=GameArt.Button(keys[i],pauseModal,names[i],new Vector2(0,90-i*100),new Vector2(380,65),actions[i],false,27);b.GetComponentInChildren<Text>().font=GameArt.ChineseHand;Buttons[keys[i]]=b;}StudioArt.Label("Pause help",pauseModal,"滚轮向下推进，向上回看\n点击物件后，再点对应轮廓也能整理\n进度自动保存",new Vector2(0,-260),new Vector2(800,120),22);pauseModal.gameObject.SetActive(false);
+  void BuildPause() {
+   chapterSettings = ChapterSettings.Build(canvas.transform, () => SetPaused(false), Restart, () => {
+    GameShell.ReturnToChapters = true;
+    Home();
+   }, () => {
+    sound.MusicVolume = GameSettings.Data.music;
+    sound.EffectsVolume = GameSettings.Data.effects;
+   }, Buttons);
   }
   IEnumerator Opening(){introRoot=GameArt.Rect("Chapter 01 handwritten introduction",canvas.transform,Vector2.zero,new Vector2(1600,900));introGroup=introRoot.gameObject.AddComponent<CanvasGroup>();var bg=introRoot.gameObject.AddComponent<Image>();bg.color=StudioArt.Paper;
    var title=GameArt.Picture("Team supplied CHAPTER 1 artwork",introRoot,"chapter_1",Vector2.zero,new Vector2(1600,900));chapterInk=new Material(Shader.Find("Wanxi/ChapterWriting"));chapterInk.SetTexture("_Timing",Resources.Load<Texture2D>("GameConfig/Chapter1StrokeTiming"));title.material=chapterInk;
@@ -143,9 +150,17 @@ namespace Wanxi.Game {
   void EndDrag(int i,PointerEventData e){if(dragging!=i)return;dragging=-1;if(Vector2.Distance(e.position,dragDown)<12)return;clickBlocked=Time.unscaledTime+.18f;if(Vector2.Distance(toolViews[i].anchoredPosition,destinations[i])<155)Place(i);else{LeanTween.move(toolViews[i],origins[i],GameSettings.Duration(.3f)).setEaseOutCubic();}}
   public void ResetTools(){if(!InteractiveReady||PageIndex!=1)return;State.tools=new bool[3];selected=-1;State.Save();for(int i=0;i<3;i++)toolViews[i].anchoredPosition=origins[i];Refresh();}
   public void StoreSketch(){if(!InteractiveReady||PageIndex!=4||State.sketchStored)return;State.sketchStored=true;State.Save();pop.Pop(.2f);LeanTween.value(gameObject,0,1,GameSettings.Duration(.55f)).setOnUpdate((float v)=>{closingHands.color=new Color(1,1,1,Mathf.Sin(v*Mathf.PI));}).setOnComplete(()=>Refresh());Refresh();}
-  public void SetPaused(bool value){Paused=value;pauseModal.gameObject.SetActive(value);if(value){pencil.SetTimeline(10,1,false);State.Save();}}
+  public void SetPaused(bool value) {
+   if (value && (!IntroFinished || Moving || NoteOpen || dragging >= 0 || Drawing.Pressed)) return;
+   Paused = value;
+   chapterSettings.Show(value);
+   if (value) {
+    pencil.SetTimeline(10, 1, false);
+    State.Save();
+   }
+  }
   public void Restart(){State=new StudioState();State.Save();SceneManager.LoadScene("StudioLife");}
-  public void Complete(){if(PageIndex!=4||!CanAdvance)return;State.completed=true;State.Save();Home();}
+  public void Complete(){if(PageIndex!=4||!CanAdvance)return;State.completed=true;State.Save();if(!DemoChapterFlow.ContinueFrom("studio"))Home();}
   public void Home(){State.Save();Time.timeScale=1;SceneManager.LoadScene("MainMenu");}
   void Refresh(){
    if(pageLabel==null)return;pageLabel.text="0"+(PageIndex+1)+"  /  "+titles[PageIndex];overlay.Find("Studio page count").GetComponent<Text>().text=new string('·',PageIndex)+"●"+new string('·',4-PageIndex);
@@ -161,7 +176,7 @@ namespace Wanxi.Game {
    if(!Paused&&!Moving&&!NoteOpen){float before=progress;progress=GameSettings.Data.reduceMotion?target:Mathf.SmoothDamp(progress,target,ref motionVelocity,Mathf.Lerp(.26f,.14f,GameSettings.Data.textSpeed),3,Mathf.Min(.05f,Time.unscaledDeltaTime));if(Mathf.Abs(progress-target)<.001f){progress=target;motionVelocity=0;}shotProgress[PageIndex]=progress;if(progress==1&&before<1)completedAt[PageIndex]=Time.unscaledTime;ApplyPerformance(progress,before,true);}
    if(writingUntil>Time.unscaledTime&&!Paused)pencil.SetTimeline(.25f,.8f,true);else pencil.SetTimeline(10,1,false);
    next.GetComponent<RawImage>().color=Requirements?Color.white:new Color(1,1,1,.35f);finish.gameObject.SetActive(PageIndex==4&&CanAdvance);
-   if(!GameSettings.Testing){if(Input.GetKeyDown(KeyCode.Escape)){if(NoteOpen)CloseNote();else SetPaused(!Paused);}if(Input.GetKeyDown(KeyCode.DownArrow)||Input.GetKeyDown(KeyCode.PageDown)||Input.GetKeyDown(KeyCode.Space))Next();if(Input.GetKeyDown(KeyCode.UpArrow)||Input.GetKeyDown(KeyCode.PageUp))Previous();}
+   if(!GameSettings.Testing){if(Input.GetKeyDown(KeyCode.Escape)){if(NoteOpen)CloseNote();else SetPaused(!Paused);return;}if(Input.GetKeyDown(KeyCode.DownArrow)||Input.GetKeyDown(KeyCode.PageDown)||Input.GetKeyDown(KeyCode.Space))Next();if(Input.GetKeyDown(KeyCode.UpArrow)||Input.GetKeyDown(KeyCode.PageUp))Previous();}
   }
   static void TurnPose(RawImage before,RawImage after,float t){float eased=t*t*(3-2*t),width=Mathf.Max(.002f,Mathf.Abs(Mathf.Cos(eased*Mathf.PI)));before.color=new Color(1,1,1,t<.5f?1:0);after.color=new Color(1,1,1,t>=.5f?1:0);var scale=new Vector3(width,1+Mathf.Sin(t*Mathf.PI)*.025f,1);before.rectTransform.localScale=after.rectTransform.localScale=scale;}
   public Vector2 ControlScreen(string key)=>RectTransformUtility.WorldToScreenPoint(canvas.worldCamera,Buttons[key].transform.position);

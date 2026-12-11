@@ -113,8 +113,17 @@ namespace Wanxi.Game {
                 else if (entry.id == "flower")
                     BuildChapterCard(page, 3, entry, "升温 · 买花", "ChapterCovers/flower-chapter");
             }
-            foreach (var act in ComicPreview.Acts)
-                BuildChapterCard(page, act.Number, act.Entry, act.Title, act.Cover, act);
+            foreach (var act in ComicPreview.Acts) {
+                if (DemoChapterFlow.UseLegacyValidation || act.Id == "meeting") {
+                    BuildChapterCard(page, act.Number, act.Entry, act.Title, act.Cover, act);
+                } else if (act.Id == "daily") {
+                    BuildChapterCard(page, 4, act.Entry, "甜蜜日常", act.Cover, act);
+                } else if (act.Id == "conflict") {
+                    BuildChapterCard(page, 5, act.Entry, "矛盾争吵", act.Cover, act);
+                } else if (act.Id == "growth") {
+                    BuildChapterCard(page, 6, act.Entry, "独处与重逢", act.Cover, act);
+                }
+            }
         }
         void BuildChapterCard(Transform page, int number, ChapterEntry entry, string title, string cover,
             ComicPreview.Act act = null) {
@@ -134,7 +143,8 @@ namespace Wanxi.Game {
             if (entry.id == "flower") preview.uvRect = new Rect(250f / 1600, 1 - 775f / 900, 1100f / 1600, 625f / 900);
             if (studio) BuildStudioCover(preview.rectTransform);
             const string numerals = "一二三四五六七八九";
-            var label = GameArt.Text("chapter title", card.transform, $"第{numerals[slot]}幕  {title}",
+            string unit = DemoChapterFlow.UseLegacyValidation ? "幕" : "章";
+            var label = GameArt.Text("chapter title", card.transform, $"第{numerals[slot]}{unit}  {title}",
                 new Vector2(0, -68), new Vector2(310, 35), 22);
             label.font = GameArt.ChineseHand;
             label.raycastTarget = false;

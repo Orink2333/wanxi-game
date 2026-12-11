@@ -6,6 +6,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using UnityEngine.Video;
+using Wanxi.Demo;
 
 namespace Wanxi.Game {
     public sealed class ComicPreview : MonoBehaviour {
@@ -153,6 +154,7 @@ namespace Wanxi.Game {
         Button previous, next, replay;
         RectTransform strip;
         CanvasGroup stripOpacity;
+        RectTransform outgoing;
         Coroutine sequence;
         VideoPlayer player;
         RawImage movieImage;
@@ -161,18 +163,47 @@ namespace Wanxi.Game {
         NotebookFoley pageSound;
         int index = -1;
         int pageChange;
+        ChapterSettings chapterSettings;
+        CanvasGroup chapterInput;
+        bool paused, resumeVideo;
+        bool ending;
+        bool CenterComparisons => !DemoChapterFlow.UseLegacyValidation &&
+            (act.Id == "growth" || act.Id == "reunion");
         Act act;
-        Spread[] Pages => act.Pages;
+        Spread[] Pages { get; set; }
         readonly Dictionary<int, int> actionStage = new Dictionary<int, int>();
         readonly Dictionary<int, int> chosenAction = new Dictionary<int, int>();
         readonly List<Button> actionButtons = new List<Button>();
         Text actionResult, nextLabel;
         bool CanAdvance => Pages[index].Actions == null || actionStage[index] == Pages[index].Actions.Length;
+        internal string CurrentAct => act.Id;
+        internal int PageIndex => index;
+        internal bool EffectsPaused => paused;
         internal int VisibleMessageCount { get; private set; }
 
         void Awake() {
             act = SelectedAct ?? Acts[0];
             GameSettings.Load();
+            bool rooftop = act.Id == "romance" && !DemoChapterFlow.UseLegacyValidation;
+            Pages = rooftop
+                ? new[] { Still("黄昏的天台", "23"), Still("两人的明信片", "24"), Still("牵住手", "25") }
+                : act.Pages;
+            if (act.Id == "meeting" && !DemoChapterFlow.UseLegacyValidation) {
+                Pages = (Spread[])Pages.Clone();
+                Pages[Pages.Length - 1] = Do("误投的画笔", "08", false,
+                    new ActionBeat("点击继续", "林晚抬起头。", "09"),
+                    new ActionBeat("点击继续", "她试着开口。", "10"),
+                    new ActionBeat("点击继续", "林晚轻轻闭了闭眼。", "11"));
+            }
+            if (CenterComparisons) {
+                var pages = new List<Spread>();
+                foreach (var spread in Pages) {
+                    if (!spread.Comparison) pages.Add(spread);
+                    else foreach (var image in spread.Art)
+                        pages.Add(new Spread(spread.Title, new[] { image }, comparison: true));
+                }
+                Pages = pages.ToArray();
+            }
             LeanTween.init(2000);
             if (Camera.main != null) Camera.main.backgroundColor = Paper;
             var canvas = new GameObject("Chapter play", typeof(RectTransform), typeof(Canvas),
@@ -188,6 +219,7 @@ namespace Wanxi.Game {
             var paper = canvas.GetComponent<RectTransform>().gameObject.AddComponent<Image>();
             paper.color = Paper;
             var page = GameArt.Rect("Paper layout", canvas.transform, Vector2.zero, new Vector2(1600, 900));
+            chapterInput = page.gameObject.AddComponent<CanvasGroup>();
             panels = GameArt.Rect("Page viewport", page, new Vector2(0, -4), new Vector2(1272, 694));
             panels.gameObject.AddComponent<RectMask2D>();
             title = HandText("Story beat", page, "", new Vector2(0, 383), new Vector2(620, 55), 36);
@@ -198,6 +230,17 @@ namespace Wanxi.Game {
             next = GameArt.Button("comic-next", page, "继续 ↓", new Vector2(558, -388), new Vector2(190, 48), Advance, false, 22);
             nextLabel = next.GetComponentInChildren<Text>();
             replay = GameArt.Button("comic-replay", page, "重播", new Vector2(570, 383), new Vector2(120, 48), () => Show(index, 0), false, 22);
+            GameArt.Button("comic-settings", page, "设置", new Vector2(425, 383),
+                new Vector2(110, 48), () => SetPaused(true), false, 22);
+            var sound = gameObject.AddComponent<WanxiSound>();
+            sound.Initialize(!DemoChapterFlow.UseLegacyValidation);
+            void ApplyAudio() {
+                sound.MusicVolume = GameSettings.Data.music;
+                sound.EffectsVolume = GameSettings.Data.effects;
+            }
+            ApplyAudio();
+            chapterSettings = ChapterSettings.Build(canvas.transform, () => SetPaused(false),
+                () => DemoChapterFlow.EnterComic(act.Id), Home, ApplyAudio);
             foreach (var label in page.GetComponentsInChildren<Text>()) label.font = GameArt.ChineseHand;
 
             pop = gameObject.AddComponent<ChapterPopSound>();
@@ -293,23 +336,60 @@ namespace Wanxi.Game {
         internal static bool IsValidation => Array.Exists(Environment.GetCommandLineArgs(), arg => arg == "-wanxi-comic-test");
 
         void Update() {
-            if (Input.GetKeyDown(KeyCode.Escape)) { Home(); return; }
+            if (DemoChapterFlow.UseLegacyValidation) return;
+            if (Input.GetKeyDown(KeyCode.Escape)) { SetPaused(!paused); return; }
+            if (paused || ending || index < 0) return;
             float wheel = Input.mouseScrollDelta.y;
-            if (wheel < -.025f || Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.RightArrow)) Move(1);
+            if (wheel < -.025f || Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.RightArrow)) Advance();
             else if (wheel > .025f || Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.LeftArrow)) Move(-1);
         }
 
+        void SetPaused(bool value) {
+            if (ending || paused == value) return;
+            paused = value;
+            chapterInput.interactable = chapterInput.blocksRaycasts = !value;
+            if (value) {
+                resumeVideo = player.isPlaying;
+                if (resumeVideo) player.Pause();
+            } else if (resumeVideo) {
+                resumeVideo = false;
+                player.Play();
+            }
+            chapterSettings.Show(value);
+        }
+
+        IEnumerator WaitInChapter(float seconds) {
+            while (paused || seconds > 0) {
+                yield return null;
+                if (!paused) seconds -= Time.unscaledDeltaTime;
+            }
+        }
+
         void Move(int direction) {
-            if (index + direction < 0 || index + direction >= Pages.Length || Time.frameCount < pageChange ||
+            if (paused || ending || index + direction < 0 || index + direction >= Pages.Length || Time.frameCount < pageChange ||
                 (direction > 0 && !CanAdvance)) return;
             pageSound.Play(.45f);
             Show(index + direction, direction);
         }
 
         void Advance() {
-            if (!CanAdvance || Time.frameCount < pageChange) return;
-            if (index == Pages.Length - 1) Home();
-            else Move(1);
+            if (paused || ending || !CanAdvance || Time.frameCount < pageChange) return;
+            if (index < Pages.Length - 1) { Move(1); return; }
+            if (DemoChapterFlow.ContinueFrom(act.Id)) return;
+            if (act.Id == "reunion" && !DemoChapterFlow.UseLegacyValidation) ShowEnding();
+            else Home();
+        }
+
+        void ShowEnding() {
+            ending = true;
+            StopVideo();
+            if (sequence != null) StopCoroutine(sequence);
+            chapterInput.gameObject.SetActive(false);
+            var sheet = GameArt.Rect("Ending", chapterInput.transform.parent, Vector2.zero, new Vector2(800, 330));
+            HandText("Ending title", sheet, "晚熙", new Vector2(0, 80), new Vector2(660, 120), 55);
+            var button = GameArt.Button("return", sheet, "返回章节", new Vector2(0, -74),
+                new Vector2(240, 62), Home, true, 27);
+            button.GetComponentInChildren<Text>().font = GameArt.ChineseHand;
         }
 
         void Home() {
@@ -320,9 +400,20 @@ namespace Wanxi.Game {
         void Show(int pageIndex, int direction) {
             if (sequence != null) StopCoroutine(sequence);
             StopVideo();
+            if (outgoing != null) {
+                outgoing.gameObject.SetActive(false);
+                Destroy(outgoing.gameObject);
+                outgoing = null;
+            }
             if (strip != null) {
-                strip.gameObject.SetActive(false);
-                Destroy(strip.gameObject);
+                if (CenterComparisons && direction != 0 && !GameSettings.Data.reduceMotion &&
+                    (Pages[index].Comparison || Pages[pageIndex].Comparison)) {
+                    outgoing = strip;
+                    stripOpacity.interactable = stripOpacity.blocksRaycasts = false;
+                } else {
+                    strip.gameObject.SetActive(false);
+                    Destroy(strip.gameObject);
+                }
             }
             index = pageIndex;
             VisibleMessageCount = 0;
@@ -331,7 +422,8 @@ namespace Wanxi.Game {
             title.text = spread.Title;
             number.text = $"{act.Title}  ·  {index + 1}/{Pages.Length}";
             previous.interactable = index > 0;
-            nextLabel.text = index == Pages.Length - 1 ? "结束本章" : "继续 ↓";
+            nextLabel.text = index == Pages.Length - 1 && (act.Id == "reunion" || DemoChapterFlow.UseLegacyValidation)
+                ? "结束本章" : "继续 ↓";
             if (!actionStage.ContainsKey(index)) actionStage[index] = 0;
             next.interactable = CanAdvance;
             actionResult.text = "";
@@ -386,7 +478,7 @@ namespace Wanxi.Game {
         void AddAction(Spread spread, Panel panel, int action, float x) {
             bool hanging = spread.Art[0] == "32" && action == 1;
             void Apply() {
-                if (CanAdvance || (!spread.Choice && action != actionStage[index])) return;
+                if (paused || ending || CanAdvance || (!spread.Choice && action != actionStage[index])) return;
                 pop.Pop(.42f);
                 if (spread.Choice) chosenAction[index] = action;
                 actionStage[index] = spread.Choice ? spread.Actions.Length : action + 1;
@@ -449,15 +541,19 @@ namespace Wanxi.Game {
                 float duration = .4f + (frames.Count - 1) * .105f;
                 do {
                     float turn = Mathf.Clamp01(age / .33f);
-                    strip.anchoredPosition = new Vector2(direction * 100 * Mathf.Pow(1 - turn, 3), 0);
+                    bool centered = spread.Comparison && CenterComparisons;
+                    strip.anchoredPosition = centered || outgoing != null ? Vector2.zero :
+                        new Vector2(direction * 100 * Mathf.Pow(1 - turn, 3), 0);
+                    if (outgoing != null) outgoing.GetComponent<CanvasGroup>().alpha = 1 - turn;
                     stripOpacity.alpha = Mathf.SmoothStep(0, 1, turn);
                     for (int i = 0; i < frames.Count; i++) {
                         var panel = frames[i];
                         float reveal = Mathf.Clamp01((age - i * .105f) / .38f);
                         panel.Opacity.alpha = Mathf.SmoothStep(0, 1, reveal);
-                        panel.Frame.anchoredPosition = panel.Home + Vector2.down * (28 * Mathf.Pow(1 - reveal, 3));
+                        panel.Frame.anchoredPosition = centered ? panel.Home : panel.Home + Vector2.down * (28 * Mathf.Pow(1 - reveal, 3));
                     }
                     yield return null;
+                    while (paused) yield return null;
                     age += Time.unscaledDeltaTime;
                 } while (age < duration);
             }
@@ -468,11 +564,23 @@ namespace Wanxi.Game {
                 panel.Frame.anchoredPosition = panel.Home;
             }
 
+            if (outgoing != null) {
+                outgoing.gameObject.SetActive(false);
+                Destroy(outgoing.gameObject);
+                outgoing = null;
+            }
             if (spread.Actions != null) yield break;
+            if (act.Id == "romance" && !DemoChapterFlow.UseLegacyValidation) {
+                yield return WaitInChapter(GameSettings.Data.reduceMotion ? .30f : 1.55f);
+                while (paused || Time.frameCount < pageChange) yield return null;
+                sequence = null;
+                Advance();
+                yield break;
+            }
             if (spread.Art[0] == "27") yield return Messages(frames[0]);
             else if (spread.Art[0] == "Diary1") {
                 for (int i = 1; i < spread.Art.Length; i++) {
-                    yield return new WaitForSecondsRealtime(.48f);
+                    yield return WaitInChapter(.48f);
                     SetArt(frames[0].Art, spread.Art[i], frames[0].ImageArea.sizeDelta);
                 }
             }
@@ -496,6 +604,8 @@ namespace Wanxi.Game {
             movieImage.texture = movieTarget;
             movieImage.raycastTarget = false;
             movieImage.enabled = false;
+            while (paused) yield return null;
+            deadline = Time.realtimeSinceStartup + 4f;
             player.Play();
             while (player.frame < 0 && Time.realtimeSinceStartup < deadline) yield return null;
             if (player.frame < 0) { StopVideo(); yield break; }
@@ -528,7 +638,7 @@ namespace Wanxi.Game {
             bool reduced = GameSettings.Data.reduceMotion;
             for (;;) {
                 for (int i = 0; i < glyphs.Length; i++) {
-                    yield return new WaitForSecondsRealtime(beats[i]);
+                    yield return WaitInChapter(beats[i]);
                     bool left = i % 2 == 0;
                     int slot = (i / 2) % 3;
                     var position = new Vector2(left ? -122 - slot * 22 : 122 + slot * 22, 194 - slot * 67);
@@ -550,11 +660,11 @@ namespace Wanxi.Game {
                     }
                     pop.Pop(.30f + i * .025f);
                 }
-                yield return new WaitForSecondsRealtime(1.45f);
+                yield return WaitInChapter(1.45f);
                 while (bubbles.Count > 0) Retire(bubbles.Dequeue(), reduced);
                 VisibleMessageCount = 0;
                 if (reduced) yield break;
-                yield return new WaitForSecondsRealtime(.9f);
+                yield return WaitInChapter(.9f);
             }
         }
 

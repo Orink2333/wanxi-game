@@ -8,10 +8,18 @@ $wanxiStaging=[IO.Path]::GetFullPath($StagingDirectory)
 New-Item -ItemType Directory -Path $wanxiStaging -Force | Out-Null
 $wanxiBuildMethod=if($Quick){'Wanxi.Game.Editor.GameBuild.Rebuild'}else{'Wanxi.Game.Editor.GameBuild.Windows'}
 $wanxiArgs=@('-batchmode','-nographics','-quit','-projectPath',$wanxiAlias,'-executeMethod',$wanxiBuildMethod,'-wanxi-build-output',('"'+$wanxiStaging+'"'),'-logFile','D:\wanxi-game-build.log')
+$wanxiBuildStarted=(Get-Date).ToUniversalTime()
 $wanxiProcess=Start-Process -FilePath $EditorPath -ArgumentList $wanxiArgs -WindowStyle Hidden -PassThru
 $wanxiProcess.WaitForExit()
 $wanxiProcess.Refresh()
 if($wanxiProcess.ExitCode -ne 0){throw ('Unity build failed: '+$wanxiProcess.ExitCode+'. See D:\wanxi-game-build.log')}
+$wanxiBuildLog=Get-Item -LiteralPath 'D:\wanxi-game-build.log' -ErrorAction Stop
+$wanxiExpectedExe=Join-Path $wanxiStaging 'Wanxi.exe'
+if($wanxiBuildLog.LastWriteTimeUtc -lt $wanxiBuildStarted -or
+   -not (Select-String -LiteralPath $wanxiBuildLog.FullName -SimpleMatch ('WANXI_GAME_BUILD_PASS '+$wanxiExpectedExe) -Quiet) -or
+   -not (Test-Path -LiteralPath $wanxiExpectedExe)){
+    throw 'Unity did not produce a fresh Windows player. See D:\wanxi-game-build.log.'
+}
 $wanxiDestination=Join-Path $PSScriptRoot 'Windows'
 New-Item -ItemType Directory -Path $wanxiDestination -Force | Out-Null
 Get-ChildItem -LiteralPath $wanxiStaging -Force | Copy-Item -Destination $wanxiDestination -Recurse -Force
