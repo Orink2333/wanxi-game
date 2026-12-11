@@ -167,6 +167,11 @@ namespace Wanxi.Game {
         CanvasGroup chapterInput;
         bool paused, resumeVideo;
         bool ending;
+        FridgeMemory fridge;
+        readonly bool[] fridgePlaced = new bool[3];
+        bool fridgeReadyToAdvance;
+        bool DailyFridge => act.Id == "daily" && !DemoChapterFlow.UseLegacyValidation;
+        bool IsFridge => DailyFridge && Pages[index].Art[0] == "FridgeClean";
         bool CenterComparisons => !DemoChapterFlow.UseLegacyValidation &&
             (act.Id == "growth" || act.Id == "reunion");
         Act act;
@@ -175,7 +180,8 @@ namespace Wanxi.Game {
         readonly Dictionary<int, int> chosenAction = new Dictionary<int, int>();
         readonly List<Button> actionButtons = new List<Button>();
         Text actionResult, nextLabel;
-        bool CanAdvance => Pages[index].Actions == null || actionStage[index] == Pages[index].Actions.Length;
+        bool CanAdvance => IsFridge ? fridgeReadyToAdvance :
+            Pages[index].Actions == null || actionStage[index] == Pages[index].Actions.Length;
         internal string CurrentAct => act.Id;
         internal int PageIndex => index;
         internal bool EffectsPaused => paused;
@@ -195,6 +201,18 @@ namespace Wanxi.Game {
                     new ActionBeat("点击继续", "她试着开口。", "10"),
                     new ActionBeat("点击继续", "林晚轻轻闭了闭眼。", "11"));
             }
+            if (DailyFridge) Pages = new[] {
+                Still("冰箱", "FridgeClean"),
+                Still("一起看鱼", "12", "13"),
+                Film("鱼群游过", "FishMove", "Aquarium", "Fish"),
+                Still("冰箱", "FridgeClean"),
+                Still("一起备料", "18"),
+                Still("蛋糕出炉", "19"),
+                Still("冰箱", "FridgeClean"),
+                Still("试裙", "20", "21"),
+                Film("裙摆", "DressMove", "22"),
+                Still("林晚的回应", "22A")
+            };
             if (CenterComparisons) {
                 var pages = new List<Spread>();
                 foreach (var spread in Pages) {
@@ -347,6 +365,7 @@ namespace Wanxi.Game {
         void SetPaused(bool value) {
             if (ending || paused == value) return;
             paused = value;
+            if (value && fridge != null) fridge.CancelDrag();
             chapterInput.interactable = chapterInput.blocksRaycasts = !value;
             if (value) {
                 resumeVideo = player.isPlaying;
@@ -366,7 +385,7 @@ namespace Wanxi.Game {
         }
 
         void Move(int direction) {
-            if (paused || ending || index + direction < 0 || index + direction >= Pages.Length || Time.frameCount < pageChange ||
+            if (paused || ending || (DailyFridge && direction < 0) || index + direction < 0 || index + direction >= Pages.Length || Time.frameCount < pageChange ||
                 (direction > 0 && !CanAdvance)) return;
             pageSound.Play(.45f);
             Show(index + direction, direction);
@@ -416,14 +435,20 @@ namespace Wanxi.Game {
                 }
             }
             index = pageIndex;
+            fridge = null;
+            fridgeReadyToAdvance = false;
             VisibleMessageCount = 0;
             pageChange = Time.frameCount + (direction == 0 ? 0 : 22);
             var spread = Pages[index];
             title.text = spread.Title;
             number.text = $"{act.Title}  ·  {index + 1}/{Pages.Length}";
+            previous.gameObject.SetActive(!DailyFridge);
             previous.interactable = index > 0;
+            next.gameObject.SetActive(!IsFridge);
             nextLabel.text = index == Pages.Length - 1 && (act.Id == "reunion" || DemoChapterFlow.UseLegacyValidation)
                 ? "结束本章" : "继续 ↓";
+            if (DailyFridge && index + 1 < Pages.Length && Pages[index + 1].Art[0] == "FridgeClean")
+                nextLabel.text = "回到冰箱";
             if (!actionStage.ContainsKey(index)) actionStage[index] = 0;
             next.interactable = CanAdvance;
             actionResult.text = "";
@@ -433,7 +458,18 @@ namespace Wanxi.Game {
             stripOpacity = strip.gameObject.AddComponent<CanvasGroup>();
             var frames = new List<Panel>();
             var art = spread.Art;
-            if (spread.Actions != null) {
+            if (IsFridge) {
+                var frame = AddPanel("FridgeClean", new Vector2(0, 46), new Vector2(1080, 575), false);
+                frames.Add(frame);
+                fridge = strip.gameObject.AddComponent<FridgeMemory>();
+                fridge.Build(frame.Art, fridgePlaced,
+                    () => !paused && !ending && IsFridge && Time.frameCount >= pageChange,
+                    () => paused, () => pop.Pop(.46f), () => {
+                        fridgeReadyToAdvance = true;
+                        Advance();
+                    });
+                actionResult.text = "按住下方的物件，拖到冰箱上";
+            } else if (spread.Actions != null) {
                 var frame = AddPanel(art[0], new Vector2(0, 39), new Vector2(1040, 535), false);
                 frames.Add(frame);
                 BuildActions(spread, frame);

@@ -44,8 +44,8 @@ namespace Wanxi.Game {
   readonly List<RectTransform> chairs=new List<RectTransform>(),characters=new List<RectTransform>();
   RawImage windowPose,workPose,doorPose,doorWorkPose,openBook,closedBook,closingHands;
   readonly List<RectTransform> toolViews=new List<RectTransform>(),toolSlots=new List<RectTransform>();
-  readonly Vector2[] origins={new Vector2(400,-175),new Vector2(-375,95),new Vector2(-80,140)};
-  readonly Vector2[] destinations={new Vector2(-470,-155),new Vector2(100,190),new Vector2(480,55)};
+  readonly Vector2[] origins={new Vector2(-193,218),new Vector2(19,222),new Vector2(205,233)};
+  readonly Vector2[] destinations={new Vector2(-387,-13),new Vector2(0,-4),new Vector2(394,4)};
   readonly string[] toolIds={"brush","tape","cup"},toolNames={"画笔","胶带","笔筒"};
   int selected=-1,dragging=-1;Vector2 dragDown;float entered,progress,target,writingUntil,clickBlocked;bool knockPlayed;
   readonly string[] titles={"晨光与今日安排","整理工作区","留下第一张小画","看一会儿窗外","收好画稿"};
@@ -93,15 +93,43 @@ namespace Wanxi.Game {
    if(index==0)ButtonAt("note",p,new Vector2(290,230),new Vector2(165,195),OpenNote);
   }
   Button ButtonAt(string key,Transform parent,Vector2 pos,Vector2 size,Action action){var b=GameArt.Button(key,parent,"",pos,size,action,false);Buttons[key]=b;return b;}
-  void BuildTools(){var p=pages[1];StudioArt.Draw("surface",p,Vector2.zero,1440);StudioArt.Draw("book-open",p,new Vector2(-45,-20),540);
-   for(int i=0;i<3;i++){int n=i;float width=i==0?190:i==1?145:140;var ghost=StudioArt.Draw(toolIds[i],p,destinations[i],width,"Tool destination "+i);ghost.color=new Color(1,1,1,.24f);toolSlots.Add(ghost.rectTransform);
-    ButtonAt("slot-"+i,p,destinations[i],new Vector2(230,210),()=>PlaceSelected(n));
+  void BuildTools() {
+   var page = pages[1];
+   var background = GameArt.Rect("Stationery cabinet background", page, Vector2.zero, new Vector2(1440, 810))
+       .gameObject.AddComponent<RawImage>();
+   background.texture = Resources.Load<Texture2D>("StudioLife/09-stationery-cabinet");
+   background.material = StudioArt.PaperEdge;
+   background.raycastTarget = false;
+
+   float[] widths = { 184, 105, 112 };
+   var targetAreas = new[] { new Vector2(350, 76), new Vector2(168, 102), new Vector2(246, 138) };
+   var grips = new[] { new Vector2(200, 106), new Vector2(114, 90), new Vector2(120, 142) };
+   for (int i = 0; i < toolIds.Length; i++) {
+    int index = i;
+    var ghost = StudioArt.Draw(toolIds[i], page, destinations[i], widths[i], "Tool destination " + i);
+    ghost.color = new Color(1, 1, 1, .24f);
+    SetToolAngle(ghost.rectTransform, i);
+    toolSlots.Add(ghost.rectTransform);
+    ButtonAt("slot-" + i, page, destinations[i], targetAreas[i], () => PlaceSelected(index));
    }
-   for(int i=0;i<3;i++){int n=i;var root=GameArt.Rect("Movable "+toolIds[i],p,origins[i],new Vector2(225,210));toolViews.Add(root);StudioArt.Draw(toolIds[i],root,Vector2.zero,i==0?190:i==1?145:140);
-    var hit=ButtonAt("tool-"+i,root,Vector2.zero,new Vector2(225,210),()=>SelectTool(n));var ptr=hit.gameObject.AddComponent<StoryPointer>();ptr.down=e=>BeginDrag(n,e);ptr.drag=e=>DragTool(n,e);ptr.up=e=>EndDrag(n,e);
+   for (int i = 0; i < toolIds.Length; i++) {
+    int index = i;
+    var root = GameArt.Rect("Movable " + toolIds[i], page, origins[i], grips[i]);
+    toolViews.Add(root);
+    SetToolAngle(StudioArt.Draw(toolIds[i], root, Vector2.zero, widths[i]).rectTransform, i);
+    var hit = ButtonAt("tool-" + i, root, Vector2.zero, grips[i], () => SelectTool(index));
+    var pointer = hit.gameObject.AddComponent<StoryPointer>();
+    pointer.down = e => BeginDrag(index, e);
+    pointer.drag = e => DragTool(index, e);
+    pointer.up = e => EndDrag(index, e);
    }
-   Buttons["reset-tools"]=StudioArt.Icon("reset-tools",0,p,new Vector2(600,275),ResetTools,50);
+   Buttons["reset-tools"] = StudioArt.Icon("reset-tools", 0, page, new Vector2(600, 275), ResetTools, 50);
   }
+
+  static void SetToolAngle(RectTransform prop, int tool) {
+   if (tool == 0) prop.localEulerAngles = new Vector3(0, 0, 162);
+  }
+
   void BuildDrawing(){var p=pages[2];StudioArt.Draw("surface",p,Vector2.zero,1440);StudioArt.Draw("book-open",p,new Vector2(-70,-10),950);
    var area=GameArt.Rect("Responsive pencil paper",p,new Vector2(165,20),new Vector2(270,290));var im=area.gameObject.AddComponent<RawImage>();
    var ghost=GameArt.Rect("Faint pencil underdrawing",p,area.anchoredPosition,area.sizeDelta).gameObject.AddComponent<RawImage>();ghost.texture=Resources.Load<Texture2D>("StudioLife/01-room-background");ghost.uvRect=new Rect(.075f,.26f,.19f,.47f);ghost.material=StudioArt.IconInk;ghost.color=new Color(1,1,1,.055f);ghost.raycastTarget=false;ghost.transform.SetSiblingIndex(area.GetSiblingIndex());

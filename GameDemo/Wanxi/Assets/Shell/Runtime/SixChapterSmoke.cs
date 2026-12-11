@@ -3,6 +3,7 @@ using System.Collections;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace Wanxi.Game {
@@ -71,10 +72,34 @@ namespace Wanxi.Game {
         }
 
         IEnumerator PlayComics(params string[] ids) {
+            int fridgeRound = 0;
             foreach (var id in ids) {
                 yield return WaitForComic(id);
                 var comic = FindObjectOfType<ComicPreview>();
                 while (comic != null && comic.isActiveAndEnabled && GameObject.Find("Ending") == null) {
+                    var fridge = FindObjectOfType<FridgeMemory>();
+                    if (fridge != null && fridgeRound < 3) {
+                        if (!Require(comic.PageIndex == fridgeRound * 3, "Unexpected fridge return")) yield break;
+                        var order = new[] { 2, 0, 1 };
+                        var item = GameObject.Find("Fridge drag " + order[fridgeRound]).GetComponent<FridgeDrag>();
+                        var origin = RectTransformUtility.WorldToScreenPoint(null, item.Root.position);
+                        var pointer = new PointerEventData(EventSystem.current) { position = origin };
+                        item.OnBeginDrag(pointer);
+                        item.OnEndDrag(pointer);
+                        if (!Require(!fridge.IsPlaced(item.Index), "Dropped item outside the target")) yield break;
+                        item.OnBeginDrag(pointer);
+                        pointer.position = fridge.TargetScreen(item.Index);
+                        item.OnDrag(pointer);
+                        item.OnEndDrag(pointer);
+                        if (!Require(fridge.IsPlaced(item.Index), "Correct drop did not attach")) yield break;
+                        yield return new WaitForSecondsRealtime(.85f);
+                        string[] titles = { "一起看鱼", "一起备料", "试裙" };
+                        var beat = GameObject.Find("Story beat").GetComponent<Text>();
+                        if (!Require(beat.text == titles[fridgeRound], "Flashbacks did not play in order")) yield break;
+                        Debug.Log("WANXI_FRIDGE_PASS " + titles[fridgeRound]);
+                        fridgeRound++;
+                        continue;
+                    }
                     var next = GameObject.Find("comic-next").GetComponent<Button>();
                     if (next.interactable) next.onClick.Invoke();
                     else {
