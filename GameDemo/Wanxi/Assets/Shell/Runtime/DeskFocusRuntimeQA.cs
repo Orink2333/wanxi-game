@@ -49,6 +49,37 @@ namespace Wanxi.Game {
    GameSettings.Data.reduceMotion=true;MenuTap("home-watch");yield return Until(()=>!watch.Busy);Check(watch.IsOpen&&watch.Progress==1,"Reduced motion still opens the live watch");watch.Close();yield return MenuReady();GameSettings.Data.reduceMotion=false;
    Check(watch.Progress==0&&!watch.IsOpen,"Repeated watch use returns to the exact home pose");
    yield return PhotoFocusChecks();
+   yield return LilyFocusChecks();
+  }
+
+  IEnumerator LilyFocusChecks() {
+   var shell = GameShell.Instance;
+   var focus = shell.Photos;
+   MenuTap("home-lily-paper");
+   yield return Until(() => focus.Busy && focus.Progress > .12f);
+   Check(focus.IsOpen && !shell.Ready && focus.Progress < 1 && focus.LilyPaper.gameObject.activeInHierarchy,
+    "Clicking the lily drawing lifts it from the desk and blocks home navigation");
+   shell.Watch.Open();
+   focus.Open(0);
+   Check(!shell.Watch.IsOpen && !focus.Surface.gameObject.activeInHierarchy,
+    "Lily focus blocks watch and Polaroid actions");
+   yield return Until(() => focus.Progress > .46f);
+   yield return Shot("01-lily-flight");
+   yield return Until(() => !focus.Busy);
+   Check(focus.Progress == 1 && focus.LilyPaper.mainTexture == Resources.Load<Texture2D>("HomeLayout/desk-layout"),
+    "Lily focus keeps the original homepage linework and handwriting");
+   yield return Shot("01-lily-focused");
+   Click(new Vector2(Screen.width * .2f, Screen.height * .5f));
+   yield return MenuReady();
+   Check(!focus.IsOpen && focus.Progress == 0 && !focus.LilyPaper.gameObject.activeInHierarchy,
+    "Clicking blank space returns the lily drawing and restores home input");
+   GameSettings.Data.reduceMotion = true;
+   MenuTap("home-lily-paper");
+   yield return Until(() => !focus.Busy);
+   Check(focus.IsOpen && focus.Progress == 1, "Reduced motion preserves lily focus");
+   focus.Close();
+   yield return MenuReady();
+   GameSettings.Data.reduceMotion = false;
   }
  }
 }

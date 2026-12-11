@@ -2,6 +2,7 @@ using UnityEngine;
 namespace Wanxi.Game {
     // Polygons use the supplied 1840 x 1035 painting, with a top-left origin.
     public static class HomeLayout {
+        public const int LilyPaperIndex = 7;
         public sealed class Region {
             public readonly string id;public readonly float delay,duration;public readonly Vector2[] points;
             public Region(string id,float delay,float duration,params float[] xy){this.id=id;this.delay=delay;this.duration=duration;points=new Vector2[xy.Length/2];for(int i=0;i<points.Length;i++)points[i]=new Vector2(xy[i*2],xy[i*2+1]);}

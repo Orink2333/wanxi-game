@@ -90,6 +90,7 @@ namespace Wanxi.Game {
             HomeHotspot("home-watch",page,desk,9,()=>Watch.Open());
             HomeHotspot("home-lin-photo",page,desk,1,()=>Photos.Open(0));
             HomeHotspot("home-xia-photo",page,desk,8,()=>Photos.Open(1));
+            HomeHotspot("home-lily-paper",page,desk,HomeLayout.LilyPaperIndex,()=>Photos.OpenLily());
             opening=controls.gameObject.AddComponent<OpeningSequence>();opening.Build(page,menu,desk);
             Watch=page.gameObject.AddComponent<WatchFocus>();Watch.Build(desk);
             Photos=page.gameObject.AddComponent<PhotoFocus>();Photos.Build(desk);
