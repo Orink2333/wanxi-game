@@ -22,7 +22,7 @@ namespace Wanxi.Game {
    digits=GameArt.Rect("Live time follows flying watch face",overlay,Vector2.zero,new Vector2(88,35));live=digits.gameObject.AddComponent<CanvasGroup>();live.blocksRaycasts=false;
    var patch=digits.gameObject.AddComponent<Image>();patch.color=GameArt.Hex("6A4960");patch.raycastTarget=false;var label=GameArt.Text("Live local time",digits,"",Vector2.zero,new Vector2(90,38),27,GameArt.Hex("F9E0D8"));label.fontStyle=FontStyle.Bold;Clock=digits.gameObject.AddComponent<DeskClock>();Clock.label=label;Clock.Refresh();
    var info=GameArt.Rect("Watch calendar and return",overlay,new Vector2(0,-380),new Vector2(650,70));caption=info.gameObject.AddComponent<CanvasGroup>();caption.blocksRaycasts=false;GameArt.Text("Local date",info,System.DateTime.Now.ToString("yyyy.MM.dd"),new Vector2(0,16),new Vector2(500,32),22,GameArt.Hex("6A4960"));GameArt.Text("Watch return hint",info,"点击空白处收回",new Vector2(0,-20),new Vector2(500,30),17,GameArt.Plum);
-   SetPose(0);overlay.gameObject.SetActive(false);
+   SetPose(0);overlay.gameObject.SetActive(false);EscapeRouter.Register(this,EscapeRouter.FocusPriority,()=>IsOpen,Close);
   }
   public void Open(){if(IsOpen||!GameShell.Instance.Ready||GameShell.Instance.ActivePage!="home")return;IsOpen=true;overlay.gameObject.SetActive(true);overlay.SetAsLastSibling();desk.ClockGroup.alpha=0;Clock.Refresh();StartCoroutine(Animate(false));}
   public void Close(){if(!IsOpen||Busy||closing)return;StartCoroutine(Animate(true));}
@@ -31,7 +31,6 @@ namespace Wanxi.Game {
    SetPose(returning?0:1);Busy=false;closing=false;if(returning){IsOpen=false;overlay.gameObject.SetActive(false);desk.ClockGroup.alpha=1;}
   }
   void SetPose(float t){Progress=t;Surface.SetProgress(t);clearing.SetProgress(t);labels.alpha=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(0,.38f,t));digits.anchoredPosition=DeskWatchSurface.Position(new Vector2(920,424),t);digits.localEulerAngles=new Vector3(0,0,Mathf.Lerp(-20,0,t));float size=Mathf.Lerp(.65f,1,t);digits.localScale=Vector3.one*size;caption.alpha=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.65f,1,t));}
-  void Update(){if(IsOpen&&!Busy&&Input.GetKeyDown(KeyCode.Escape))Close();}
   void OnDestroy(){if(watch!=null)Destroy(watch);}
  }
 }

@@ -49,7 +49,7 @@ namespace Wanxi.Game {
   int selected=-1,dragging=-1;Vector2 dragDown;float entered,progress,target,writingUntil,clickBlocked;bool knockPlayed;
   readonly string[] titles={"晨光与今日安排","整理工作区","留下第一张小画","看一会儿窗外","收好画稿"};
 
-  void Awake(){Instance=this;GameSettings.Load();State=new StudioState();State.Save();Application.targetFrameRate=60;LeanTween.init(4000);Camera.main.backgroundColor=StudioArt.Paper;
+  void Awake(){Instance=this;GameSettings.Load();EscapeRouter.Register(this,EscapeRouter.PopupPriority,()=>NoteOpen,CloseNote);EscapeRouter.Register(this,EscapeRouter.PopupPriority,()=>Paused,()=>SetPaused(false));EscapeRouter.SetFallback(this,()=>{if(IntroFinished&&!GameSettings.Testing)InGameSettings.Toggle(Home);});State=new StudioState();State.Save();Application.targetFrameRate=60;LeanTween.init(4000);Camera.main.backgroundColor=StudioArt.Paper;
    sound=gameObject.AddComponent<WanxiSound>();sound.Initialize(!GameSettings.Testing);sound.MusicVolume=GameSettings.Data.music;sound.EffectsVolume=GameSettings.Data.effects;sound.Mood("roof","stay");
    pop=gameObject.AddComponent<ChapterPopSound>();pop.Initialize();foley=gameObject.AddComponent<AudioSource>();foley.playOnAwake=false;foley.clip=MakeKnock();
    pencil=gameObject.AddComponent<OpeningWritingSound>();pencil.Initialize();Build();PageIndex=State.lastPage;Pager.JumpTo(PageIndex);Enter();StartCoroutine(Opening());
@@ -158,10 +158,10 @@ namespace Wanxi.Game {
   }
   void PulseHint(){NudgeActiveObject();}
   void Update(){if(!IntroFinished)return;
-   if(!Paused&&!Moving&&!NoteOpen){float before=progress;progress=GameSettings.Data.reduceMotion?target:Mathf.SmoothDamp(progress,target,ref motionVelocity,Mathf.Lerp(.26f,.14f,GameSettings.Data.textSpeed),3,Mathf.Min(.05f,Time.unscaledDeltaTime));if(Mathf.Abs(progress-target)<.001f){progress=target;motionVelocity=0;}shotProgress[PageIndex]=progress;if(progress==1&&before<1)completedAt[PageIndex]=Time.unscaledTime;ApplyPerformance(progress,before,true);}
+   if(!Paused&&!Moving&&!NoteOpen&&!ChapterPause.IsPaused){float before=progress;progress=GameSettings.Data.reduceMotion?target:Mathf.SmoothDamp(progress,target,ref motionVelocity,Mathf.Lerp(.26f,.14f,GameSettings.Data.textSpeed),3,Mathf.Min(.05f,Time.unscaledDeltaTime));if(Mathf.Abs(progress-target)<.001f){progress=target;motionVelocity=0;}shotProgress[PageIndex]=progress;if(progress==1&&before<1)completedAt[PageIndex]=Time.unscaledTime;ApplyPerformance(progress,before,true);}
    if(writingUntil>Time.unscaledTime&&!Paused)pencil.SetTimeline(.25f,.8f,true);else pencil.SetTimeline(10,1,false);
    next.GetComponent<RawImage>().color=Requirements?Color.white:new Color(1,1,1,.35f);finish.gameObject.SetActive(PageIndex==4&&CanAdvance);
-   if(!GameSettings.Testing){if(Input.GetKeyDown(KeyCode.Escape)){if(NoteOpen)CloseNote();else SetPaused(!Paused);}if(Input.GetKeyDown(KeyCode.DownArrow)||Input.GetKeyDown(KeyCode.PageDown)||Input.GetKeyDown(KeyCode.Space))Next();if(Input.GetKeyDown(KeyCode.UpArrow)||Input.GetKeyDown(KeyCode.PageUp))Previous();}
+   if(!GameSettings.Testing&&!ChapterPause.IsPaused){if(Input.GetKeyDown(KeyCode.DownArrow)||Input.GetKeyDown(KeyCode.PageDown)||Input.GetKeyDown(KeyCode.Space))Next();if(Input.GetKeyDown(KeyCode.UpArrow)||Input.GetKeyDown(KeyCode.PageUp))Previous();}
   }
   static void TurnPose(RawImage before,RawImage after,float t){float eased=t*t*(3-2*t),width=Mathf.Max(.002f,Mathf.Abs(Mathf.Cos(eased*Mathf.PI)));before.color=new Color(1,1,1,t<.5f?1:0);after.color=new Color(1,1,1,t>=.5f?1:0);var scale=new Vector3(width,1+Mathf.Sin(t*Mathf.PI)*.025f,1);before.rectTransform.localScale=after.rectTransform.localScale=scale;}
   public Vector2 ControlScreen(string key)=>RectTransformUtility.WorldToScreenPoint(canvas.worldCamera,Buttons[key].transform.position);
