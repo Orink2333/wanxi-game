@@ -4,10 +4,11 @@ using UnityEngine.Video;
 using Wanxi.ComicTemplate;
 
 namespace Wanxi.Game {
-    // Comic-page versions of chapter 4's three memories and of chapter 6, played with the
-    // comic cutscene template from inside ComicPreview. A ComicCutscene asset with the same
-    // name in Resources/ComicCutscenes/ replaces the built-in page plan, so the art team can
-    // retune layouts and timing in the Inspector without touching code.
+    // Comic versions of chapter 4's three memories and of chapter 6, played from inside ComicPreview.
+    // The goldfish, the dress and growing apart each have a hand-directed reel (ComicReel); the cake
+    // and the reunion use the comic cutscene template. A ComicCutscene asset with the same name in
+    // Resources/ComicCutscenes/ replaces either, so the art team can retune layouts and timing in
+    // the Inspector without touching code.
     internal static class ChapterComics {
         internal const string DailyFish = "Daily-Fish";
         internal const string DailyCake = "Daily-Cake";
@@ -16,6 +17,18 @@ namespace Wanxi.Game {
         internal const string Reunion = "Reunion";
 
         const string Art = "ComicPreview/";
+
+        // True when this sequence plays as a hand-directed reel rather than template pages.
+        internal static bool Reel(string name, out ComicReel.Kind kind) {
+            kind = ComicReel.Kind.Fish;
+            if (Resources.Load<ComicCutscene>(ComicCutscenePlayer.ResourceFolder + name) != null) return false;
+            switch (name) {
+                case DailyFish: kind = ComicReel.Kind.Fish; return true;
+                case DailyDress: kind = ComicReel.Kind.Dress; return true;
+                case Growth: kind = ComicReel.Kind.Growth; return true;
+                default: return false;
+            }
+        }
 
         internal static ComicCutscene Load(string name) {
             var asset = Resources.Load<ComicCutscene>(ComicCutscenePlayer.ResourceFolder + name);
@@ -50,10 +63,10 @@ namespace Wanxi.Game {
                     Two(P("20", ComicEnter.Left, focus: new Vector2(.5f, .35f)), P("21", ComicEnter.Right)),
                     One(P("22", ComicEnter.Pop, video: "DressMove", drift: .03f))
                 };
-                // Two separate lives side by side, then the lily, then the show.
+                // Template fallback for the growth reel: the painted stills with their rooms, no line-boil clips.
                 case Growth: return new List<ComicPage> {
-                    Two(P("28", ComicEnter.Left, video: "DrawMove"), P("29", ComicEnter.Right, video: "OfficeMove")),
-                    Two(P("30", ComicEnter.Left, video: "CoffeeMove"), P("31", ComicEnter.Right, video: "ReportMove")),
+                    Two(P("28", ComicEnter.Left), P("29", ComicEnter.Right)),
+                    Two(P("30", ComicEnter.Left), P("31", ComicEnter.Right)),
                     Two(P("32", ComicEnter.Left, video: "GalleryMove"), P("33", ComicEnter.Right))
                 };
                 case Reunion: return new List<ComicPage> {

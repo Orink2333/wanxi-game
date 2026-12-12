@@ -19,7 +19,7 @@ namespace Wanxi.ComicTemplate {
     //
     // Input: click / Space / Enter / → / wheel down advances (and hurries a running animation),
     // A toggles auto-play, the 跳过 button skips. Honours Wanxi.Game.ChapterPause.
-    public sealed class ComicCutscenePlayer : MonoBehaviour {
+    public sealed class ComicCutscenePlayer : MonoBehaviour, IComicSequence {
         public const string ResourceFolder = "ComicCutscenes/";
 
         public event Action Finished;

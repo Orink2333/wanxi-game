@@ -194,7 +194,7 @@ namespace Wanxi.Game {
         static bool IsDiary(Spread spread) => spread.Art[0].StartsWith("Diary", StringComparison.Ordinal);
         bool IsTape => Pages[index].Art[0] == "SealedBox";
         bool IsCutscene => Pages[index].Cutscene != null;
-        Wanxi.ComicTemplate.ComicCutscenePlayer cutscene;
+        Wanxi.ComicTemplate.IComicSequence cutscene;
         bool cutsceneDone;
         bool CanAdvance => IsCutscene ? cutsceneDone : IsDiary(Pages[index]) && !DemoChapterFlow.UseLegacyValidation ? diaryFinished :
             IsNoteIntro ? noteIntroFinished : IsArgumentTiming ? argument != null && argument.Finished : IsTape ? tapeOpened : IsFridge ? fridgeReadyToAdvance :
@@ -909,26 +909,31 @@ namespace Wanxi.Game {
 
         // Comic sequence over the whole screen; when it ends the chapter moves straight on.
         void StartCutscene(Spread spread) {
-            var data = ChapterComics.Load(spread.Cutscene);
             int page = index;
-            cutscene = Wanxi.ComicTemplate.ComicCutscenePlayer.Play(data, () => {
+            Action done = () => {
                 cutscene = null;
                 if (this == null || index != page) return;
                 cutsceneDone = true;
                 next.interactable = CanAdvance;
                 Advance();
-            });
-            cutscene.Decorate = (host, panel) => LocalizeArtwork(host, panel.id);
+            };
+            if (ChapterComics.Reel(spread.Cutscene, out var reel)) {
+                cutscene = ComicReel.Play(reel, done);
+                return;
+            }
+            var player = Wanxi.ComicTemplate.ComicCutscenePlayer.Play(ChapterComics.Load(spread.Cutscene), done);
+            player.Decorate = (host, panel) => LocalizeArtwork(host, panel.id);
+            cutscene = player;
         }
 
         void StopCutscene() {
             if (cutscene == null) return;
-            var running = cutscene;
+            var running = cutscene as Component;
             cutscene = null;
-            Destroy(running.gameObject);
+            if (running != null) Destroy(running.gameObject);
         }
 
-        internal Wanxi.ComicTemplate.ComicCutscenePlayer Cutscene => cutscene;
+        internal Wanxi.ComicTemplate.IComicSequence Cutscene => cutscene;
     }
 
     sealed class GalleryDrawingDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler {
