@@ -18,7 +18,8 @@ namespace Wanxi.Game {
         public ChapterCatalog Chapters {get;private set;}
         public WatchFocus Watch {get;private set;}
         public PhotoFocus Photos {get;private set;}
-        public bool Ready=>(Photos==null||!Photos.IsOpen)&&(Watch==null||!Watch.IsOpen)&&Navigator!=null&&!Navigator.IsInTransition&&ActivePage!="loading"&&(opening==null||opening.Finished)&&(settingsMovie==null||!settingsMovie.Busy)&&!closingSettings;
+        internal TitleDesk Layout {get; private set;}
+        public bool Ready=>(Layout==null||!Layout.Focused)&&(Photos==null||!Photos.IsOpen)&&(Watch==null||!Watch.IsOpen)&&Navigator!=null&&!Navigator.IsInTransition&&ActivePage!="loading"&&(opening==null||opening.Finished)&&(settingsMovie==null||!settingsMovie.Busy)&&!closingSettings;
         public string SettingsCategory {get;private set;}="audio";
         public bool SettingsTransition {get;private set;}
         public readonly Dictionary<string,Button> Buttons=new Dictionary<string,Button>();
@@ -33,8 +34,8 @@ namespace Wanxi.Game {
         readonly Dictionary<string,GameObject> settingsGroups=new Dictionary<string,GameObject>();
         readonly Dictionary<string,Text> settingTabs=new Dictionary<string,Text>();
         void Awake() {
-            Instance=this;GameSettings.Load();Application.targetFrameRate=60;Application.runInBackground=GameSettings.Testing;
-            if(!GameSettings.Testing)Screen.fullScreen=GameSettings.Data.fullscreen;
+            Instance=this;GameSettings.Load();Application.targetFrameRate=60;Application.runInBackground=GameSettings.Testing||TitleDesk.Testing;
+            if(!GameSettings.Testing&&!TitleDesk.Testing)Screen.fullScreen=GameSettings.Data.fullscreen;
             LeanTween.init(2000);Camera.main.backgroundColor=GameArt.Hex("FCE9E2");
             sound=gameObject.AddComponent<WanxiSound>();sound.Initialize(!GameSettings.Testing);sound.Mood("roof","stay");ApplyAudio();
             Chapters=Resources.Load<ChapterCatalog>("GameConfig/Chapters");
@@ -56,6 +57,7 @@ namespace Wanxi.Game {
                 yield return Navigator.Push("Pages/Chapters", false);
             }
             if (ComicPreview.IsValidation) yield return TestComicEntry();
+            if (TitleDesk.Testing) yield return TitleDeskSmoke.Run(this);
         }
         IEnumerator TestComicEntry() {
             while (!Ready) yield return null;
@@ -86,19 +88,25 @@ namespace Wanxi.Game {
             var start=B("start",controls,"START",new Vector2(-20,-165),new Vector2(360,85),()=>Push("Chapters"),false,32);start.GetComponentInChildren<Text>().font=GameArt.Hand;
             var settings=B("settings",controls,"SETTINGS",new Vector2(-20,-275),new Vector2(360,85),()=>Push("Settings"),false,29);settings.GetComponentInChildren<Text>().font=GameArt.Hand;
             B("quit",controls,"退出游戏",new Vector2(650,-406),new Vector2(160,35),()=>Application.Quit(),false,17);
+            if (TitleDesk.UseLayers) {
+                Layout=page.gameObject.AddComponent<TitleDesk>();
+                Layout.Build(desk, controls);
+            } else {
             HomeHotspot("home-notebook",page,desk,0,()=>Push("Settings"));
             HomeHotspot("home-watch",page,desk,9,()=>Watch.Open());
             HomeHotspot("home-lin-photo",page,desk,1,()=>Photos.Open(0));
             HomeHotspot("home-xia-photo",page,desk,8,()=>Photos.Open(1));
             HomeHotspot("home-lily-paper",page,desk,HomeLayout.LilyPaperIndex,()=>Photos.OpenLily());
+            }
             opening=controls.gameObject.AddComponent<OpeningSequence>();opening.Build(page,menu,desk);
+            if(Layout!=null)return;
             Watch=page.gameObject.AddComponent<WatchFocus>();Watch.Build(desk);
             Photos=page.gameObject.AddComponent<PhotoFocus>();Photos.Build(desk);
         }
         void HomeHotspot(string key,Transform page,HomeDesk desk,int index,Action action){
             var region=HomeLayout.Regions[index];Vector2 lo=region.points[0],hi=lo;foreach(var v in region.points){lo=Vector2.Min(lo,v);hi=Vector2.Max(hi,v);}var center=(lo+hi)*.5f;
             var rt=GameArt.Rect(key,page,new Vector2((center.x-920)*1600/1840,(517.5f-center.y)*1600/1840),(hi-lo)*1600/1840);
-            var hit=rt.gameObject.AddComponent<Image>();hit.color=Color.clear;var filter=rt.gameObject.AddComponent<DeskHotspot>();filter.Desk=desk.Background.rectTransform;filter.Region=region;
+            var hit=rt.gameObject.AddComponent<Image>();hit.color=Color.clear;var filter=rt.gameObject.AddComponent<DeskHotspot>();filter.Desk=desk.Background.rectTransform;filter.Home=desk;filter.Region=region;
             var button=rt.gameObject.AddComponent<Button>();button.transition=Selectable.Transition.None;button.onClick.AddListener(()=>action());Buttons[key]=button;
         }
         void BuildChapters(Transform page) {
@@ -114,21 +122,21 @@ namespace Wanxi.Game {
                     BuildChapterCard(page, 3, entry, "升温 · 买花", "ChapterCovers/flower-chapter");
             }
             foreach (var act in ComicPreview.Acts) {
-                if (DemoChapterFlow.UseLegacyValidation || act.Id == "meeting") {
+                if (ComicPreview.IsValidation || act.Id == "meeting") {
                     BuildChapterCard(page, act.Number, act.Entry, act.Title, act.Cover, act);
                 } else if (act.Id == "daily") {
                     BuildChapterCard(page, 4, act.Entry, "甜蜜日常", act.Cover, act);
                 } else if (act.Id == "conflict") {
                     BuildChapterCard(page, 5, act.Entry, "矛盾争吵", act.Cover, act);
                 } else if (act.Id == "growth") {
-                    BuildChapterCard(page, 6, act.Entry, "独处与重逢", act.Cover, act);
+                    BuildChapterCard(page, 6, act.Entry, "独处与重逢", "ComicPreview/ExpoLin", act);
                 }
             }
         }
         void BuildChapterCard(Transform page, int number, ChapterEntry entry, string title, string cover,
             ComicPreview.Act act = null) {
             int slot = number - 1;
-            var center = new Vector2((slot % 3 - 1) * 355, 191 - slot / 3 * 196);
+            var center = new Vector2((slot % 3 - 1) * 358, ComicPreview.IsValidation ? 191-slot/3*196 : 135-slot/3*224);
             var card = B("chapter-" + entry.id, page, "", center, new Vector2(324, 181), () => {
                 ComicPreview.SelectedAct = act;
                 StartChapter(entry);
@@ -180,7 +188,7 @@ namespace Wanxi.Game {
             Text fullscreen=null,reduce=null;
             GameArt.Text("fullscreen label",display,"显示方式",new Vector2(-355,100),new Vector2(230,45),24,null,TextAnchor.MiddleLeft);
             var fb=B("fullscreen",display,"",new Vector2(155,100),new Vector2(360,65),()=>{
-                GameSettings.Data.fullscreen=!GameSettings.Data.fullscreen;if(!GameSettings.Testing)Screen.fullScreen=GameSettings.Data.fullscreen;fullscreen.text=GameSettings.Data.fullscreen?"全屏模式":"窗口模式";GameSettings.Save();
+                GameSettings.Data.fullscreen=!GameSettings.Data.fullscreen;if(!GameSettings.Testing&&!TitleDesk.Testing)Screen.fullScreen=GameSettings.Data.fullscreen;fullscreen.text=GameSettings.Data.fullscreen?"全屏模式":"窗口模式";GameSettings.Save();
             },true,23);fullscreen=fb.GetComponentInChildren<Text>();fullscreen.text=GameSettings.Data.fullscreen?"全屏模式":"窗口模式";
             GameArt.Text("reduce label",display,"减少动态效果",new Vector2(-355,0),new Vector2(260,45),24,null,TextAnchor.MiddleLeft);
             var rb=B("reduce-motion",display,"",new Vector2(155,0),new Vector2(360,65),()=>{GameSettings.Data.reduceMotion=!GameSettings.Data.reduceMotion;reduce.text=GameSettings.Data.reduceMotion?"已开启":"已关闭";GameSettings.Save();},true,23);
@@ -191,7 +199,7 @@ namespace Wanxi.Game {
             settingsMovie=backdrop.gameObject.AddComponent<NotebookMovie>();settingsMovie.Build(ink);
             categoryTurn=backdrop.gameObject.AddComponent<NotebookCategoryTurn>();categoryTurn.Build(settingsMovie);
         }
-        void TurnSettingsCategory(string category){if(!Ready||category==SettingsCategory)return;var order=new[]{"display","audio","reading"};bool reverse=Array.IndexOf(order,category)<Array.IndexOf(order,SettingsCategory);categoryTurn.Turn(()=>ShowSettingsCategory(category),reverse);}
+        void TurnSettingsCategory(string category){if(!Ready||category==SettingsCategory)return;var order=new[]{"display","audio","reading"};bool reverse=Array.IndexOf(order,category)<Array.IndexOf(order,SettingsCategory);var from=SettingsCategory;categoryTurn.Turn(()=>ShowSettingsCategory(category),reverse,()=>ShowSettingsCategory(from));}
         void ShowSettingsCategory(string category){SettingsCategory=category;foreach(var pair in settingsGroups)pair.Value.SetActive(pair.Key==category);foreach(var pair in settingTabs){pair.Value.fontStyle=pair.Key==category?FontStyle.Bold:FontStyle.Normal;pair.Value.color=pair.Key==category?GameArt.Blue:GameArt.Plum;} }
         void AddSlider(Transform page,string key,string name,float y,float value,Action<float> setter) {
             GameArt.Text(key+" label",page,name,new Vector2(-355,y),new Vector2(230,45),24,null,TextAnchor.MiddleLeft);
@@ -205,7 +213,7 @@ namespace Wanxi.Game {
             slider.onValueChanged.AddListener(v=>{setter(v);percent.text=Mathf.RoundToInt(v*100)+"%";GameSettings.Save();});Sliders[key]=slider;
         }
         void ApplyAudio(){sound.MusicVolume=GameSettings.Data.music;sound.EffectsVolume=GameSettings.Data.effects;}
-        public void StartChapter(ChapterEntry entry){if(launching||!Ready)return;launching=true;StartCoroutine(LoadChapter(entry.scene));}
+        public void StartChapter(ChapterEntry entry){if(launching||!Ready)return;launching=true;TitleDesk.Visit(entry.id);StartCoroutine(LoadChapter(entry.scene));}
         IEnumerator LoadChapter(string scene){var cg=book.GetComponent<CanvasGroup>();LeanTween.alphaCanvas(cg,0,GameSettings.Duration(.45f));yield return new WaitForSecondsRealtime(GameSettings.Duration(.48f));SceneManager.LoadScene(scene);}
         public Vector2 ControlScreen(string key){var t=Buttons[key].transform;return RectTransformUtility.WorldToScreenPoint(canvas.worldCamera,t.position);}
         public Vector2 SliderScreen(string key,float fraction){var r=(RectTransform)Sliders[key].transform;return RectTransformUtility.WorldToScreenPoint(canvas.worldCamera,r.TransformPoint(new Vector2(Mathf.Lerp(-r.rect.width*.5f,r.rect.width*.5f,fraction),0)));}

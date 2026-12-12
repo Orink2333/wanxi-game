@@ -10,7 +10,7 @@ namespace Wanxi.Game {
     internal sealed class SixChapterSmoke : MonoBehaviour {
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void StartOnRequest() {
-            if (!Array.Exists(Environment.GetCommandLineArgs(), arg => arg == "-wanxi-six-test")) return;
+            if (!Array.Exists(Environment.GetCommandLineArgs(), arg => arg == "-wanxi-six-test" || arg == "-wanxi-story-test")) return;
             var probe = new GameObject("Six chapter smoke check");
             DontDestroyOnLoad(probe);
             probe.AddComponent<SixChapterSmoke>();
@@ -19,21 +19,30 @@ namespace Wanxi.Game {
         IEnumerator Start() {
             Application.runInBackground = true;
             StartCoroutine(Timeout());
+            var impulse = new PageImpulse();
+            impulse.Offer(-1,.93f,1,true);
+            if(!Require(!impulse.Take(true,false)&&impulse.Take(true,true)&&!impulse.Take(true,true),"Wheel buffer did not consume exactly one step"))yield break;
+            impulse.Offer(-1,.94f,1,true);
+            impulse.Offer(1,.96f,1,true);
+            if(!Require(!impulse.Take(true,true),"Reverse wheel did not cancel pending cut"))yield break;
+            yield return CheckHomeArtwork();
+            if (!passed) yield break;
             yield return SelectChapter("meeting");
             var chapterKeys = GameShell.Instance == null ? Array.Empty<string>() :
                 GameShell.Instance.Buttons.Keys.Where(key => key.StartsWith("chapter-")).ToArray();
-            if (!Require(chapterKeys.Length == 6, "Expected six chapter cards")) yield break;
+            if (!Require(chapterKeys.Length == 6 && !chapterKeys.Contains("chapter-romance") && chapterKeys.Contains("chapter-daily"), "Expected six cards with rooftop as transition")) yield break;
             yield return CheckMeeting();
             if (!passed) yield break;
 
-            DemoChapterFlow.EnterComic("romance");
+            DemoChapterFlow.ContinueFrom("flower");
             yield return WaitForComic("romance");
             yield return WaitForComic("daily");
             Debug.Log("WANXI_SIX_ROOFTOP_PASS");
 
-            yield return PlayComics("daily", "conflict", "argument", "growth", "reunion");
+            yield return PlayComics("daily", "conflict", "growth", "reunion");
             if (!passed) yield break;
             if (!Require(GameObject.Find("Ending") != null, "Finale did not show ending")) yield break;
+            Debug.Log("WANXI_SIX_CHAPTERS_PASS");
             Debug.Log($"WANXI_SIX_SMOKE_PASS {Screen.width}x{Screen.height}");
             Application.Quit(0);
         }
@@ -52,7 +61,35 @@ namespace Wanxi.Game {
             while (GameShell.Instance == null || !GameShell.Instance.Ready) yield return null;
             GameShell.Instance.Buttons["start"].onClick.Invoke();
             while (GameShell.Instance.ActivePage != "chapters" || !GameShell.Instance.Ready) yield return null;
+            Capture("cards");
+            yield return new WaitForSecondsRealtime(.22f);
             GameShell.Instance.Buttons["chapter-" + id].onClick.Invoke();
+        }
+
+        IEnumerator CheckHomeArtwork() {
+            while (GameShell.Instance == null || !GameShell.Instance.Ready) yield return null;
+            var shell = GameShell.Instance;
+            var pointer = new PointerEventData(EventSystem.current);
+            foreach (var id in new[] { "notebook", "watch", "lily-paper", "xia-photo" }) {
+                var hotspot = shell.Buttons["home-" + id].GetComponent<DeskHotspot>();
+                hotspot.OnPointerEnter(pointer);
+                yield return new WaitForSecondsRealtime(.30f);
+                var lifted = hotspot.transform.Find("Lifted original artwork");
+                if (!Require(lifted != null && lifted.gameObject.activeInHierarchy, "No hover art for " + id)) yield break;
+                ScreenCapture.CaptureScreenshot(System.IO.Path.Combine(System.IO.Path.GetTempPath(), "wanxi-desk-" + id + ".png"));
+                yield return new WaitForSecondsRealtime(.25f);
+                hotspot.OnPointerExit(pointer);
+                yield return new WaitForSecondsRealtime(.25f);
+            }
+            shell.Buttons["home-lily-paper"].onClick.Invoke();
+            yield return new WaitForSecondsRealtime(1f);
+            if (!Require(shell.Photos.LilyPaper.mainTexture.name == "lily-paper" && shell.Photos.Progress >= .99f,
+                "Lily focus was not rendered from the source PNG")) yield break;
+            ScreenCapture.CaptureScreenshot(System.IO.Path.Combine(System.IO.Path.GetTempPath(), "wanxi-desk-lily-focus.png"));
+            yield return new WaitForSecondsRealtime(.25f);
+            shell.Photos.Close();
+            while (shell.Photos.IsOpen) yield return null;
+            Debug.Log("WANXI_DESK_ART_PASS");
         }
 
         IEnumerator CheckMeeting() {
@@ -71,15 +108,104 @@ namespace Wanxi.Game {
             while (SceneManager.GetActiveScene().name != "FlowerShop") yield return null;
         }
 
+        static bool ClickPaperAt(Vector2 point) {
+            var e = new PointerEventData(EventSystem.current){button=PointerEventData.InputButton.Left,position=point};
+            var hits = new System.Collections.Generic.List<RaycastResult>();
+            EventSystem.current.RaycastAll(e,hits);
+            if (hits.Count==0) return false;
+            var target=hits[0].gameObject;
+            var press=ExecuteEvents.ExecuteHierarchy(target,e,ExecuteEvents.pointerDownHandler);
+            if(press==null || press.GetComponent<ReadingSurface>()==null) return false;
+            ExecuteEvents.Execute(press,e,ExecuteEvents.pointerClickHandler);
+            return true;
+        }
+
+        static void Capture(string name) {
+            ScreenCapture.CaptureScreenshot(System.IO.Path.Combine(System.IO.Path.GetTempPath(),"wanxi-story-"+name+".png"));
+        }
         IEnumerator PlayComics(params string[] ids) {
-            int fridgeRound = 0;
+            int fridgeRound = 0, endingShots = 0;
+            string[] finale = { "ExpoLin","ExpoXia","PhoneSleep","PhoneMessage" };
             foreach (var id in ids) {
                 yield return WaitForComic(id);
                 var comic = FindObjectOfType<ComicPreview>();
                 while (comic != null && comic.isActiveAndEnabled && GameObject.Find("Ending") == null) {
+                    if (comic.CurrentArt=="26") {
+                        if (!Require(id=="conflict" && comic.PageIndex==0, "Chat not at chapter start")) yield break;
+                        yield return new WaitForSecondsRealtime(.35f);
+                        for (int i=1;i<=14;i++){
+                            if(!Require(ClickPaperAt(new Vector2(Screen.width*.5f, Screen.height*.5f)), "Message input blocked"))yield break;
+                            if(!Require(comic.Sent==i, "A click did not produce exactly one bubble"))yield break;
+                            yield return new WaitForSecondsRealtime(.35f);
+                            if(i==4||i==14){ Capture("chat-"+i); yield return null; }
+                        }
+                        yield return new WaitForSecondsRealtime(.25f);
+                        if(!Require(GameObject.Find("Question")!=null,"Missing final question mark"))yield break;
+                        comic.TapPaper();
+                        yield return null;
+                        continue;
+                    }
+                    if (comic.CurrentArt=="27") {
+                        ArgumentTiming timing;
+                        while ((timing = FindObjectOfType<ArgumentTiming>()) == null) yield return null;
+                        if (!Require(GameObject.Find("Lin's message") == null, "Lin replied automatically")) yield break;
+                        while (!timing.IsInWindow && !timing.IsOverheated) yield return null;
+                        if (!Require(timing.IsInWindow, "Early timing window could not be hit")) yield break;
+                        if(!Require(ClickPaperAt(new Vector2(6,45)), "Margin input blocked"))yield break;
+                        var message = GameObject.Find("Lin's message");
+                        if (!Require(message != null && message.GetComponentInChildren<Text>().text == "……",
+                            "A corner click with the cursor inside did not hit")) yield break;
+                        while (timing.IsInWindow) yield return null;
+                        var point=RectTransformUtility.WorldToScreenPoint(null,GameObject.Find("Careful reply window").transform.position);
+                        if(!Require(ClickPaperAt(point),"Track blocked input"))yield break;
+                        if(!Require(FindObjectsOfType<Text>().Any(t=>t.text=="每次都是这样。"),"Pointer location overrode a miss"))yield break;
+                        Debug.Log("WANXI_ANYWHERE_CLICK_PASS");
+                        float changeBy = Time.realtimeSinceStartup + 15;
+                        while (comic.CurrentArt=="27" && Time.realtimeSinceStartup < changeBy) yield return null;
+                        if (!Require(comic.CurrentArt=="Diary5", "The final timing window did not start the diary")) yield break;
+                        Debug.Log("WANXI_ARGUMENT_TIMING_PASS");
+                        yield return new WaitForSecondsRealtime(2.9f);
+                        if(!Require(GameObject.Find("Original artwork").GetComponent<RawImage>().texture.name=="Diary1","Diary sequence incomplete"))yield break;
+                        continue;
+                    }
+                    var tape = FindObjectOfType<BoxTapeGesture>();
+                    if (tape != null) {
+                        var area = (RectTransform)tape.transform;
+                        Vector2 ScreenPoint(float t) => RectTransformUtility.WorldToScreenPoint(null,
+                            area.TransformPoint(area.rect.min + area.rect.size *
+                                Vector2.Lerp(new Vector2(.217f, .948f), new Vector2(.716f, .194f), t)));
+                        var pointer = new PointerEventData(EventSystem.current) {
+                            button = PointerEventData.InputButton.Left, position = ScreenPoint(0)
+                        };
+                        int sealedPage = comic.PageIndex;
+                        tape.OnPointerDown(pointer);
+                        tape.OnPointerUp(pointer);
+                        if (!Require(comic.PageIndex == sealedPage, "A tap opened the box")) yield break;
+                        tape.OnPointerDown(pointer);
+                        for (int step = 1; step <= 10 && comic.PageIndex == sealedPage; step++) {
+                            pointer.position = ScreenPoint(step / 10f);
+                            tape.OnDrag(pointer);
+                            if (step == 5) {
+                                ScreenCapture.CaptureScreenshot(System.IO.Path.Combine(System.IO.Path.GetTempPath(), "wanxi-tape-mid.png"));
+                                yield return new WaitForSecondsRealtime(.25f);
+                            }
+                        }
+                        if (!Require(comic.PageIndex == sealedPage + 1 &&
+                            GameObject.Find("Story beat").GetComponent<Text>().text == "林晚打开箱子",
+                            "Tearing the tape did not reveal the inside-box shot")) yield break;
+                        Debug.Log("WANXI_BOX_TAPE_PASS");
+                        yield return new WaitForSecondsRealtime(.55f);
+                        continue;
+                    }
+                    if (id == "daily" && comic.PageIndex == 0) {
+                        yield return new WaitForSecondsRealtime(.3f);
+                        continue;
+                    }
                     var fridge = FindObjectOfType<FridgeMemory>();
                     if (fridge != null && fridgeRound < 3) {
-                        if (!Require(comic.PageIndex == fridgeRound * 3, "Unexpected fridge return")) yield break;
+                        if (!Require(comic.PageIndex == 1 + fridgeRound * 3, "Unexpected fridge return")) yield break;
+                        // The intro advances automatically, so the new page may still be sliding in.
+                        while (!fridge.ReadyForDrag) yield return null;
                         var order = new[] { 2, 0, 1 };
                         var item = GameObject.Find("Fridge drag " + order[fridgeRound]).GetComponent<FridgeDrag>();
                         var origin = RectTransformUtility.WorldToScreenPoint(null, item.Root.position);
@@ -100,6 +226,27 @@ namespace Wanxi.Game {
                         fridgeRound++;
                         continue;
                     }
+                    if(id=="meeting" && comic.PageIndex==0) {
+                        Capture("opening");
+                        yield return null;
+                    }
+                    if(id=="meeting" && comic.PageIndex==6) {
+                        Capture("meeting-"+GameObject.Find("Comic panel 11").GetComponent<CanvasGroup>().alpha);
+                        yield return null;
+                    }
+                    if(id=="reunion" && comic.PageIndex<3){
+                        Capture("comparison-"+comic.PageIndex);
+                        yield return null;
+                    }
+                    if(id=="reunion" && comic.PageIndex>=3){
+                        if(!Require(endingShots<4&&comic.CurrentArt==finale[endingShots],"Finale out of order"))yield break;
+                        Capture(finale[endingShots++]);
+                        yield return null;
+                        if(endingShots%2==0)comic.Scroll(-1);
+                        else if(!Require(ClickPaperAt(new Vector2(Screen.width*.72f,Screen.height*.45f)), "Finale click blocked"))yield break;
+                        yield return new WaitForSecondsRealtime(.65f);
+                        continue;
+                    }
                     var next = GameObject.Find("comic-next").GetComponent<Button>();
                     if (next.interactable) next.onClick.Invoke();
                     else {
@@ -111,6 +258,7 @@ namespace Wanxi.Game {
                     yield return new WaitForSecondsRealtime(.55f);
                 }
             }
+            if(ids.Contains("reunion"))Require(endingShots==4,"Missing final panels");
         }
 
         static IEnumerator WaitForComic(string id) {
@@ -118,7 +266,7 @@ namespace Wanxi.Game {
         }
 
         IEnumerator Timeout() {
-            yield return new WaitForSecondsRealtime(100f);
+            yield return new WaitForSecondsRealtime(155f);
             Require(false, "Timed out in " + SceneManager.GetActiveScene().name);
         }
     }

@@ -1,6 +1,6 @@
 # 晚熙 · Dusk & Night
 
-基于 Unity 的 2D 叙事游戏。当前本地试玩版为 **0.26.0**，可从章节选择进入「林晚独自生活」到「重逢」的九幕。
+当前交接版包含六章。天台牵手是第三章通往第四章的过场。打开 [标题页工作台说明](Tools/TitleDesk/README.md) 可独立编辑四套桌面。
 
 [查看本地试玩说明](GameDemo/README.md) · [查看历史发布校验记录](Maintenance/github-publication.json)
 
@@ -9,7 +9,7 @@
 | 目录 | 内容 |
 | --- | --- |
 | `GameDemo/Wanxi` | Unity 工程：Assets、Packages、ProjectSettings |
-| `GameDemo/Wanxi/Assets/ArtLibrary` | 当前团队原画源文件：桌面物件、两位主角、买花分层素材、三阶段 UI |
+| `GameDemo/Wanxi/Assets/ArtLibrary` | 当前团队原画源文件：桌面物件、两位主角、买花分层素材、分阶段 UI |
 | `GameDemo/Wanxi/Assets/Resources` | 当前游戏使用的美术、分层配置、音乐、音效与字体 |
 | `Art` | 补充原画与最新美术审核稿；已与工程原画按内容去重 |
 | `Design` | 剧本、可编辑脑图/流程图、讲稿 |
@@ -34,4 +34,4 @@
 
 林晚独自生活阶段使用暖色纸面与单色线条；夏熙出现后进入淡水彩阶段；相恋后为全彩阶段。三套 UI 是对应阶段的不同设计，均保留。
 
-原创剧本、角色、美术及用户提供的音乐不因上传 GitHub 而获得开源授权。第三方代码、字体、音效分别遵循其原有许可，详见 [THIRD_PARTY.md](THIRD_PARTY.md)。配乐制作参考文件与改编试听的公开发布权需另行确认；仓库默认私有。
+原创剧本、角色、美术及用户提供的音乐不因上传 GitHub 而获得开源授权。第三方代码、字体、音效分别遵循其原有许可，详见 [THIRD_PARTY.md](THIRD_PARTY.md)。配乐制作参考文件与改编试听的公开发布权需另行确认。

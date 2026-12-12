@@ -28,8 +28,8 @@ namespace Wanxi.Game {
   }
   IEnumerator OpenWhenActive(){while(GameShell.Instance.ActivePage!="settings"||GameShell.Instance.Navigator.IsInTransition)yield return null;yield return Animate("open",null);}
   public IEnumerator Close(){yield return Animate("close",null);}
-  public void Turn(Action change,bool backwards){if(!Busy)StartCoroutine(Animate(backwards?"turn-back":"turn",change));}
-  IEnumerator Animate(string kind,Action change){
+  public void Turn(Action change,bool backwards,Action restore){if(!Busy)StartCoroutine(Animate(backwards?"turn-back":"turn",change,restore));}
+  IEnumerator Animate(string kind,Action change,Action restore=null){
    Busy=true;Kind=kind;Progress=0;AnimatedFrames=0;controls.interactable=controls.blocksRaycasts=false;blocker.gameObject.SetActive(true);bool closing=kind=="close";
    if(GameSettings.Data.reduceMotion){change?.Invoke();Book.SetOpen();if(closing)Book.SetFlight(0);controls.alpha=closing?0:1;yield return new WaitForSecondsRealtime(.05f);Finish(closing);yield break;}
    if(kind=="open"){
@@ -43,9 +43,20 @@ namespace Wanxi.Game {
     yield return Motion(1.36f,t=>{float seconds=t*1.36f;Book.SetCover(360*(1-Smooth(Mathf.Clamp01(seconds/.68f))));Book.SetFlight(seconds<=.68f?1:1-Mathf.InverseLerp(.68f,1.36f,seconds));Phase=seconds<=.68f?"cover-close":"fly-back";Progress=t;});
     controls.alpha=0;Book.SetFlight(0);
    }else{
-    Phase="page-turn";Book.EndTurn();Capture();change?.Invoke();Sound.Play(.88f);
+    Phase="page-turn";
+    Book.EndTurn();
     bool backwards=kind=="turn-back";
-    yield return Motion(.88f,t=>{float p=Mathf.SmoothStep(0,1,t);Book.SetTurn(snapshot,uv,(backwards?-p:p)*360);Progress=t;});
+    // On a return turn the destination leaf travels from behind the binding.
+    if(backwards)change();
+    Capture();
+    if(backwards)restore();else change();
+    Sound.Play(.91f);
+    yield return Motion(.91f,t=>{
+     float p=Mathf.SmoothStep(0,1,t);
+     Book.SetTurn(snapshot,uv,(backwards?1-p:p)*360);
+     Progress=t;
+    });
+    if(backwards)change();
     Book.EndTurn();
    }
    Finish(closing);

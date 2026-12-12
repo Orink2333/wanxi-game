@@ -10,7 +10,7 @@ namespace Wanxi.Game {
         public bool IsSettled=>Mathf.Abs(Progress-TargetProgress)<.001f;
         public bool AtStart=>IsSettled&&TargetProgress<.001f;
         public bool Complete=>IsSettled&&TargetProgress>.999f;
-        public bool Released=>Complete&&Time.unscaledTime-completedAt[ActivePanel]>.24f;
+        public bool Released=>Complete&&Time.unscaledTime-completedAt[ActivePanel]>.10f;
         public bool FacingFront=>LinFacingFront&&XiaFacingFront;
         public bool LinFacingFront {get;private set;}
         public bool XiaFacingFront {get;private set;}
@@ -72,7 +72,7 @@ namespace Wanxi.Game {
         public void Scroll(float wheel){float speed=ActivePanel==1?.075f:.22f;float p=Mathf.Clamp01(target[ActivePanel]-wheel*speed);target[ActivePanel]=p>.9999f?1:p<.0001f?0:p;}
         void Update(){
             if(chapter==null||chapter.PanelIndex>=Count||!chapter.Ready)return;
-            int i=ActivePanel;float before=progress[i],p=GameSettings.Data.reduceMotion?target[i]:Mathf.SmoothDamp(before,target[i],ref velocity[i],Mathf.Lerp(.26f,.14f,GameSettings.Data.textSpeed),3,Mathf.Min(.05f,Time.unscaledDeltaTime));
+            int i=ActivePanel;float before=progress[i],p=GameSettings.Data.reduceMotion?target[i]:Mathf.SmoothDamp(before,target[i],ref velocity[i],Mathf.Lerp(.16f,.085f,GameSettings.Data.textSpeed),4.8f,Mathf.Min(.05f,Time.unscaledDeltaTime));
             if(Mathf.Abs(p-target[i])<.001f){p=target[i];velocity[i]=0;}progress[i]=p;
             if(p==1&&before<1)completedAt[i]=Time.unscaledTime;
             Apply(i,p,before,true);

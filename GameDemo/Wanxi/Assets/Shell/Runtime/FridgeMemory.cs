@@ -22,7 +22,7 @@ namespace Wanxi.Game {
 
         RawImage board;
         Texture2D painting;
-        Material cutout;
+        Material cutout, dotted;
         RectTransform content;
         bool[] attached;
         Func<bool> canDrag, paused;
@@ -42,6 +42,8 @@ namespace Wanxi.Game {
             this.onComplete = onComplete;
             painting = Resources.Load<Texture2D>("ComicPreview/17");
             cutout = new Material(Resources.Load<Shader>("ComicPreview/FridgePiece"));
+            dotted = new Material(cutout);
+            dotted.SetFloat("_Outline", 1f);
             content = GameArt.Rect("Fridge objects", transform, Vector2.zero, Vector2.zero);
             DrawPiece(FixedNote, content, BoardPoint(FixedNote.center), 1f);
 
@@ -86,7 +88,7 @@ namespace Wanxi.Game {
             return bounds;
         }
 
-        void DrawPiece(Rect crop, Transform parent, Vector2 position, float scale) {
+        RawImage DrawPiece(Rect crop, Transform parent, Vector2 position, float scale) {
             var art = GameArt.Rect("Original fridge art", parent, position, crop.size * BoardScale * scale)
                 .gameObject.AddComponent<RawImage>();
             art.texture = painting;
@@ -94,19 +96,26 @@ namespace Wanxi.Game {
                 crop.width / ArtWidth, crop.height / ArtHeight);
             art.material = cutout;
             art.raycastTarget = false;
+            return art;
         }
 
+        internal bool ReadyForDrag => !placing && current == null && canDrag();
+
         internal void Begin(FridgeDrag item, PointerEventData e) {
-            if (placing || current != null || attached[item.Index] || !canDrag()) return;
+            if (!ReadyForDrag || attached[item.Index]) return;
             current = item;
             item.Root.SetAsLastSibling();
             item.Root.localScale = Vector3.one * 1.23f;
             var bounds = BoundsOf(Main[item.Index]);
             guide = GameArt.Rect("Dotted placement guide", content, BoardPoint(bounds.center),
-                bounds.size * BoardScale + new Vector2(16, 16));
+                bounds.size * BoardScale);
             guide.SetSiblingIndex(item.Root.GetSiblingIndex());
             item.Root.SetAsLastSibling();
-            DrawGuide(guide);
+            foreach (var piece in Main[item.Index]) {
+                var outline = DrawPiece(piece, guide, Offsets(piece.center - bounds.center), 1f);
+                outline.material = dotted;
+                outline.color = GameArt.Hex("A18B81");
+            }
             Drag(item, e);
         }
 
@@ -121,7 +130,7 @@ namespace Wanxi.Game {
             if (inside != overTarget) {
                 overTarget = inside;
                 var ink = inside ? GameArt.Hex("9B5C53") : GameArt.Hex("A18B81");
-                foreach (var dash in guide.GetComponentsInChildren<Image>()) dash.color = ink;
+                foreach (var dash in guide.GetComponentsInChildren<RawImage>()) dash.color = ink;
             }
         }
 
@@ -134,18 +143,42 @@ namespace Wanxi.Game {
             placing = true;
             RemoveGuide();
             current = null;
-            item.gameObject.SetActive(false);
-            DrawAttached(item.Index);
-            onPlaced();
-            StartCoroutine(ShowPlacedNote());
+            StartCoroutine(Settle(item));
         }
 
-        IEnumerator ShowPlacedNote() {
-            float remaining = GameSettings.Duration(.42f);
-            while (remaining > 0 || paused()) {
+        IEnumerator Settle(FridgeDrag item) {
+            int index = item.Index;
+            var target = BoardPoint(BoundsOf(Main[index]).center);
+            var start = item.Root.anchoredPosition;
+            var scale = item.Root.localScale;
+            float duration = GameSettings.Duration(.29f);
+            float elapsed = 0;
+            while (elapsed < duration) {
                 yield return null;
-                if (!paused()) remaining -= Time.unscaledDeltaTime;
+                if (paused()) continue;
+                elapsed += Time.unscaledDeltaTime;
+                float t = Mathf.SmoothStep(0, 1, Mathf.Clamp01(elapsed / duration));
+                item.Root.anchoredPosition = Vector2.Lerp(start, target, t);
+                item.Root.localScale = Vector3.Lerp(scale, Vector3.one / .32f, t);
             }
+            item.Root.anchoredPosition = target;
+            item.Root.localScale = Vector3.one / .32f;
+            onPlaced();
+
+            var companions = GameArt.Rect("New fridge objects", content, Vector2.zero, Vector2.zero);
+            var opacity = companions.gameObject.AddComponent<CanvasGroup>();
+            opacity.alpha = 0;
+            foreach (var piece in Companions[index])
+                DrawPiece(piece, companions, BoardPoint(piece.center), 1f);
+            float hold = GameSettings.Duration(.36f);
+            elapsed = 0;
+            while (elapsed < hold || paused()) {
+                yield return null;
+                if (paused()) continue;
+                elapsed += Time.unscaledDeltaTime;
+                opacity.alpha = Mathf.SmoothStep(0, 1, Mathf.Clamp01(elapsed / hold));
+            }
+            opacity.alpha = 1;
             onComplete();
         }
 
@@ -163,29 +196,10 @@ namespace Wanxi.Game {
             overTarget = false;
         }
 
-        static void DrawGuide(RectTransform root) {
-            var size = root.sizeDelta;
-            var half = size * .5f;
-            Line(new Vector2(-half.x, half.y), Vector2.right, size.x);
-            Line(new Vector2(-half.x, -half.y), Vector2.right, size.x);
-            Line(new Vector2(-half.x, -half.y), Vector2.up, size.y);
-            Line(new Vector2(half.x, -half.y), Vector2.up, size.y);
-
-            void Line(Vector2 start, Vector2 axis, float length) {
-                for (float x = 0; x < length; x += 15) {
-                    float width = Mathf.Min(8, length - x);
-                    var dash = GameArt.Rect("Dash", root, start + axis * (x + width * .5f),
-                        axis.x == 0 ? new Vector2(2, width) : new Vector2(width, 2)).gameObject.AddComponent<Image>();
-                    dash.color = GameArt.Hex("A18B81");
-                    dash.raycastTarget = false;
-                }
-            }
-        }
-
         internal Vector2 TargetScreen(int index) =>
             RectTransformUtility.WorldToScreenPoint(null, content.TransformPoint(BoardPoint(BoundsOf(Main[index]).center)));
 
-        void OnDestroy() { if (cutout != null) Destroy(cutout); }
+        void OnDestroy() { if (cutout != null) Destroy(cutout); if (dotted != null) Destroy(dotted); }
     }
 
     internal sealed class FridgeDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler {

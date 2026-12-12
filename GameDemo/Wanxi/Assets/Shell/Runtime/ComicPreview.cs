@@ -9,7 +9,7 @@ using UnityEngine.Video;
 using Wanxi.Demo;
 
 namespace Wanxi.Game {
-    public sealed class ComicPreview : MonoBehaviour {
+    public sealed partial class ComicPreview : MonoBehaviour {
         const string Root = "ComicPreview/";
         static readonly Color Paper = GameArt.Hex("F8EFE3");
         static readonly Color Edge = GameArt.Hex("B49F90");
@@ -162,7 +162,7 @@ namespace Wanxi.Game {
         ChapterPopSound pop;
         NotebookFoley pageSound;
         int index = -1;
-        int pageChange;
+        float pageChange;
         ChapterSettings chapterSettings;
         CanvasGroup chapterInput;
         bool paused, resumeVideo;
@@ -171,6 +171,8 @@ namespace Wanxi.Game {
         readonly bool[] fridgePlaced = new bool[3];
         bool fridgeReadyToAdvance;
         bool DailyFridge => act.Id == "daily" && !DemoChapterFlow.UseLegacyValidation;
+        bool noteIntroFinished;
+        bool IsNoteIntro => DailyFridge && Pages[index].Art[0] == "14";
         bool IsFridge => DailyFridge && Pages[index].Art[0] == "FridgeClean";
         bool CenterComparisons => !DemoChapterFlow.UseLegacyValidation &&
             (act.Id == "growth" || act.Id == "reunion");
@@ -180,7 +182,14 @@ namespace Wanxi.Game {
         readonly Dictionary<int, int> chosenAction = new Dictionary<int, int>();
         readonly List<Button> actionButtons = new List<Button>();
         Text actionResult, nextLabel;
-        bool CanAdvance => IsFridge ? fridgeReadyToAdvance :
+        bool tapeOpened;
+        ArgumentTiming argument;
+        bool IsArgumentTiming => !DemoChapterFlow.UseLegacyValidation &&
+            Pages[index].Art[0] == "27" && Pages[index].Actions == null;
+        static bool IsDiary(Spread spread) => spread.Art[0].StartsWith("Diary", StringComparison.Ordinal);
+        bool IsTape => Pages[index].Art[0] == "SealedBox";
+        bool CanAdvance => IsDiary(Pages[index]) && !DemoChapterFlow.UseLegacyValidation ? diaryFinished :
+            IsNoteIntro ? noteIntroFinished : IsArgumentTiming ? argument != null && argument.Finished : IsTape ? tapeOpened : IsFridge ? fridgeReadyToAdvance :
             Pages[index].Actions == null || actionStage[index] == Pages[index].Actions.Length;
         internal string CurrentAct => act.Id;
         internal int PageIndex => index;
@@ -196,12 +205,29 @@ namespace Wanxi.Game {
                 : act.Pages;
             if (act.Id == "meeting" && !DemoChapterFlow.UseLegacyValidation) {
                 Pages = (Spread[])Pages.Clone();
-                Pages[Pages.Length - 1] = Do("误投的画笔", "08", false,
-                    new ActionBeat("点击继续", "林晚抬起头。", "09"),
-                    new ActionBeat("点击继续", "她试着开口。", "10"),
-                    new ActionBeat("点击继续", "林晚轻轻闭了闭眼。", "11"));
+                int box = Array.FindIndex(Pages, page => page.Art[0] == "06");
+                var meeting = new List<Spread>(Pages);
+                meeting[box] = Still("拆开画材快递", "SealedBox");
+                meeting.Insert(box + 1, Still("林晚打开箱子", "06"));
+                Pages = meeting.ToArray();
+                Pages[Pages.Length - 1] = Still("误投的画笔", "09", "10", "11");
+            }
+            if (!DemoChapterFlow.UseLegacyValidation) {
+                var diary = Still("日记", "Diary5", "Diary4", "Diary3", "Diary2", "Diary1");
+                if (act.Id == "conflict")
+                    Pages = new[] { Still("未读消息", "26"), Still("争执", "27"), diary };
+                if (act.Id == "argument") Pages = new[] { Still("争执", "27"), diary };
+                if (act.Id == "reunion")
+                    Pages = new[] {
+                        act.Pages[0], act.Pages[1], act.Pages[2],
+                        Still("游戏展 · 台上", "ExpoLin"),
+                        Still("游戏展 · 人群中", "ExpoXia"),
+                        Still("散场以后", "PhoneSleep"),
+                        Still("新消息", "PhoneMessage")
+                    };
             }
             if (DailyFridge) Pages = new[] {
+                Still("贴上第一张便签", "14", "15"),
                 Still("冰箱", "FridgeClean"),
                 Still("一起看鱼", "12", "13"),
                 Film("鱼群游过", "FishMove", "Aquarium", "Fish"),
@@ -213,15 +239,6 @@ namespace Wanxi.Game {
                 Film("裙摆", "DressMove", "22"),
                 Still("林晚的回应", "22A")
             };
-            if (CenterComparisons) {
-                var pages = new List<Spread>();
-                foreach (var spread in Pages) {
-                    if (!spread.Comparison) pages.Add(spread);
-                    else foreach (var image in spread.Art)
-                        pages.Add(new Spread(spread.Title, new[] { image }, comparison: true));
-                }
-                Pages = pages.ToArray();
-            }
             LeanTween.init(2000);
             if (Camera.main != null) Camera.main.backgroundColor = Paper;
             var canvas = new GameObject("Chapter play", typeof(RectTransform), typeof(Canvas),
@@ -236,6 +253,7 @@ namespace Wanxi.Game {
 
             var paper = canvas.GetComponent<RectTransform>().gameObject.AddComponent<Image>();
             paper.color = Paper;
+            if (!DemoChapterFlow.UseLegacyValidation) canvas.AddComponent<ReadingSurface>().Chapter = this;
             var page = GameArt.Rect("Paper layout", canvas.transform, Vector2.zero, new Vector2(1600, 900));
             chapterInput = page.gameObject.AddComponent<CanvasGroup>();
             panels = GameArt.Rect("Page viewport", page, new Vector2(0, -4), new Vector2(1272, 694));
@@ -336,7 +354,7 @@ namespace Wanxi.Game {
                     }
                 }
                 yield return new WaitForSecondsRealtime(.65f);
-                while (Time.frameCount < pageChange) yield return null;
+                while (Time.unscaledTime < pageChange) yield return null;
                 if (i == Pages.Length - 1 || spread.Comparison) {
                     ScreenCapture.CaptureScreenshot(System.IO.Path.GetFullPath(
                         $"GameDemo/QA-StudioLife/chapter-{act.Id}-{i + 1}.png"));
@@ -357,9 +375,15 @@ namespace Wanxi.Game {
             if (DemoChapterFlow.UseLegacyValidation) return;
             if (Input.GetKeyDown(KeyCode.Escape)) { SetPaused(!paused); return; }
             if (paused || ending || index < 0) return;
-            float wheel = Input.mouseScrollDelta.y;
-            if (wheel < -.025f || Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.RightArrow)) Advance();
-            else if (wheel > .025f || Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.LeftArrow)) Move(-1);
+            if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.RightArrow)) Advance();
+            else if (Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.LeftArrow)) Move(-1);
+            else Scroll(Input.mouseScrollDelta.y);
+        }
+
+        internal void Scroll(float delta) {
+            int wheel = readingWheel.Read(delta);
+            if (wheel < 0) Advance();
+            else if (wheel > 0) Move(-1);
         }
 
         void SetPaused(bool value) {
@@ -385,14 +409,18 @@ namespace Wanxi.Game {
         }
 
         void Move(int direction) {
-            if (paused || ending || (DailyFridge && direction < 0) || index + direction < 0 || index + direction >= Pages.Length || Time.frameCount < pageChange ||
+            if (paused || ending || Time.unscaledTime < pageChange || IsArgumentTiming && !CanAdvance || (direction < 0 && act.Id == "romance" && !DemoChapterFlow.UseLegacyValidation)) return;
+            if (direction < 0 && readingPanels != null && revealed > 1) { Reveal(revealed - 1); return; }
+            if ((DailyFridge && direction < 0) || index + direction < 0 || index + direction >= Pages.Length ||
                 (direction > 0 && !CanAdvance)) return;
             pageSound.Play(.45f);
             Show(index + direction, direction);
         }
 
         void Advance() {
-            if (paused || ending || !CanAdvance || Time.frameCount < pageChange) return;
+            if (paused || ending || !CanAdvance || Time.unscaledTime < pageChange) return;
+            if (IsChat && sent < ChatWidths.Length) { SendMessageBeat(); return; }
+            if (readingPanels != null && revealed < readingPanels.Count) { Reveal(revealed + 1); return; }
             if (index < Pages.Length - 1) { Move(1); return; }
             if (DemoChapterFlow.ContinueFrom(act.Id)) return;
             if (act.Id == "reunion" && !DemoChapterFlow.UseLegacyValidation) ShowEnding();
@@ -425,8 +453,8 @@ namespace Wanxi.Game {
                 outgoing = null;
             }
             if (strip != null) {
-                if (CenterComparisons && direction != 0 && !GameSettings.Data.reduceMotion &&
-                    (Pages[index].Comparison || Pages[pageIndex].Comparison)) {
+                if (!DemoChapterFlow.UseLegacyValidation && direction != 0 && !GameSettings.Data.reduceMotion &&
+                    !IsChat && !IsFridge && !IsArgumentTiming && !IsTape && Pages[pageIndex].Art[0] != "FridgeClean") {
                     outgoing = strip;
                     stripOpacity.interactable = stripOpacity.blocksRaycasts = false;
                 } else {
@@ -434,17 +462,22 @@ namespace Wanxi.Game {
                     Destroy(strip.gameObject);
                 }
             }
+            ResetReading();
             index = pageIndex;
             fridge = null;
+            argument = null;
+            noteIntroFinished = false;
             fridgeReadyToAdvance = false;
             VisibleMessageCount = 0;
-            pageChange = Time.frameCount + (direction == 0 ? 0 : 22);
+            pageChange = Time.unscaledTime + (direction == 0 ? 0 : GameSettings.Duration(.29f));
             var spread = Pages[index];
             title.text = spread.Title;
             number.text = $"{act.Title}  ·  {index + 1}/{Pages.Length}";
-            previous.gameObject.SetActive(!DailyFridge);
+            bool transition = act.Id == "romance" && !DemoChapterFlow.UseLegacyValidation;
+            title.enabled = number.enabled = !transition;
+            previous.gameObject.SetActive(!transition && !DailyFridge && !IsArgumentTiming);
             previous.interactable = index > 0;
-            next.gameObject.SetActive(!IsFridge);
+            next.gameObject.SetActive(!transition && !IsFridge && !IsArgumentTiming);
             nextLabel.text = index == Pages.Length - 1 && (act.Id == "reunion" || DemoChapterFlow.UseLegacyValidation)
                 ? "结束本章" : "继续 ↓";
             if (DailyFridge && index + 1 < Pages.Length && Pages[index + 1].Art[0] == "FridgeClean")
@@ -452,18 +485,37 @@ namespace Wanxi.Game {
             if (!actionStage.ContainsKey(index)) actionStage[index] = 0;
             next.interactable = CanAdvance;
             actionResult.text = "";
-            replay.gameObject.SetActive(spread.Clip != null || spread.Art[0] == "27" || spread.Art[0] == "Diary1");
+            replay.gameObject.SetActive(IsChat || spread.Clip != null || spread.Art[0] == "27" || IsDiary(spread));
 
             strip = GameArt.Rect("Page contents", panels, Vector2.zero, panels.sizeDelta);
             stripOpacity = strip.gameObject.AddComponent<CanvasGroup>();
             var frames = new List<Panel>();
             var art = spread.Art;
-            if (IsFridge) {
+            if (IsChat) {
+                BuildChat();
+                return;
+            } else if (IsNoteIntro) {
+                frames.Add(AddPanel("14", Vector2.zero, new Vector2(1172, 654)));
+            } else if (IsTape) {
+                var frame = AddPanel("SealedBox", new Vector2(0, 20), new Vector2(1120, 625), false);
+                frames.Add(frame);
+                var tear = frame.Art.gameObject.AddComponent<BoxTapeGesture>();
+                tear.Build(frame.Art, tapeOpened,
+                    () => !paused && !ending && Time.unscaledTime >= pageChange,
+                    () => {
+                        tapeOpened = true;
+                        next.interactable = true;
+                        pop.Pop(.42f);
+                        Advance();
+                    });
+                if (!tapeOpened) actionResult.text = "按住胶带的一端，沿胶带滑动撕开";
+                else actionResult.text = "胶带已撕开";
+            } else if (IsFridge) {
                 var frame = AddPanel("FridgeClean", new Vector2(0, 46), new Vector2(1080, 575), false);
                 frames.Add(frame);
                 fridge = strip.gameObject.AddComponent<FridgeMemory>();
                 fridge.Build(frame.Art, fridgePlaced,
-                    () => !paused && !ending && IsFridge && Time.frameCount >= pageChange,
+                    () => !paused && !ending && IsFridge && Time.unscaledTime >= pageChange,
                     () => paused, () => pop.Pop(.46f), () => {
                         fridgeReadyToAdvance = true;
                         Advance();
@@ -473,7 +525,10 @@ namespace Wanxi.Game {
                 var frame = AddPanel(art[0], new Vector2(0, 39), new Vector2(1040, 535), false);
                 frames.Add(frame);
                 BuildActions(spread, frame);
-            } else if (art.Length == 1 || art[0] == "Diary1") {
+            } else if (!DemoChapterFlow.UseLegacyValidation && spread.Clip == null && art.Length > 1 && !IsDiary(spread)) {
+                BuildReadingPanels(art, direction);
+                return;
+            } else if (art.Length == 1 || IsDiary(spread)) {
                 frames.Add(AddPanel(art[0], Vector2.zero, new Vector2(1172, 654)));
             } else if (spread.Comparison) {
                 frames.Add(AddPanel(art[0], new Vector2(-307, 0), new Vector2(590, 346)));
@@ -485,6 +540,11 @@ namespace Wanxi.Game {
                 frames.Add(AddPanel(art[0], new Vector2(-312, 0), new Vector2(580, 610)));
                 frames.Add(AddPanel(art[1], new Vector2(304, 158), new Vector2(600, 292)));
                 frames.Add(AddPanel(art[2], new Vector2(304, -158), new Vector2(600, 292)));
+            }
+            if (IsArgumentTiming) {
+                argument = frames[0].ImageArea.gameObject.AddComponent<ArgumentTiming>();
+                argument.Build(frames[0].ImageArea, () => paused || ending,
+                    hint => actionResult.text = hint, () => Advance(), pop);
             }
             sequence = StartCoroutine(Perform(spread, frames, direction));
         }
@@ -572,15 +632,22 @@ namespace Wanxi.Game {
 
         IEnumerator Perform(Spread spread, List<Panel> frames, int direction) {
             bool reduced = GameSettings.Data.reduceMotion;
+            if (spread.Art[0] == "PhoneMessage") {
+                // The backlight and notification share the exact camera framing of the sleeping phone.
+                stripOpacity.alpha = 1;
+                if (outgoing != null) { Destroy(outgoing.gameObject); outgoing = null; }
+                yield return NotifyPhone();
+                yield break;
+            }
             if (!reduced) {
                 float age = 0;
                 float duration = .4f + (frames.Count - 1) * .105f;
                 do {
                     float turn = Mathf.Clamp01(age / .33f);
-                    bool centered = spread.Comparison && CenterComparisons;
+                    bool centered = spread.Comparison && CenterComparisons || spread.Art[0].StartsWith("Phone");
                     strip.anchoredPosition = centered || outgoing != null ? Vector2.zero :
                         new Vector2(direction * 100 * Mathf.Pow(1 - turn, 3), 0);
-                    if (outgoing != null) outgoing.GetComponent<CanvasGroup>().alpha = 1 - turn;
+                    if (outgoing != null) outgoing.GetComponent<CanvasGroup>().alpha = 1 - turn * turn;
                     stripOpacity.alpha = Mathf.SmoothStep(0, 1, turn);
                     for (int i = 0; i < frames.Count; i++) {
                         var panel = frames[i];
@@ -608,17 +675,26 @@ namespace Wanxi.Game {
             if (spread.Actions != null) yield break;
             if (act.Id == "romance" && !DemoChapterFlow.UseLegacyValidation) {
                 yield return WaitInChapter(GameSettings.Data.reduceMotion ? .30f : 1.55f);
-                while (paused || Time.frameCount < pageChange) yield return null;
+                while (paused || Time.unscaledTime < pageChange) yield return null;
                 sequence = null;
                 Advance();
                 yield break;
             }
-            if (spread.Art[0] == "27") yield return Messages(frames[0]);
-            else if (spread.Art[0] == "Diary1") {
+            if (IsNoteIntro) {
+                yield return WaitInChapter(.85f);
+                SetArt(frames[0].Art, "15", frames[0].ImageArea.sizeDelta);
+                yield return WaitInChapter(.95f);
+                noteIntroFinished = true;
+                sequence = null;
+                Advance();
+            } else if (spread.Art[0] == "27" && !IsArgumentTiming) yield return Messages(frames[0]);
+            else if (IsDiary(spread)) {
                 for (int i = 1; i < spread.Art.Length; i++) {
                     yield return WaitInChapter(.48f);
                     SetArt(frames[0].Art, spread.Art[i], frames[0].ImageArea.sizeDelta);
                 }
+                diaryFinished = true;
+                next.interactable = true;
             }
             else if (spread.Clip != null && !reduced) yield return PlayClip(spread.Clip, frames[spread.VideoPanel]);
         }

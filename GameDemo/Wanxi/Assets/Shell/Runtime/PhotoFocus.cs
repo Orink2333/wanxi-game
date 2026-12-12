@@ -26,7 +26,7 @@ namespace Wanxi.Game {
    lilyBackdrop.raycastTarget = false;
    lilyBackdrop.gameObject.SetActive(false);
    LilyPaper = GameArt.Rect("Lily drawing in flight", overlay, Vector2.zero, new Vector2(1600,900)).gameObject.AddComponent<LilyPaperSurface>();
-   LilyPaper.Initialize(desk.Background.texture);
+   LilyPaper.Initialize();
    LilyPaper.gameObject.SetActive(false);
    var info=GameArt.Rect("Photo caption",overlay,new Vector2(0,-335),new Vector2(650,85));caption=info.gameObject.AddComponent<CanvasGroup>();caption.blocksRaycasts=false;nameLabel=GameArt.Text("Photo owner",info,"林晚",new Vector2(0,15),new Vector2(500,40),25,GameArt.Hex("6A4960"));nameLabel.font=GameArt.ChineseHand;GameArt.Text("Photo return hint",info,"点击空白处收回",new Vector2(0,-25),new Vector2(500,32),17,GameArt.Plum);
    SetPose(0);overlay.gameObject.SetActive(false);
@@ -43,6 +43,7 @@ namespace Wanxi.Game {
    Selected = index;
    bool showLily = index == Lily;
    Surface.gameObject.SetActive(!showLily);
+   clearing.SetVisible(!showLily);
    LilyPaper.gameObject.SetActive(showLily);
    lilyBackdrop.gameObject.SetActive(showLily);
    nameLabel.gameObject.SetActive(!showLily);
@@ -67,6 +68,7 @@ namespace Wanxi.Game {
   }
   void SetPose(float t){
    Progress = t;
+   desk.FocusLily(Selected == Lily ? Mathf.SmoothStep(0, 1, t / LilyLiftStart) : 0);
    if (Selected == Lily) {
     // Fade the desk while the drawing is still in place, then lift it cleanly off the tablet.
     var wash = GameArt.Hex("FCE9E2");

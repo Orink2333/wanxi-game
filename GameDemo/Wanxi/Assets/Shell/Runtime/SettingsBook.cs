@@ -19,6 +19,7 @@ namespace Wanxi.Game {
   public Texture2D CleanPlate {get;private set;}
   public Texture2D BookCutout {get;private set;}
   readonly Dictionary<string,Part> parts=new Dictionary<string,Part>();
+  LeafShadow cast;
   RectTransform content,coverPair,turnPair;RawImage rings,paper;CanvasGroup tabs,bookOpacity,homeGhost;BoundNotebookLeaf coverFront,coverBack;Material focus,bookExtract;RenderTexture softDesk,cleanDesk;
   public DeskScatter Scatter {get;private set;}
   RectTransform liveWatch;Vector2 liveWatchHome;
@@ -41,6 +42,8 @@ namespace Wanxi.Game {
    var tabRoot=GameArt.Rect("Painted top tabs",Root,Vector2.zero,Vector2.zero);tabs=tabRoot.gameObject.AddComponent<CanvasGroup>();
    string[] ids={"display","audio","reading"};for(int i=0;i<3;i++)Picture("tab-"+ids[i],tabRoot,new Vector2(-150+i*150,385),125);
    content=controls.GetComponent<RectTransform>();content.SetParent(Root,false);Arrange(content);
+   cast=GameArt.Rect("Page turn shadow",turnPair,new Vector2(8,0),new Vector2(532,702)).gameObject.AddComponent<LeafShadow>();
+   cast.raycastTarget=false;
    Front=Leaf("Captured settings on turning page",turnPair,false);Back=Leaf("Blank back of turning page",turnPair,true);
    coverPair=GameArt.Rect("Cover pair hinged at the rings",Root,Vector2.zero,Vector2.zero);coverFront=Leaf("Pink front cover",coverPair,false);coverBack=Leaf("Pink back cover",coverPair,true);coverFront.rectTransform.sizeDelta=coverBack.rectTransform.sizeDelta=new Vector2(528,746);
    rings=Picture("rings",Root,new Vector2(-278,0),120,"Stationary left binding rings");
@@ -48,10 +51,25 @@ namespace Wanxi.Game {
   }
   RawImage Picture(string id,Transform parent,Vector2 p,float width,string name=null){var part=parts[id];var image=GameArt.Rect(name??id,parent,p,new Vector2(width,width/part.aspect)).gameObject.AddComponent<RawImage>();image.texture=Texture;image.uvRect=part.UV;image.material=StudioArt.Cut;image.raycastTarget=false;return image;}
   BoundNotebookLeaf Leaf(string name,Transform parent,bool back){var rt=GameArt.Rect(name,parent,new Vector2(-250,0),new Vector2(528,710));rt.pivot=new Vector2(0,.5f);var leaf=rt.gameObject.AddComponent<BoundNotebookLeaf>();leaf.raycastTarget=false;return leaf;}
-  public void SetFlight(float p){Flight=Mathf.Clamp01(p);float t=.5f-.5f*Mathf.Cos(Flight*Mathf.PI);Root.anchoredPosition=Vector2.Lerp(HomePosition,FocusPosition,t)+new Vector2(0,Mathf.Sin(t*Mathf.PI)*28);Root.localScale=new Vector3(Mathf.Lerp(.78f,1,t),Mathf.Lerp(.42f,1,t),1);Root.localRotation=Quaternion.identity;Scatter.SetProgress(t);liveWatch.anchoredPosition=liveWatchHome+Scatter.Offset(9);bool landed=Flight>=1;bookOpacity.alpha=landed?1:0;homeGhost.alpha=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(0,.38f,t));DeskBridge.SetPose(Root,t,landed?0:1);}
+  public void SetFlight(float p){
+   // When a staged layout is in use the old baked desk would flash during the flight.
+   var layout=GameShell.Instance.Layout;
+   if(layout!=null){
+    Flight=Mathf.Clamp01(p);
+    float opening=Mathf.SmoothStep(0,1,Flight);
+    Scatter.SetVisible(false);
+    DeskBridge.enabled=false;
+    homeGhost.alpha=0;
+    bookOpacity.alpha=Mathf.SmoothStep(0,1,Mathf.InverseLerp(0,.46f,opening));
+    Root.anchoredPosition=Vector2.Lerp(layout.NotebookPosition,FocusPosition,opening)+Vector2.up*(24*Mathf.Sin(opening*Mathf.PI));
+    Root.localScale=Vector3.one*Mathf.Lerp(.52f,1,opening);
+    Root.localRotation=Quaternion.Euler(0,0,Mathf.Lerp(-9,0,opening));
+    return;
+   }
+   Flight=Mathf.Clamp01(p);float t=.5f-.5f*Mathf.Cos(Flight*Mathf.PI);Root.anchoredPosition=Vector2.Lerp(HomePosition,FocusPosition,t)+new Vector2(0,Mathf.Sin(t*Mathf.PI)*28);Root.localScale=new Vector3(Mathf.Lerp(.78f,1,t),Mathf.Lerp(.42f,1,t),1);Root.localRotation=Quaternion.identity;Scatter.SetProgress(t);liveWatch.anchoredPosition=liveWatchHome+Scatter.Offset(9);bool landed=Flight>=1;bookOpacity.alpha=landed?1:0;homeGhost.alpha=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(0,.38f,t));DeskBridge.SetPose(Root,t,landed?0:1);}
   public void SetCover(float degrees){Angle=degrees;coverPair.gameObject.SetActive(degrees<359.9f);coverFront.material=coverBack.material=StudioArt.Cut;coverFront.SetPaper(Texture,parts["cover"].UV,degrees,false);coverBack.SetPaper(Texture,parts["cover"].UV,degrees,true);Order(coverPair,degrees);tabs.alpha=Mathf.SmoothStep(0,1,Mathf.InverseLerp(100,250,degrees));}
   void Order(RectTransform pair,float degrees){if(Mathf.Abs(degrees)>180)pair.SetSiblingIndex(1);else pair.SetSiblingIndex(content.GetSiblingIndex()+1);rings.transform.SetAsLastSibling();}
-  public void SetTurn(Texture snapshot,Rect uv,float degrees){Angle=degrees;turnPair.gameObject.SetActive(true);Front.SetPaper(snapshot,uv,degrees,false);Back.material=StudioArt.Cut;Back.SetPaper(Texture,parts["paper"].UV,degrees,true);Order(turnPair,degrees);}
+  public void SetTurn(Texture snapshot,Rect uv,float degrees){Angle=degrees;turnPair.gameObject.SetActive(true);cast.Turn(degrees);Front.SetPaper(snapshot,uv,degrees,false);Back.material=StudioArt.Cut;Back.SetPaper(Texture,parts["paper"].UV,degrees,true);Order(turnPair,degrees);}
   public void EndTurn(){turnPair.gameObject.SetActive(false);Angle=360;}
   public void CaptureMode(bool value){rings.gameObject.SetActive(!value);}
   public void SetOpen(){SetFlight(1);SetCover(360);EndTurn();}
@@ -81,5 +99,27 @@ namespace Wanxi.Game {
   }
   void OnDestroy(){if(focus!=null)Destroy(focus);if(bookExtract!=null)Destroy(bookExtract);}
  }
-}
 
+ internal sealed class LeafShadow : MaskableGraphic {
+  float phase;
+  public void Turn(float angle){phase=angle*Mathf.Deg2Rad;SetVerticesDirty();}
+  protected override void OnPopulateMesh(VertexHelper mesh){
+   mesh.Clear();
+   if(phase>=Mathf.PI)return;
+   var r=rectTransform.rect;
+   float strength=Mathf.Sin(phase)*.20f;
+   float edge=Mathf.Clamp01(Mathf.Cos(phase)*.90f+.06f);
+   for(int i=0;i<=32;i++){
+    float u=i/32f;
+    float a=strength*Mathf.Exp(-Mathf.Abs(u-edge)*5);
+    float x=r.xMin+u*r.width;
+    var c=new Color(.31f,.15f,.23f,a);
+    mesh.AddVert(new Vector3(x,r.yMin),c,Vector2.zero);
+    mesh.AddVert(new Vector3(x,r.yMax),c,Vector2.zero);
+    if(i==0)continue;
+    int n=i*2;
+    mesh.AddTriangle(n-2,n-1,n);mesh.AddTriangle(n,n-1,n+1);
+   }
+  }
+ }
+}

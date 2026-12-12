@@ -9,11 +9,13 @@ namespace Wanxi.Game {
   public float OriginalAspect=>Source.width/(float)Source.height;
   public bool UsesFullImage=>true;
   Texture2D[] originals;
+  Material paperEdge;
   static readonly Vector2[] centers={new Vector2(566.25f,185.5f),new Vector2(1392.75f,458)};
   static readonly Vector2[] uv={new Vector2(0,1),new Vector2(1,1),new Vector2(1,0),new Vector2(0,0)};
-  public void Initialize(){originals=new[]{Resources.Load<Texture2D>("HomePhotos/black-photo"),Resources.Load<Texture2D>("HomePhotos/red-photo")};Select(0);}
+  public void Initialize(){originals=new[]{Resources.Load<Texture2D>("HomePhotos/black-photo"),Resources.Load<Texture2D>("HomePhotos/red-photo")};paperEdge=new Material(Resources.Load<Shader>("HomeLayout/PaperEdge"));material=paperEdge;Select(0);}
   public void Select(int index){PhotoIndex=index;Source=originals[index];SetMaterialDirty();SetVerticesDirty();}
   public void SetProgress(float t){Progress=t;SetVerticesDirty();}
+  protected override void OnDestroy(){if(paperEdge!=null)Destroy(paperEdge);base.OnDestroy();}
   protected override void OnPopulateMesh(VertexHelper vh){
    vh.Clear();if(Source==null)return;
    var p=centers[PhotoIndex];var home=new Vector2((p.x-920)*1600/1840,(517.5f-p.y)*1600/1840);

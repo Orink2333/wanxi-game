@@ -10,9 +10,13 @@ using UnityEngine.UI;
 using Wanxi.Demo;
 
 namespace Wanxi.Game {
- public sealed class StudioWheelSurface:MonoBehaviour,IScrollHandler {
+ public sealed class StudioWheelSurface:MonoBehaviour,IScrollHandler,IPointerClickHandler {
   public StudioChapter chapter;
   public void OnScroll(PointerEventData e){chapter.Wheel(e.scrollDelta.y);}
+        public void OnPointerClick(PointerEventData e){
+            if(e.button==PointerEventData.InputButton.Left&&!e.dragging&&e.pointerPressRaycast.gameObject==gameObject)
+                chapter.Wheel(-2);
+        }
  }
  public sealed partial class StudioChapter:MonoBehaviour {
   public static StudioChapter Instance {get;private set;}
@@ -26,7 +30,7 @@ namespace Wanxi.Game {
   public bool Ready=>IntroFinished&&!Moving&&!Paused&&!NoteOpen;
   public bool Settled=>Mathf.Abs(progress-target)<.001f;
   public bool InteractiveReady=>Ready&&Settled&&progress>=.619f;
-  public bool Released=>Settled&&progress>.999f&&Time.unscaledTime-completedAt[PageIndex]>.24f;
+  public bool Released=>Settled&&progress>.999f&&Time.unscaledTime-completedAt[PageIndex]>.10f;
   public float Progress=>progress;
   public int PlacedCount=>Array.FindAll(State.tools,x=>x).Length;
   public bool CanAdvance=>Ready&&Released&&Requirements;
@@ -130,11 +134,18 @@ namespace Wanxi.Game {
    if (tool == 0) prop.localEulerAngles = new Vector3(0, 0, 162);
   }
 
-  void BuildDrawing(){var p=pages[2];StudioArt.Draw("surface",p,Vector2.zero,1440);StudioArt.Draw("book-open",p,new Vector2(-70,-10),950);
-   var area=GameArt.Rect("Responsive pencil paper",p,new Vector2(165,20),new Vector2(270,290));var im=area.gameObject.AddComponent<RawImage>();
-   var ghost=GameArt.Rect("Faint pencil underdrawing",p,area.anchoredPosition,area.sizeDelta).gameObject.AddComponent<RawImage>();ghost.texture=Resources.Load<Texture2D>("StudioLife/01-room-background");ghost.uvRect=new Rect(.075f,.26f,.19f,.47f);ghost.material=StudioArt.IconInk;ghost.color=new Color(1,1,1,.055f);ghost.raycastTarget=false;ghost.transform.SetSiblingIndex(area.GetSiblingIndex());
-   var hand=StudioArt.Draw("hand-brush",p,new Vector2(360,-120),340,"Drawing hand");
-   Drawing=area.gameObject.AddComponent<StudioDrawing>();Drawing.Build(this,hand.rectTransform);
+  void BuildDrawing() {
+   var page = pages[2];
+   var art = Resources.Load<Texture2D>("StudioLife/lily-drawing-board");
+   var board = GameArt.Rect("Lily drawing board", page, Vector2.zero, new Vector2(1172, 660)).gameObject.AddComponent<RawImage>();
+   board.texture = art;
+   board.raycastTarget = false;
+   var crop = new Rect(.215f, .14f, .51f, .71f);
+   var area = GameArt.Rect("Responsive pencil paper", page,
+       (crop.center - Vector2.one * .5f) * board.rectTransform.sizeDelta, crop.size * board.rectTransform.sizeDelta);
+   area.gameObject.AddComponent<RawImage>();
+   Drawing = area.gameObject.AddComponent<StudioDrawing>();
+   Drawing.Build(this, board, crop);
   }
   void BuildNote(){noteModal=GameArt.Rect("Schedule close-up",overlay,Vector2.zero,new Vector2(1600,900));noteModal.gameObject.AddComponent<StudioWheelSurface>().chapter=this;noteShade=noteModal.gameObject.AddComponent<Image>();noteShade.color=Color.clear;notePaper=GameArt.Rect("Held schedule paper",noteModal,Vector2.zero,new Vector2(500,600));StudioArt.Draw("note",notePaper,Vector2.zero,470);
    noteText=StudioArt.Label("Today schedule",notePaper,"今日安排\n\n整理画具\n画一会儿",Vector2.zero,new Vector2(340,350),30);
@@ -157,11 +168,13 @@ namespace Wanxi.Game {
   public void SkipIntro(){IntroFinished=true;if(introRoot!=null)introRoot.gameObject.SetActive(false);pencil.SetTimeline(10,1,false);entered=Time.unscaledTime;Refresh();}
   void RenderScroll(float value){for(int i=0;i<pages.Count;i++){float d=value-i;pages[i].anchoredPosition=new Vector2(0,d*Spacing);pages[i].gameObject.SetActive(Mathf.Abs(d)<1.2f);}}
   void Enter(){progress=shotProgress[PageIndex];target=shotTargets[PageIndex];motionVelocity=0;entered=Time.unscaledTime;knockPlayed=progress>.85f;ApplyPerformance(progress,progress,false);State.lastPage=PageIndex;State.Save();selected=-1;dragging=-1;Refresh();}
-  void Navigate(int index){if(!Ready||index<0||index>4)return;Moving=true;int n=index;Pager.ScrollTo(n,GameSettings.Duration(.85f),Ease.InOutCubic,()=>{PageIndex=n;Moving=false;Enter();});}
+  void Navigate(int index){if(!Ready||index<0||index>4)return;Moving=true;int n=index;Pager.ScrollTo(n,GameSettings.Duration(.62f),Ease.InOutCubic,()=>{PageIndex=n;Moving=false;Enter();});}
+  PageImpulse pending;
   public void Wheel(float delta){
    if(NoteOpen)return;
    if(!Ready||dragging>=0||Drawing.Pressed||Mathf.Abs(delta)<.001f)return;
-   if(delta<0&&Released&&Requirements){if(PageIndex<4)Navigate(PageIndex+1);return;}
+   pending.Offer(delta,progress,target,Requirements&&!Released);
+   if(delta<0&&Released&&Requirements){if(PageIndex<4)Navigate(PageIndex+1);else Complete();return;}
    if(delta>0&&Settled&&target<.001f){if(PageIndex>0)Navigate(PageIndex-1);return;}
    target=Mathf.Clamp(target-delta*.22f,0,Requirements?1:.62f);shotTargets[PageIndex]=target;
    if(delta<0&&!Requirements&&InteractiveReady)PulseHint();
@@ -201,7 +214,8 @@ namespace Wanxi.Game {
   }
   void PulseHint(){NudgeActiveObject();}
   void Update(){if(!IntroFinished)return;
-   if(!Paused&&!Moving&&!NoteOpen){float before=progress;progress=GameSettings.Data.reduceMotion?target:Mathf.SmoothDamp(progress,target,ref motionVelocity,Mathf.Lerp(.26f,.14f,GameSettings.Data.textSpeed),3,Mathf.Min(.05f,Time.unscaledDeltaTime));if(Mathf.Abs(progress-target)<.001f){progress=target;motionVelocity=0;}shotProgress[PageIndex]=progress;if(progress==1&&before<1)completedAt[PageIndex]=Time.unscaledTime;ApplyPerformance(progress,before,true);}
+   if(pending.Take(Ready&&dragging<0&&!Drawing.Pressed&&Requirements,Released)){Next();return;}
+   if(!Paused&&!Moving&&!NoteOpen){float before=progress;progress=GameSettings.Data.reduceMotion?target:Mathf.SmoothDamp(progress,target,ref motionVelocity,Mathf.Lerp(.16f,.085f,GameSettings.Data.textSpeed),4.8f,Mathf.Min(.05f,Time.unscaledDeltaTime));if(Mathf.Abs(progress-target)<.001f){progress=target;motionVelocity=0;}shotProgress[PageIndex]=progress;if(progress==1&&before<1)completedAt[PageIndex]=Time.unscaledTime;ApplyPerformance(progress,before,true);}
    if(writingUntil>Time.unscaledTime&&!Paused)pencil.SetTimeline(.25f,.8f,true);else pencil.SetTimeline(10,1,false);
    next.GetComponent<RawImage>().color=Requirements?Color.white:new Color(1,1,1,.35f);finish.gameObject.SetActive(PageIndex==4&&CanAdvance);
    if(!GameSettings.Testing){if(Input.GetKeyDown(KeyCode.Escape)){if(NoteOpen)CloseNote();else SetPaused(!Paused);return;}if(Input.GetKeyDown(KeyCode.DownArrow)||Input.GetKeyDown(KeyCode.PageDown)||Input.GetKeyDown(KeyCode.Space))Next();if(Input.GetKeyDown(KeyCode.UpArrow)||Input.GetKeyDown(KeyCode.PageUp))Previous();}
