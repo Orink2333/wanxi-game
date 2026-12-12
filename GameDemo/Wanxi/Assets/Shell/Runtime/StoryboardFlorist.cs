@@ -17,8 +17,8 @@ namespace Wanxi.Game {
     }
     void BuildShelf(){
         photos[7].GetComponent<RawImage>().enabled=false;
-        FloristText("Flower shelf heading",frames[7],"挑选主花",new Vector2(0,365),new Vector2(700,54),34);
-        FloristText("Flower shelf guidance",frames[7],"悬停看花语 · 点击选中 · 滚轮继续",new Vector2(0,330),new Vector2(850,36),20,FloristQuiet);
+        FloristText("Flower shelf heading",frames[7],"Choose a Flower",new Vector2(0,365),new Vector2(700,54),34);
+        FloristText("Flower shelf guidance",frames[7],"Hover for meanings · Click to choose · Scroll to continue",new Vector2(0,330),new Vector2(850,36),20,FloristQuiet);
         StoryArt.Image("shelf-plank",frames[7],new Vector2(0,-31),new Vector2(1320,96),"Upper painted wooden shelf");
         StoryArt.Image("shelf-plank",frames[7],new Vector2(0,-351),new Vector2(1320,96),"Lower painted wooden shelf");
         for(int i=0;i<8;i++){
@@ -42,34 +42,34 @@ namespace Wanxi.Game {
                 LeanTween.value(flowers.gameObject,flowers.anchoredPosition.y,over?115:104,GameSettings.Duration(.24f)).setEaseOutCubic().setOnUpdate((float y)=>flowers.anchoredPosition=new Vector2(0,y));
             };
         }
-        shelfMeaning=FloristText("Flower meaning on hover",frames[7],"将鼠标停在喜欢的花上",new Vector2(0,-397),new Vector2(1040,46),22);
+        shelfMeaning=FloristText("Flower meaning on hover",frames[7],"Hover over a flower",new Vector2(0,-397),new Vector2(1040,46),22);
         RefreshShelfChoice();
     }
     void RefreshShelfChoice(){
         for(int i=0;i<shelfChecks.Count;i++)shelfChecks[i].gameObject.SetActive(State.mainIndex==i);
         if(shelfMeaning==null)return;int index=shelfHover>=0?shelfHover:State.mainIndex;
-        shelfMeaning.text=index<0?"将鼠标停在喜欢的花上":FlowerNames[index]+"  ·  "+FlowerMeanings[index]+(shelfHover<0?"   已选 · 向下滚动查看":"");
+        shelfMeaning.text=index<0?"Hover over a flower":FlowerNames[index]+"  ·  "+FlowerMeanings[index]+(shelfHover<0?"   Selected · Scroll down":"");
     }
     void BuildArrangement(){
         photos[9].GetComponent<RawImage>().enabled=false;
         StoryArt.Image("packing-mat",frames[9],new Vector2(0,-25),new Vector2(790,585),"Quiet painted wrapping work surface");
-        FloristText("Packing heading",frames[9],"包装花束",new Vector2(0,365),new Vector2(700,54),34);
-        packingSummary=FloristText("Bouquet instructions",frames[9],"拖动花枝调整位置 · 按 R 旋转",new Vector2(0,318),new Vector2(1000,38),21,FloristQuiet);
+        FloristText("Packing heading",frames[9],"Wrap Your Bouquet",new Vector2(0,365),new Vector2(700,54),34);
+        packingSummary=FloristText("Bouquet instructions",frames[9],"Drag stems to arrange · Press R to rotate",new Vector2(0,318),new Vector2(1000,38),21,FloristQuiet);
         arrangement=NewBouquet(frames[9],new Vector2(0,9),1.03f,false);
-        FloristText("Ingredients heading",frames[9],"添一点点缀",new Vector2(-523,270),new Vector2(350,45),27);
-        string[] ids={"foliage","filler","statice","bow"},names={"尤加利","满天星","勿忘我","棉绳结"};
+        FloristText("Ingredients heading",frames[9],"Finishing Touches",new Vector2(-523,270),new Vector2(350,45),27);
+        string[] ids={"foliage","filler","statice","bow"},names={"Eucalyptus","Baby's breath","Forget-me-not","Twine bow"};
         for(int i=0;i<4;i++){
             int choice=i;var p=new Vector2(i%2==0?-605:-445,i<2?155:-34);
             var button=FloristButton("decoration-"+i,frames[9],p,new Vector2(140,165),()=>Decorate(choice+1),"option-card",out var tile);ingredientCards.Add(tile);
             var tileRoot=button.transform.parent;
             FloristPicture(ids[i],tileRoot,new Vector2(0,17),i==3?65:100,"Painted ingredient sample");
-            decorationLabels.Add(FloristText("Ingredient label",tileRoot,names[i],new Vector2(0,-57),new Vector2(135,35),20));
+            decorationLabels.Add(FloristText("Ingredient label",tileRoot,names[i],new Vector2(0,-57),new Vector2(135,35),16));
             var check=SuppliedIcons.Draw(DeskIcon.Check,tileRoot,new Vector2(47,56),22);ingredientChecks.Add(check);
         }
         var clear=FloristButton("clear-decorations",frames[9],new Vector2(-523,-197),new Vector2(270,60),ClearDecorations,"label-card",out var clearPaper);
-        SuppliedIcons.Draw(DeskIcon.Delete,clear.transform.parent,new Vector2(-91,0),30);FloristText("Clear ingredients",clear.transform.parent,"清空点缀",new Vector2(18,0),new Vector2(170,42),21);
-        FloristText("Paper heading",frames[9],"选一张衬纸",new Vector2(535,270),new Vector2(320,45),27);
-        string[] paperNames={"米白","浅粉","鼠尾草绿"};
+        SuppliedIcons.Draw(DeskIcon.Delete,clear.transform.parent,new Vector2(-91,0),30);FloristText("Clear ingredients",clear.transform.parent,"Clear extras",new Vector2(18,0),new Vector2(170,42),21);
+        FloristText("Paper heading",frames[9],"Choose a Wrap",new Vector2(535,270),new Vector2(320,45),27);
+        string[] paperNames={"Ivory","Blush","Sage"};
         for(int i=0;i<3;i++){
             int choice=i;var button=FloristButton("paper-"+i,frames[9],new Vector2(535,164-i*98),new Vector2(252,82),()=>ChoosePaper(choice),"label-card",out var tile);tissueCards.Add(tile);
             var tileRoot=button.transform.parent;
@@ -78,20 +78,20 @@ namespace Wanxi.Game {
             var check=SuppliedIcons.Draw(DeskIcon.Check,tileRoot,new Vector2(105,0),22);tissueChecks.Add(check);
         }
         var pack=FloristButton("confirm-arrangement",frames[9],new Vector2(535,-179),new Vector2(252,86),ConfirmArrangement,"label-card",out var packPaper);
-        SuppliedIcons.Draw(DeskIcon.Check,pack.transform.parent,new Vector2(-76,0),40);packAction=FloristText("Pack action",pack.transform.parent,"打包",new Vector2(21,0),new Vector2(160,52),27);
+        SuppliedIcons.Draw(DeskIcon.Check,pack.transform.parent,new Vector2(-76,0),40);packAction=FloristText("Pack action",pack.transform.parent,"Wrap",new Vector2(21,0),new Vector2(160,52),27);
         var rotate=FloristButton("rotate-stem",frames[9],new Vector2(-124,-330),new Vector2(218,60),()=>RotateSelected(15),"label-card",out var rotatePaper);
-        SuppliedIcons.Draw(DeskIcon.Reset,rotate.transform.parent,new Vector2(-73,0),32);FloristText("Rotate stem",rotate.transform.parent,"旋转花枝",new Vector2(24,0),new Vector2(155,44),20);
+        SuppliedIcons.Draw(DeskIcon.Reset,rotate.transform.parent,new Vector2(-73,0),32);FloristText("Rotate stem",rotate.transform.parent,"Rotate",new Vector2(24,0),new Vector2(155,44),20);
         var reset=FloristButton("reset-arrangement",frames[9],new Vector2(124,-330),new Vector2(218,60),ResetArrangement,"label-card",out var resetPaper);
-        SuppliedIcons.Draw(DeskIcon.Left,reset.transform.parent,new Vector2(-73,0),30);FloristText("Reset arrangement",reset.transform.parent,"重新摆放",new Vector2(24,0),new Vector2(155,44),20);
+        SuppliedIcons.Draw(DeskIcon.Left,reset.transform.parent,new Vector2(-73,0),30);FloristText("Reset arrangement",reset.transform.parent,"Reset",new Vector2(24,0),new Vector2(155,44),20);
         packingStem=FloristText("Selected stem guidance",frames[9],"",new Vector2(0,-274),new Vector2(630,36),19,FloristQuiet);
-        FloristText("Wrapping hint",frames[9],"选好花材、衬纸与位置，再将花束打包",new Vector2(0,-396),new Vector2(1050,40),20,FloristQuiet);
+        FloristText("Wrapping hint",frames[9],"Choose your flowers and paper, then wrap the bouquet.",new Vector2(0,-396),new Vector2(1050,40),20,FloristQuiet);
     }
     void RefreshPackingChoices(){
         for(int i=0;i<ingredientCards.Count;i++){bool active=(State.decorations&(1<<i))!=0;ingredientCards[i].color=active?Color.white:new Color(1,1,1,.72f);ingredientChecks[i].gameObject.SetActive(active);}
         for(int i=0;i<tissueCards.Count;i++){bool active=State.paperIndex==i;tissueCards[i].color=active?Color.white:new Color(1,1,1,.67f);tissueChecks[i].gameObject.SetActive(active);}
-        if(packingSummary!=null)packingSummary.text=State.arranged?"花束包好了 · 向下滚动带它回家":"拖动花枝调整位置 · 按 R 旋转";
-        if(packAction!=null)packAction.text=State.arranged?"已包好":"打包";
-        if(packingStem!=null&&State.stems!=null)packingStem.text=State.arranged?"更换衬纸或点缀可以继续调整":"正在调整："+FlowerNames[Array.IndexOf(FlowerIds,State.stems[SelectedStem].id)];
+        if(packingSummary!=null)packingSummary.text=State.arranged?"All wrapped up · Scroll down to go home":"Drag stems to arrange · Press R to rotate";
+        if(packAction!=null)packAction.text=State.arranged?"Wrapped":"Wrap";
+        if(packingStem!=null&&State.stems!=null)packingStem.text=State.arranged?"Change the paper or extras to adjust the bouquet.":"Adjusting: "+FlowerNames[Array.IndexOf(FlowerIds,State.stems[SelectedStem].id)];
         foreach(var handle in stemHandles)if(handle!=null)handle.gameObject.SetActive(!State.arranged);
     }
  }

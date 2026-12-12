@@ -1,0 +1,200 @@
+{
+  "sketchbook": {
+    "name": "线圈本",
+    "w": 530,
+    "src": "../../GameDemo/Wanxi/Assets/Resources/HomeObjects/sketchbook.png",
+    "crop": [
+      0,
+      0,
+      1053,
+      893
+    ]
+  },
+  "black-photo": {
+    "name": "林晚拍立得",
+    "w": 208,
+    "src": "../../GameDemo/Wanxi/Assets/Resources/HomePhotos/black-photo.png",
+    "crop": [
+      0,
+      0,
+      563,
+      711
+    ]
+  },
+  "red-photo": {
+    "name": "夏熙拍立得",
+    "w": 208,
+    "src": "../../GameDemo/Wanxi/Assets/Resources/HomePhotos/red-photo.png",
+    "crop": [
+      0,
+      0,
+      749,
+      934
+    ]
+  },
+  "pair-photo": {
+    "name": "双人拍立得",
+    "w": 258,
+    "src": "../../GameDemo/Wanxi/Assets/Resources/HomeObjects/pair-photo.png",
+    "crop": [
+      0,
+      0,
+      750,
+      673
+    ]
+  },
+  "rabbit": {
+    "name": "兔子玩偶",
+    "w": 284,
+    "src": "../../GameDemo/Wanxi/Assets/ArtLibrary/rabbit.png",
+    "crop": [
+      0,
+      0,
+      498,
+      984
+    ]
+  },
+  "fox": {
+    "name": "狐狸玩偶",
+    "w": 288,
+    "src": "../../GameDemo/Wanxi/Assets/ArtLibrary/fox.png",
+    "crop": [
+      0,
+      0,
+      506,
+      773
+    ]
+  },
+  "tablet": {
+    "name": "数位板",
+    "w": 656,
+    "src": "../../GameDemo/Wanxi/Assets/Resources/HomeObjects/lin-tablet.png",
+    "crop": [
+      0,
+      0,
+      1278,
+      837
+    ]
+  },
+  "stylus": {
+    "name": "数位笔",
+    "w": 300,
+    "src": "../../GameDemo/Wanxi/Assets/Resources/HomeObjects/lin-stylus.png",
+    "crop": [
+      0,
+      0,
+      1060,
+      754
+    ]
+  },
+  "lily-paper": {
+    "name": "百合画稿",
+    "w": 445,
+    "src": "../../GameDemo/Wanxi/Assets/Resources/HomeObjects/lily-paper.png",
+    "crop": [
+      0,
+      0,
+      881,
+      820
+    ]
+  },
+  "headphones": {
+    "name": "粉色耳机",
+    "w": 495,
+    "src": "../../GameDemo/Wanxi/Assets/ArtLibrary/headphones.png",
+    "crop": [
+      0,
+      0,
+      1251,
+      1421
+    ]
+  },
+  "camera": {
+    "name": "拍立得相机",
+    "w": 416,
+    "src": "../../GameDemo/Wanxi/Assets/ArtLibrary/camera.png",
+    "crop": [
+      0,
+      0,
+      1080,
+      955
+    ]
+  },
+  "watch": {
+    "name": "电子表",
+    "w": 115,
+    "src": "../../GameDemo/Wanxi/Assets/Resources/HomeObjects/watch-transparent.png",
+    "crop": [
+      0,
+      0,
+      204,
+      1014
+    ]
+  },
+  "candy": {
+    "name": "奶糖",
+    "w": 76,
+    "src": "../../GameDemo/Wanxi/Assets/ArtLibrary/candy.png",
+    "crop": [
+      0,
+      0,
+      656,
+      1812
+    ]
+  },
+  "cat-mug": {
+    "name": "林晚的杯子",
+    "w": 235,
+    "src": "../../GameDemo/Wanxi/Assets/Resources/HomeObjects/lin-cat-mug.png",
+    "crop": [
+      0,
+      0,
+      863,
+      695
+    ]
+  },
+  "floral-note": {
+    "name": "空白画纸",
+    "w": 362,
+    "src": "../../GameDemo/Wanxi/Assets/ArtLibrary/floral-note.png",
+    "crop": [
+      0,
+      0,
+      881,
+      820
+    ]
+  },
+  "ruler": {
+    "name": "尺子",
+    "w": 470,
+    "src": "../../GameDemo/Wanxi/Assets/ArtLibrary/ruler.png",
+    "crop": [
+      0,
+      0,
+      2151,
+      664
+    ]
+  },
+  "logo": {
+    "name": "游戏标题",
+    "w": 521,
+    "src": "../../GameDemo/Wanxi/Assets/Resources/GameArt/logo.jpg",
+    "crop": [
+      555,
+      309,
+      514,
+      326
+    ]
+  },
+  "makeup": {
+    "name": "紫色收纳包",
+    "w": 660,
+    "src": "../../GameDemo/Wanxi/Assets/Resources/HomeLayout/desk-layout.png",
+    "crop": [
+      830,
+      0,
+      660,
+      265
+    ]
+  }
+}

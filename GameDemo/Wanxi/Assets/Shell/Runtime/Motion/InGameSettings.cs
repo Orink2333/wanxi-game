@@ -103,17 +103,17 @@ namespace Wanxi.Game {
 
             var head = Row("Heading", 250);
             GameArt.Text("settings heading", head, "SETTINGS", new Vector2(0, 14), new Vector2(440, 52), 32, Ink, TextAnchor.MiddleCenter, true);
-            Label(head, "设置 · 章节已暂停", new Vector2(0, -26), 19, GameArt.Plum);
+            Label(head, "Chapter paused", new Vector2(0, -26), 19, GameArt.Plum);
 
-            AddSlider(Row("Music", 150), "音乐音量", GameSettings.Data.music, v => {
+            AddSlider(Row("Music", 150), "Music", GameSettings.Data.music, v => {
                 GameSettings.Data.music = v;
                 if (WanxiMusic.Instance != null) WanxiMusic.Instance.SetLevel(v, !GameSettings.Testing);
             });
-            AddSlider(Row("Effects", 80), "音效音量", GameSettings.Data.effects, v => GameSettings.Data.effects = v);
-            AddSlider(Row("Reading", 10), "翻页节奏", GameSettings.Data.textSpeed, v => GameSettings.Data.textSpeed = v);
+            AddSlider(Row("Effects", 80), "Sound effects", GameSettings.Data.effects, v => GameSettings.Data.effects = v);
+            AddSlider(Row("Reading", 10), "Reading pace", GameSettings.Data.textSpeed, v => GameSettings.Data.textSpeed = v);
 
             var motion = Row("Reduce motion", -65);
-            Label(motion, "减少动态效果", new Vector2(-110, 0), 21, Ink);
+            Label(motion, "Reduce motion", new Vector2(-110, 0), 21, Ink);
             var toggle = GameArt.Button("ingame-reduce-motion", motion, "", new Vector2(110, 0), new Vector2(190, 50), () => {
                 GameSettings.Data.reduceMotion = !GameSettings.Data.reduceMotion;
                 RefreshToggle();
@@ -124,13 +124,13 @@ namespace Wanxi.Game {
             RefreshToggle();
 
             var actions = Row("Actions", -175);
-            var resume = GameArt.Button("ingame-resume", actions, "继续  Esc", new Vector2(-105, 0), new Vector2(190, 56), Close, true, 21);
+            var resume = GameArt.Button("ingame-resume", actions, "Resume  Esc", new Vector2(-105, 0), new Vector2(190, 56), Close, true, 21);
             resume.GetComponentInChildren<Text>().font = GameArt.ChineseHand;
-            var leave = GameArt.Button("ingame-home", actions, "返回章节", new Vector2(105, 0), new Vector2(190, 56), Leave, true, 21);
+            var leave = GameArt.Button("ingame-home", actions, "Chapters", new Vector2(105, 0), new Vector2(190, 56), Leave, true, 21);
             leave.GetComponentInChildren<Text>().font = GameArt.ChineseHand;
 
             var hint = Row("Hint", -262);
-            Label(hint, "滚轮继续 · 设置自动保存", Vector2.zero, 16, GameArt.Plum);
+            Label(hint, "Settings saved", Vector2.zero, 16, GameArt.Plum);
 
             pop = gameObject.AddComponent<ChapterPopSound>();
             pop.Initialize();
@@ -170,7 +170,7 @@ namespace Wanxi.Game {
             slider.onValueChanged.AddListener(v => { setter(v); percent.text = Mathf.RoundToInt(v * 100) + "%"; });
         }
 
-        void RefreshToggle() { reduceLabel.text = GameSettings.Data.reduceMotion ? "已开启" : "已关闭"; }
+        void RefreshToggle() { reduceLabel.text = GameSettings.Data.reduceMotion ? "On" : "Off"; }
 
         void Leave() {
             if (Busy) return;

@@ -12,8 +12,8 @@ namespace Wanxi.Game {
  public sealed partial class StoryboardChapter:MonoBehaviour {
     public static StoryboardChapter Instance {get;private set;}
     public static readonly string[] FlowerIds={"campanula","freesia","orange-rose","red-rose","lisianthus","alstroemeria","ranunculus","red-tulip"};
-    public static readonly string[] FlowerNames={"白色风铃草","小苍兰","橙玫瑰","红玫瑰","洋桔梗","六出花","花毛茛","红郁金香"};
-    public static readonly string[] FlowerMeanings={"感谢 · 温柔的祝福","信任 · 珍惜这份陪伴","心动 · 悄悄靠近","热烈的爱意","感谢相遇 · 真挚的心意","陪伴 · 友谊长久","迷人的吸引 · 怦然心动","爱的告白"};
+    public static readonly string[] FlowerNames={"White Bellflower","Freesia","Orange Rose","Red Rose","Lisianthus","Peruvian Lily","Ranunculus","Red Tulip"};
+    public static readonly string[] FlowerMeanings={"Gratitude · Warm wishes","Trust · Time together","A spark · Growing closer","Passionate love","Grateful we met","Lasting friendship","A flutter of attraction","A declaration of love"};
     public BouquetState State {get;private set;}
     public int PanelIndex {get;private set;}
     public int ShotNumber=>new[]{1,2,3,4,5,6,7,6,7,10,11,11,12}[PanelIndex];
@@ -26,7 +26,7 @@ namespace Wanxi.Game {
     public string InspectionArtId {get;private set;}
     public bool Moving {get;private set;}
     public bool Paused {get;private set;}
-    public bool Ready=>!Moving&&!Paused&&(Intro==null||Intro.Finished);
+    public bool Ready=>!Moving&&!Paused&&!ChapterPause.IsPaused&&(Intro==null||Intro.Finished);
     public ChapterOpening Intro {get;private set;}
     public const float PanelScale=.76f,PanelSpacing=940;
     public float PanelWidth=>1440*PanelScale;
@@ -40,7 +40,8 @@ namespace Wanxi.Game {
     Canvas canvas;RectTransform book;readonly List<RectTransform> frames=new List<RectTransform>();
     readonly List<BouquetView> bouquets=new List<BouquetView>();
     readonly List<RectTransform> photos=new List<RectTransform>();
-    RectTransform overlay,pause,meaningRoot,mainStem;RawImage wrappingHand;
+    RectTransform overlay,meaningRoot,mainStem;
+    ChapterSettings chapterSettings;RawImage wrappingHand;
     BouquetView arrangement,checkout,leaving,home;
     StoryboardConfig config;WanxiSound sound;
     Image navDot;Button forward,finish;
@@ -50,25 +51,29 @@ namespace Wanxi.Game {
     public string MeaningText=>inspectionMeaning==null?"":inspectionMeaning.text;
     public string ShelfMeaningText=>shelfMeaning==null?"":shelfMeaning.text;
     Vector2 downAt,dragStart;bool draggingStem;
-    public bool CanAdvance {
+    PageImpulse pending;
+    bool Released=>PanelIndex<LayeredPrologue.Count?Prologue.Released:Aftermath.Released;
+    public bool CanAdvance=>Ready&&Released&&InteractionComplete;
+    bool InteractionComplete {
         get {
-            if(!Ready)return false;
-            if(PanelIndex<LayeredPrologue.Count)return Prologue.Released;
-            if(!Aftermath.Released)return false;
             switch(PanelIndex){
                 case 7:return State.mainIndex>=0;
                 case 8:return State.confirmed;
-                case 9:return State.arranged;
+                case 9:return State.arranged&&!LeanTween.isTweening(arrangement.gameObject);
                 default:return true;
             }
         }
     }
     void Awake(){
         Instance=this;GameSettings.Load();Application.targetFrameRate=60;LeanTween.init(4000);
-        EscapeRouter.Register(this,EscapeRouter.PopupPriority,()=>Paused,()=>SetPaused(false));EscapeRouter.SetFallback(this,()=>{if(!GameSettings.Testing&&(Intro==null||Intro.Finished))InGameSettings.Toggle(GoHome);});
         config=Resources.Load<StoryboardConfig>("GameConfig/Storyboard");
         State=new BouquetState(BouquetState.TestPriorAffection??(config!=null&&config.previousAffection));
         sound=gameObject.AddComponent<WanxiSound>();sound.Initialize(!GameSettings.Testing);sound.MusicVolume=GameSettings.Data.music;sound.EffectsVolume=GameSettings.Data.effects;sound.Mood("roof","stay");
+        EscapeRouter.Register(this, EscapeRouter.PopupPriority, () => Paused, () => SetPaused(false));
+        EscapeRouter.SetFallback(this, () => {
+            if (Ready && !GameSettings.Testing && !draggingStem)
+                InGameSettings.Toggle(() => { GameShell.ReturnToChapters = true; GoHome(); });
+        });
         Build();PanelIndex=0;UpdateNavigation();
     }
     void Build(){
@@ -97,7 +102,7 @@ namespace Wanxi.Game {
         Icon("pause",overlay,3,new Vector2(755,390),()=>SetPaused(true),52);
         for(int i=0;i<frames.Count;i++){var dot=StoryArt.Image("knob-quiet",overlay,new Vector2((i-(frames.Count-1)/2f)*18,-428),new Vector2(8,8));dots.Add(dot);}
         BuildPause(c.transform);
-        Intro=gameObject.AddComponent<ChapterOpening>();Intro.Build(c.transform,()=>{});
+        Intro=gameObject.AddComponent<ChapterOpening>();Intro.Build(c.transform, 3, null, GameSettings.Testing);
         if(FindObjectOfType<EventSystem>()==null)new GameObject("Storyboard Input",typeof(EventSystem),typeof(StandaloneInputModule));
     }
     Button Icon(string key,Transform parent,int cell,Vector2 p,Action action,float size=68){var b=StoryArt.Icon(key,parent,cell,p,action,size);Buttons[key]=b;return b;}
@@ -112,13 +117,32 @@ namespace Wanxi.Game {
     BouquetView NewBouquet(Transform parent,Vector2 p,float scale,bool wrapping){var go=new GameObject("Bouquet renderer");var v=go.AddComponent<BouquetView>();v.Build(parent,p,scale,wrapping);bouquets.Add(v);return v;}
     void Caption(int frame,string line,bool onJoke=false){var p=GameArt.Rect("Story dialogue",frames[frame],new Vector2(0,-350),new Vector2(850,64));var bg=p.gameObject.AddComponent<Image>();bg.color=new Color(1,.97f,.92f,.84f);bg.raycastTarget=false;GameArt.Text("Dialogue",p,line,Vector2.zero,new Vector2(820,54),25);}
     void BuildCheckout(){checkout=NewBouquet(frames[10],new Vector2(40,-110),.8f,true);leaving=NewBouquet(frames[11],new Vector2(-56,-210),.34f,true);var grip=new Vector2(-56,-298);var patchSize=new Vector2(146,86);var hands=StoryArt.Image("leaving-front",frames[11],grip,patchSize,"Matching painted hands in front of chosen bouquet",new Rect(.5f+(grip.x-patchSize.x/2)/1440,.5f+(grip.y-patchSize.y/2)/810,patchSize.x/1440,patchSize.y/810));hands.material=new Material(Shader.Find("Wanxi/HandsForeground"));}
-    void BuildEpilogue(){home=NewBouquet(frames[12],new Vector2(427,-15),.37f,false);finish=GameArt.Button("finish",frames[12],"回到主页",new Vector2(560,-330),new Vector2(250,62),GoHome,true,22);Buttons["finish"]=finish;}
-    void BuildPause(Transform parent){pause=GameArt.Rect("Pause notebook",parent,Vector2.zero,new Vector2(1600,900));StoryArt.Image("settings-quiet",pause,Vector2.zero,new Vector2(1600,900),"Pause paper");GameArt.Text("pause heading",pause,"暂停一下",new Vector2(0,240),new Vector2(600,60),36);PauseButton("resume","继续",100,()=>SetPaused(false));PauseButton("restart","重新翻阅",-5,()=>SceneManager.LoadScene("FlowerShop"));PauseButton("home","回到主页",-110,GoHome);GameArt.Text("controls",pause,"滚轮翻镜 · 点击图标完成交互\n编排时拖动花枝，点旋转图标调整角度\n也可以使用底部箭头逐镜翻阅",new Vector2(0,-260),new Vector2(900,100),21,GameArt.Plum);pause.gameObject.SetActive(false);}
-    void PauseButton(string key,string label,float y,Action action){var b=GameArt.Button(key,pause,label,new Vector2(0,y),new Vector2(400,80),action);Buttons[key]=b;SuppliedIcons.Draw(key=="restart"?DeskIcon.Reset:key=="resume"?DeskIcon.Right:DeskIcon.Left,b.transform,new Vector2(-140,0),38);}
-    public void SetPaused(bool value){Paused=value;pause.gameObject.SetActive(value);Time.timeScale=value?0:1;}
+    void BuildEpilogue(){home=NewBouquet(frames[12],new Vector2(427,-15),.37f,true);finish=GameArt.Button("finish",frames[12],DemoChapterFlow.UseLegacyValidation?"Title screen":"Continue",new Vector2(560,-330),new Vector2(250,62),CompleteChapter,true,22);Buttons["finish"]=finish;}
+    void BuildPause(Transform parent) {
+        chapterSettings = ChapterSettings.Build(parent, () => SetPaused(false), () => {
+            Time.timeScale = 1f;
+            SceneManager.LoadScene("FlowerShop");
+        }, () => {
+            GameShell.ReturnToChapters = true;
+            GoHome();
+        }, () => {
+            sound.MusicVolume = GameSettings.Data.music;
+            sound.EffectsVolume = GameSettings.Data.effects;
+        }, Buttons);
+    }
+    public void SetPaused(bool value) {
+        if (value && (!Ready || draggingStem)) return;
+        Paused = value;
+        Time.timeScale = value ? 0f : 1f;
+        chapterSettings.Show(value);
+    }
+    void CompleteChapter() {
+        if (Completed && !DemoChapterFlow.ContinueFrom("flower")) GoHome();
+    }
     public void GoHome(){Time.timeScale=1;SceneManager.LoadScene("MainMenu");}
     public void Wheel(float delta){
         if(Mathf.Abs(delta)<.001f||!Ready||draggingStem)return;
+        pending.Offer(delta,WheelProgress,WheelTarget,!Released&&InteractionComplete);
         if(PanelIndex<LayeredPrologue.Count){
             if(delta<0&&Prologue.Released){Navigate(PanelIndex+1);return;}
             if(delta>0&&Prologue.AtStart&&PanelIndex>0){Navigate(PanelIndex-1);return;}
@@ -132,7 +156,7 @@ namespace Wanxi.Game {
         if(!Ready)return;
         if(PanelIndex<LayeredPrologue.Count){if(Prologue.Released)Navigate(PanelIndex+1);else Prologue.Scroll(-1);return;}
         if(!Aftermath.Released){Aftermath.Scroll(-1);return;}
-        if(!CanAdvance){Pulse(forward.gameObject);return;}if(PanelIndex==12){GoHome();return;}Navigate(PanelIndex+1);
+        if(!CanAdvance){Pulse(forward.gameObject);return;}if(PanelIndex==12){CompleteChapter();return;}Navigate(PanelIndex+1);
     }
     public void Previous(){
         if(!Ready)return;
@@ -141,7 +165,7 @@ namespace Wanxi.Game {
         if(PanelIndex>0)Navigate(PanelIndex-1);
     }
 
-    void Navigate(int index){if(Moving||Paused||index<0||index>=frames.Count)return;Moving=true;int target=index;Pager.ScrollTo(target,GameSettings.Duration(config==null?.85f:config.transitionSeconds),Ease.InOutCubic,()=>{PanelIndex=target;Moving=false;OnEntered();UpdateNavigation();});}
+    void Navigate(int index){if(Moving||Paused||index<0||index>=frames.Count)return;Moving=true;int target=index;Pager.ScrollTo(target,GameSettings.Duration(config==null?.62f:config.transitionSeconds*.73f),Ease.InOutCubic,()=>{PanelIndex=target;Moving=false;OnEntered();UpdateNavigation();});}
     void RenderScroll(float position){for(int i=0;i<frames.Count;i++){float d=position-i;frames[i].anchoredPosition=new Vector2(0,d*PanelSpacing);frames[i].gameObject.SetActive(Mathf.Abs(d)<1.2f);photos[i].anchoredPosition=Vector2.zero;}}
     void OnEntered(){
         if(PanelIndex<LayeredPrologue.Count)Prologue.Enter(PanelIndex);else Aftermath.Enter(PanelIndex);
@@ -151,7 +175,12 @@ namespace Wanxi.Game {
     void RebuildInspection(){for(int i=0;i<mainStem.childCount;i++)Destroy(mainStem.GetChild(i).gameObject);StoryArt.Stem(FlowerIds[State.mainIndex],mainStem,Vector2.zero,490);for(int i=0;i<meaningRoot.childCount;i++)Destroy(meaningRoot.GetChild(i).gameObject);InspectionArtId="card-"+FlowerIds[State.mainIndex];var picture=StoryArt.Image(InspectionArtId,meaningRoot,Vector2.zero,new Vector2(450,450),"Selected flower and two-character reaction");picture.material=FloristCardEdge;inspectionMeaning.font=GameArt.ChineseHand;inspectionMeaning.text=FlowerNames[State.mainIndex]+"\n"+FlowerMeanings[State.mainIndex];}
     public void ReturnFlower(){if(!Ready||PanelIndex!=8)return;State.confirmed=false;Navigate(7);}
     public void ConfirmFlower(){if(!Ready||PanelIndex!=8||State.mainIndex<0)return;State.confirmed=true;CompletedInteractions++;Pulse(meaningRoot.gameObject);sound.Paper(true);}
-    void RefreshBouquets(){foreach(var view in bouquets)view.Render(State);arrangement.PreviewPaper();UpdateOptions();}
+    void RefreshBouquets(){
+        LeanTween.cancel(arrangement.gameObject);
+        foreach(var view in bouquets)view.Render(State);
+        if(State.arranged)arrangement.SetWrapping(1);else arrangement.PreviewPaper();
+        UpdateOptions();
+    }
     void UpdateOptions(){if(wrappingHand!=null)wrappingHand.gameObject.SetActive(!State.arranged);for(int i=0;i<paperLabels.Count;i++){paperLabels[i].fontStyle=FontStyle.Normal;paperLabels[i].color=i==State.paperIndex?FloristInk:FloristQuiet;}for(int i=0;i<decorationLabels.Count;i++){bool selected=(State.decorations&(1<<i))!=0;decorationLabels[i].fontStyle=FontStyle.Normal;decorationLabels[i].color=selected?FloristInk:FloristQuiet;}RefreshPackingChoices();}
     public void ChoosePaper(int index){if(!Ready||PanelIndex!=9||index<0||index>2)return;State.paperIndex=index;State.arranged=false;RefreshBouquets();BuildStemHandles();sound.Paper();}
     void BuildStemHandles(){foreach(var h in stemHandles)Destroy(h.gameObject);stemHandles.Clear();if(State.stems==null)return;for(int i=0;i<State.stems.Length;i++){int index=i;var im=StoryArt.Hit("stem-handle-"+i,arrangement.Root,State.stems[i].position,new Vector2(145,360));var ptr=im.gameObject.AddComponent<StoryPointer>();ptr.down=e=>BeginStemDrag(index,e);ptr.drag=e=>DragStem(index,e);ptr.up=e=>EndStemDrag(index,e);stemHandles.Add(im.rectTransform);}}
@@ -159,17 +188,20 @@ namespace Wanxi.Game {
     void DragStem(int i,PointerEventData e){if(!draggingStem||!Ready)return;RectTransformUtility.ScreenPointToLocalPointInRectangle(arrangement.Root,e.position,canvas.worldCamera,out var p);var placement=State.stems[i];placement.position=new Vector2(Mathf.Clamp(p.x,-95,95),Mathf.Clamp(p.y,-40,45));arrangement.Stems[i].anchoredPosition=placement.position;stemHandles[i].anchoredPosition=placement.position;}
     void EndStemDrag(int i,PointerEventData e){if(!draggingStem)return;draggingStem=false;RefreshOtherBouquets();sound.Paper();}
     void RefreshOtherBouquets(){foreach(var v in bouquets)if(v!=arrangement)v.Render(State);}
-    public void RotateSelected(float degrees){if(!Ready||PanelIndex!=9||State.stems==null)return;State.arranged=false;var p=State.stems[SelectedStem];p.angle=Mathf.Clamp(p.angle+degrees,-65,65);arrangement.Stems[SelectedStem].localEulerAngles=new Vector3(0,0,p.angle);arrangement.PreviewPaper();UpdateOptions();RefreshOtherBouquets();sound.Paper();}
+    public void RotateSelected(float degrees){if(!Ready||PanelIndex!=9||State.stems==null)return;LeanTween.cancel(arrangement.gameObject);State.arranged=false;var p=State.stems[SelectedStem];p.angle=Mathf.Clamp(p.angle+degrees,-65,65);arrangement.Stems[SelectedStem].localEulerAngles=new Vector3(0,0,p.angle);arrangement.PreviewPaper();UpdateOptions();RefreshOtherBouquets();sound.Paper();}
     public void Decorate(int option){if(!Ready||PanelIndex!=9)return;State.decorations^=1<<(option-1);State.arranged=false;RefreshBouquets();BuildStemHandles();sound.Paper();}
     public void ClearDecorations(){if(!Ready||PanelIndex!=9)return;State.decorations=0;State.arranged=false;RefreshBouquets();BuildStemHandles();sound.Paper();}
     public void ResetArrangement(){if(!Ready||PanelIndex!=9)return;State.stems=null;State.decorations=0;State.paperIndex=0;State.arranged=false;State.PrepareArrangement();RefreshBouquets();BuildStemHandles();}
-    public void ConfirmArrangement(){if(!Ready||PanelIndex!=9||State.arranged)return;State.arranged=true;CompletedInteractions++;RefreshOtherBouquets();UpdateOptions();LeanTween.value(gameObject,0,1,GameSettings.Duration(.65f)).setOnUpdate(arrangement.SetWrapping);Pulse(Buttons["confirm-arrangement"].gameObject);sound.Paper(true);}
+    public void ConfirmArrangement(){if(!Ready||PanelIndex!=9||State.arranged)return;State.arranged=true;CompletedInteractions++;RefreshOtherBouquets();UpdateOptions();LeanTween.value(arrangement.gameObject,0,1,GameSettings.Duration(.58f)).setEaseInOutSine().setOnUpdate(arrangement.SetWrapping);Pulse(Buttons["confirm-arrangement"].gameObject);sound.Paper(true);}
     void UpdateNavigation(){for(int i=0;i<dots.Count;i++)dots[i].color=i==PanelIndex?new Color(.4f,.42f,.43f,1):new Color(.6f,.6f,.6f,.22f);}
     void Pulse(GameObject go){if(go==null||GameSettings.Data.reduceMotion)return;LeanTween.cancel(go);LeanTween.scale(go,Vector3.one*1.02f,.18f).setEaseOutCubic().setLoopPingPong(1);}
     public Vector2 ControlScreen(string key)=>RectTransformUtility.WorldToScreenPoint(canvas.worldCamera,Buttons[key].transform.position);
     public Vector2 StemScreen(int i)=>RectTransformUtility.WorldToScreenPoint(canvas.worldCamera,stemHandles[i].position);
     public Vector2 FramePoint(int index,Vector2 p)=>RectTransformUtility.WorldToScreenPoint(canvas.worldCamera,frames[index].TransformPoint(p));
-    void Update(){if(forward!=null)forward.GetComponent<Image>().color=((PanelIndex<LayeredPrologue.Count?!Prologue.Released:!Aftermath.Released)||CanAdvance)?Color.white:new Color(1,1,1,.38f);if(GameSettings.Testing||Intro!=null&&!Intro.Finished||ChapterPause.IsPaused)return;if(Input.GetKeyDown(KeyCode.DownArrow)||Input.GetKeyDown(KeyCode.PageDown))Next();if(Input.GetKeyDown(KeyCode.UpArrow)||Input.GetKeyDown(KeyCode.PageUp))Previous();if(Input.GetKeyDown(KeyCode.Return)||Input.GetKeyDown(KeyCode.Space))Next();if(PanelIndex==9&&Input.GetKeyDown(KeyCode.R))RotateSelected(Input.GetKey(KeyCode.LeftShift)?-15:15);}
+    void Update(){
+        if(ChapterPause.IsPaused||EscapeRouter.ConsumedThisFrame)return;
+        if(pending.Take(Ready&&!draggingStem&&InteractionComplete,Released)){Next();return;}
+        if(forward!=null)forward.GetComponent<Image>().color=((PanelIndex<LayeredPrologue.Count?!Prologue.Released:!Aftermath.Released)||CanAdvance)?Color.white:new Color(1,1,1,.38f);if(GameSettings.Testing||Intro!=null&&!Intro.Finished)return;if(Input.GetKeyDown(KeyCode.DownArrow)||Input.GetKeyDown(KeyCode.PageDown))Next();if(Input.GetKeyDown(KeyCode.UpArrow)||Input.GetKeyDown(KeyCode.PageUp))Previous();if(Input.GetKeyDown(KeyCode.Return)||Input.GetKeyDown(KeyCode.Space))Next();if(PanelIndex==9&&Input.GetKeyDown(KeyCode.R))RotateSelected(Input.GetKey(KeyCode.LeftShift)?-15:15);}
     void OnDestroy(){Time.timeScale=1;LeanTween.cancelAll();if(floristCardEdge!=null)Destroy(floristCardEdge);}
  }
 }

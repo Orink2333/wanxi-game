@@ -66,8 +66,9 @@ namespace Wanxi.Game {
    yield return Until(() => focus.Progress > .46f);
    yield return Shot("01-lily-flight");
    yield return Until(() => !focus.Busy);
-   Check(focus.Progress == 1 && focus.LilyPaper.mainTexture == Resources.Load<Texture2D>("HomeLayout/desk-layout"),
-    "Lily focus keeps the original homepage linework and handwriting");
+   var original = Resources.Load<Texture2D>("HomeObjects/lily-paper");
+   Check(focus.Progress == 1 && original != null && focus.LilyPaper.mainTexture == original,
+    "Lily focus uses the independent transparent original with the homepage linework and handwriting");
    yield return Shot("01-lily-focused");
    Click(new Vector2(Screen.width * .2f, Screen.height * .5f));
    yield return MenuReady();

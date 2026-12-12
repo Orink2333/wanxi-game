@@ -61,7 +61,7 @@ namespace Wanxi.Flowers {
             var before=GameObject.Find("Lin Wan whitebox").transform.localPosition;
             Tap("next");yield return Ready();yield return new WaitForSecondsRealtime(.35f);
             Check(app.Stage=="closer"&&GameObject.Find("Lin Wan whitebox").transform.localPosition.x>before.x,"Linked actor animation moves Wan toward Xi");
-            Tap("next");yield return Ready();Check(app.Stage=="joke"&&app.Caption.Contains("其实我们是情侣"),"User-authored florist joke is present");yield return Shot("06-couple-joke");
+            Tap("next");yield return Ready();Check(app.Stage=="joke"&&app.Caption.Contains("We're a couple"),"User-authored florist joke is present");yield return Shot("06-couple-joke");
             Tap("next");yield return Ready();Check(app.Stage=="blush","Reaction follows joke");
             Tap("next");yield return Ready();Check(app.Stage=="wrap","Chapter opens ribbon gesture");
             app.ScreenDown(app.RibbonStartScreen);app.ScreenMove(Vector2.Lerp(app.RibbonStartScreen,app.RibbonEndScreen,.4f));

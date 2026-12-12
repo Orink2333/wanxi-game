@@ -161,8 +161,8 @@ namespace Wanxi.ComicTemplate {
 
             hint = NewText("Next arrow", root, "▶", 26, new Vector2(-46, 40), new Vector2(1, 0));
             hint.raycastTarget = false;
-            autoLabel = CornerButton(root, "自动", new Vector2(-170, -38), () => { Auto = !Auto; RefreshAuto(); });
-            CornerButton(root, "跳过 ›", new Vector2(-70, -38), Skip);
+            autoLabel = CornerButton(root, "Auto", new Vector2(-170, -38), () => { Auto = !Auto; RefreshAuto(); });
+            CornerButton(root, "Skip ›", new Vector2(-70, -38), Skip);
             RefreshAuto();
 
             fade = NewImage("End fade", root, new Color(data.backdrop.r, data.backdrop.g, data.backdrop.b, 0));

@@ -17,8 +17,9 @@ namespace Wanxi.Game {
             WritingSound=gameObject.AddComponent<OpeningWritingSound>();WritingSound.Initialize();
             blocker=StoryArt.Hit("Opening skip surface",parent,Vector2.zero,new Vector2(1600,900));
             var click=blocker.gameObject.AddComponent<Button>();click.transition=Selectable.Transition.None;click.onClick.AddListener(Complete);
-            skip=GameArt.Text("Skip opening",blocker.transform,"点击跳过",new Vector2(0,-410),new Vector2(300,32),15,GameArt.Plum);
-            began=Time.unscaledTime;SetPreview(0);EscapeRouter.Register(this,EscapeRouter.OpeningPriority,()=>!Finished&&!ManualPreview&&!GameSettings.Testing,Complete);
+            skip=GameArt.Text("Skip opening",blocker.transform,"Click to skip",new Vector2(0,-410),new Vector2(300,32),15,GameArt.Plum);
+            began=Time.unscaledTime;SetPreview(0);
+            EscapeRouter.Register(this,EscapeRouter.OpeningPriority,()=>!Finished&&!ManualPreview&&!GameSettings.Testing,Complete);
             if(Shown)Complete();
         }
         public void SetPreview(float elapsed){ApplyPreview(elapsed,!ManualPreview);}

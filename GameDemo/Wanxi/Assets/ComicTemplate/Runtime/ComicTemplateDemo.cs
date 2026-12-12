@@ -69,9 +69,9 @@ namespace Wanxi.ComicTemplate {
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = ComicLayouts.PageSize;
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
-            var replay = GameArt.Button("cutscene-replay", canvasGo.transform, "再看一遍", new Vector2(-120, 0), new Vector2(200, 60), Begin, true, 24);
+            var replay = GameArt.Button("cutscene-replay", canvasGo.transform, "Replay", new Vector2(-120, 0), new Vector2(200, 60), Begin, true, 24);
             replay.GetComponentInChildren<Text>().font = GameArt.ChineseHand;
-            var home = GameArt.Button("cutscene-home", canvasGo.transform, "回主菜单", new Vector2(120, 0), new Vector2(200, 60), () => SceneManager.LoadScene("MainMenu"), true, 24);
+            var home = GameArt.Button("cutscene-home", canvasGo.transform, "Main menu", new Vector2(120, 0), new Vector2(200, 60), () => SceneManager.LoadScene("MainMenu"), true, 24);
             home.GetComponentInChildren<Text>().font = GameArt.ChineseHand;
         }
 

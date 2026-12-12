@@ -5,11 +5,15 @@ namespace Wanxi.Game {
  public sealed class DeskScatter:MonoBehaviour {
   public float Progress {get;private set;}
   public Material Painting {get;private set;}
+  RawImage illustration;
   readonly Vector4[] offsets=new Vector4[14];
   public void Build(Transform parent,int liftedId=1){
    var image=GameArt.Rect("Desk objects clearing around the notebook",parent,Vector2.zero,new Vector2(1600,900)).gameObject.AddComponent<RawImage>();
-   image.texture=SettingsDeskCache.Home??Resources.Load<Texture2D>("HomeLayout/desk-layout");image.raycastTarget=false;Painting=new Material(Shader.Find("Wanxi/DeskScatter"));Painting.SetTexture("_Owners",Resources.Load<Texture2D>("GameConfig/DeskObjectOwners"));Painting.SetTexture("_CleanDesk",SettingsDeskCache.Clean);Painting.SetFloat("_LiftedId",liftedId);image.material=Painting;SetProgress(0);
+   illustration=image;
+   image.texture=SettingsDeskCache.Home??Resources.Load<Texture2D>("HomeLayout/desk-layout");image.raycastTarget=false;Painting=new Material(Shader.Find("Wanxi/DeskScatter"));Painting.SetTexture("_Headphones", Resources.Load<Texture2D>("HomeObjects/headphones"));
+            Painting.SetTexture("_Owners",Resources.Load<Texture2D>("GameConfig/DeskObjectOwners"));Painting.SetTexture("_CleanDesk",SettingsDeskCache.Clean);Painting.SetFloat("_LiftedId",liftedId);image.material=Painting;SetProgress(0);
   }
+  public void SetVisible(bool visible) => illustration.enabled = visible;
   public void SetLifted(int id){Painting.SetFloat("_LiftedId",id);}
   public Vector2 Offset(int i)=>new Vector2(offsets[i].x*1600,offsets[i].y*900);
   public void SetProgress(float p){

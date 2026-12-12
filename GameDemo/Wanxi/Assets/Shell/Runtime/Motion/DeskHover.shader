@@ -11,6 +11,7 @@ Shader "Wanxi/DeskHover" {
   _Lift("Lift (uv)",Vector)=(0,.0045,0,0)
   _Grow("Grow",Float)=.028
   _Motion("Motion on",Float)=1
+  _GlowOnly("External artwork lift",Float)=0
   _Glow("Glow colour",Color)=(1,.93,.84,1)
   _GlowStrength("Glow strength",Float)=.55
   _Reach("Glow reach (texels)",Float)=9
@@ -25,7 +26,7 @@ Shader "Wanxi/DeskHover" {
  struct appdata_hover{float4 vertex:POSITION;float2 uv:TEXCOORD0;fixed4 color:COLOR;};
  struct v2f_hover{float4 vertex:SV_POSITION;float2 uv:TEXCOORD0;fixed4 color:COLOR;};
  sampler2D _MainTex,_Owners;float4 _Owners_TexelSize;
- float _IdA,_AmountA,_IdB,_AmountB,_Grow,_Motion,_GlowStrength,_Reach;float4 _CenterA,_CenterB,_Lift;fixed4 _Glow,_Shadow;
+ float _IdA,_AmountA,_IdB,_AmountB,_Grow,_Motion,_GlowOnly,_GlowStrength,_Reach;float4 _CenterA,_CenterB,_Lift;fixed4 _Glow,_Shadow;
  v2f_hover vert(appdata_hover i){v2f_hover o;o.vertex=UnityObjectToClipPos(i.vertex);o.uv=i.uv;o.color=i.color;return o;}
  float Owner(float2 uv){
   float inside=step(0,uv.x)*step(uv.x,1)*step(0,uv.y)*step(uv.y,1);
@@ -40,6 +41,7 @@ Shader "Wanxi/DeskHover" {
   float scale=1+_Grow*m;
   float2 q=centre+(uv-centre-_Lift.xy*m)/scale;
   if(Is(q,id)>.5){
+   if(_GlowOnly>.5)return float4(0,0,0,0);
    solid=1;
    fixed4 c=tex2Dlod(_MainTex,float4(q,0,0));
    c.rgb=lerp(c.rgb,c.rgb*1.035+.012,amount);
@@ -55,7 +57,7 @@ Shader "Wanxi/DeskHover" {
   }
   float glow=saturate(hits/12)*_GlowStrength*amount;
   // Footprint shadow where the lifted object no longer covers its original place.
-  float shadow=Is(uv,id)*_Shadow.a*m;
+  float shadow=Is(uv,id)*_Shadow.a*m*(1-_GlowOnly);
   float alpha=max(glow,shadow);
   if(alpha<=.0001)return float4(0,0,0,0);
   float3 rgb=lerp(_Shadow.rgb,_Glow.rgb,glow/(glow+shadow+1e-4));

@@ -40,8 +40,11 @@ namespace Wanxi.Game {
         Vector2 clockHome;
         Vector3 clockScale;
         bool clockDriven;
+        bool glowOnly;
 
-        public void Build(HomeDesk owner) {
+        public void Build(HomeDesk owner, bool glowOnly = false) {
+            // The English desk lifts the source art, shadow and clock in DeskHotspot.
+            this.glowOnly = glowOnly;
             Instance = this;
             desk = owner;
             var background = desk.Background.rectTransform;
@@ -52,6 +55,7 @@ namespace Wanxi.Game {
             var shader = Shader.Find("Wanxi/DeskHover");
             if (shader == null) { Debug.LogWarning("Wanxi/DeskHover shader missing; home hover disabled."); layer.enabled = false; return; }
             material = new Material(shader);
+            material.SetFloat("_GlowOnly", glowOnly ? 1 : 0);
             material.SetTexture("_Owners", Resources.Load<Texture2D>("GameConfig/DeskObjectOwners"));
             material.SetVector("_Lift", LiftUv);
             material.SetFloat("_Grow", Grow);
@@ -115,7 +119,7 @@ namespace Wanxi.Game {
             Slot("A", a);
             Slot("B", b);
             layer.enabled = a >= 0;
-            FollowClock(reduced);
+            if (!glowOnly) FollowClock(reduced);
             foreach (var pair in labelGroups) {
                 float e = Ease(amounts[pair.Key]);
                 pair.Value.alpha = e;
