@@ -32,9 +32,27 @@ namespace Wanxi.Game {
         NotebookMovie settingsMovie;bool closingSettings;
         readonly Dictionary<string,GameObject> settingsGroups=new Dictionary<string,GameObject>();
         readonly Dictionary<string,Text> settingTabs=new Dictionary<string,Text>();
+        // Unity remembers the last player size, including low-resolution QA runs.
+        // Keep the test sizes intact and resolve the actual monitor for normal play.
+        void ApplyDisplayMode() {
+            if (GameSettings.Testing || ComicPreview.IsValidation) return;
+            var display = Screen.mainWindowDisplayInfo;
+            if (GameSettings.Data.fullscreen) {
+                int width = display.width > 0 ? display.width : Display.main.systemWidth;
+                int height = display.height > 0 ? display.height : Display.main.systemHeight;
+                Screen.SetResolution(width, height, FullScreenMode.FullScreenWindow);
+            } else {
+                // Leave space for the window frame on smaller desktops.
+                var work = display.workArea;
+                float scale = work.width > 0 && work.height > 0
+                    ? Mathf.Min(1f, (work.width - 32f) / 1600f, (work.height - 80f) / 900f)
+                    : 1f;
+                Screen.SetResolution(Mathf.RoundToInt(1600 * scale), Mathf.RoundToInt(900 * scale), FullScreenMode.Windowed);
+            }
+        }
         void Awake() {
-            Instance=this;GameSettings.Load();Application.targetFrameRate=60;Application.runInBackground=GameSettings.Testing;
-            if(!GameSettings.Testing)Screen.fullScreen=GameSettings.Data.fullscreen;
+            Instance=this;GameSettings.Load();EscapeRouter.SetFallback(this,()=>{if(Ready)Back();});Application.targetFrameRate=60;Application.runInBackground=GameSettings.Testing;
+            ApplyDisplayMode();
             LeanTween.init(2000);Camera.main.backgroundColor=GameArt.Hex("FCE9E2");
             sound=gameObject.AddComponent<WanxiSound>();sound.Initialize(!GameSettings.Testing);sound.Mood("roof","stay");ApplyAudio();
             Chapters=Resources.Load<ChapterCatalog>("GameConfig/Chapters");
@@ -48,6 +66,7 @@ namespace Wanxi.Game {
         IEnumerator Start() {
             yield return Navigator.Push("Pages/Home", false, pageId: "home");
             yield return null;
+            Debug.Log($"WANXI_DISPLAY {Screen.fullScreenMode} render={Screen.width}x{Screen.height} display={Screen.mainWindowDisplayInfo.width}x{Screen.mainWindowDisplayInfo.height} hoverLabels={HomeHover.ShowLabels}");
             SettingsDeskCache.Prepare();
             Navigator.Preload("Pages/Settings");
             if (ReturnToChapters) {
@@ -86,6 +105,7 @@ namespace Wanxi.Game {
             var start=B("start",controls,"START",new Vector2(-20,-165),new Vector2(360,85),()=>Push("Chapters"),false,32);start.GetComponentInChildren<Text>().font=GameArt.Hand;
             var settings=B("settings",controls,"SETTINGS",new Vector2(-20,-275),new Vector2(360,85),()=>Push("Settings"),false,29);settings.GetComponentInChildren<Text>().font=GameArt.Hand;
             B("quit",controls,"退出游戏",new Vector2(650,-406),new Vector2(160,35),()=>Application.Quit(),false,17);
+            var hover=page.gameObject.AddComponent<HomeHover>();hover.Build(desk);
             HomeHotspot("home-notebook",page,desk,0,()=>Push("Settings"));
             HomeHotspot("home-watch",page,desk,9,()=>Watch.Open());
             HomeHotspot("home-lin-photo",page,desk,1,()=>Photos.Open(0));
@@ -99,7 +119,7 @@ namespace Wanxi.Game {
             var region=HomeLayout.Regions[index];Vector2 lo=region.points[0],hi=lo;foreach(var v in region.points){lo=Vector2.Min(lo,v);hi=Vector2.Max(hi,v);}var center=(lo+hi)*.5f;
             var rt=GameArt.Rect(key,page,new Vector2((center.x-920)*1600/1840,(517.5f-center.y)*1600/1840),(hi-lo)*1600/1840);
             var hit=rt.gameObject.AddComponent<Image>();hit.color=Color.clear;var filter=rt.gameObject.AddComponent<DeskHotspot>();filter.Desk=desk.Background.rectTransform;filter.Region=region;
-            var button=rt.gameObject.AddComponent<Button>();button.transition=Selectable.Transition.None;button.onClick.AddListener(()=>action());Buttons[key]=button;
+            var button=rt.gameObject.AddComponent<Button>();button.transition=Selectable.Transition.None;button.onClick.AddListener(()=>action());Buttons[key]=button;if(HomeHover.Instance!=null)HomeHover.Instance.Track(rt.gameObject,index);
         }
         void BuildChapters(Transform page) {
             StoryArt.Image("settings-quiet",page,Vector2.zero,new Vector2(1600,900),"Quiet chapter notebook");
@@ -170,7 +190,7 @@ namespace Wanxi.Game {
             Text fullscreen=null,reduce=null;
             GameArt.Text("fullscreen label",display,"显示方式",new Vector2(-355,100),new Vector2(230,45),24,null,TextAnchor.MiddleLeft);
             var fb=B("fullscreen",display,"",new Vector2(155,100),new Vector2(360,65),()=>{
-                GameSettings.Data.fullscreen=!GameSettings.Data.fullscreen;if(!GameSettings.Testing)Screen.fullScreen=GameSettings.Data.fullscreen;fullscreen.text=GameSettings.Data.fullscreen?"全屏模式":"窗口模式";GameSettings.Save();
+                GameSettings.Data.fullscreen=!GameSettings.Data.fullscreen;ApplyDisplayMode();fullscreen.text=GameSettings.Data.fullscreen?"全屏模式":"窗口模式";GameSettings.Save();
             },true,23);fullscreen=fb.GetComponentInChildren<Text>();fullscreen.text=GameSettings.Data.fullscreen?"全屏模式":"窗口模式";
             GameArt.Text("reduce label",display,"减少动态效果",new Vector2(-355,0),new Vector2(260,45),24,null,TextAnchor.MiddleLeft);
             var rb=B("reduce-motion",display,"",new Vector2(155,0),new Vector2(360,65),()=>{GameSettings.Data.reduceMotion=!GameSettings.Data.reduceMotion;reduce.text=GameSettings.Data.reduceMotion?"已开启":"已关闭";GameSettings.Save();},true,23);
@@ -199,7 +219,7 @@ namespace Wanxi.Game {
         IEnumerator LoadChapter(string scene){var cg=book.GetComponent<CanvasGroup>();LeanTween.alphaCanvas(cg,0,GameSettings.Duration(.45f));yield return new WaitForSecondsRealtime(GameSettings.Duration(.48f));SceneManager.LoadScene(scene);}
         public Vector2 ControlScreen(string key){var t=Buttons[key].transform;return RectTransformUtility.WorldToScreenPoint(canvas.worldCamera,t.position);}
         public Vector2 SliderScreen(string key,float fraction){var r=(RectTransform)Sliders[key].transform;return RectTransformUtility.WorldToScreenPoint(canvas.worldCamera,r.TransformPoint(new Vector2(Mathf.Lerp(-r.rect.width*.5f,r.rect.width*.5f,fraction),0)));}
-        void Update(){if(Input.GetKeyDown(KeyCode.Escape)&&Ready)Back();if(Input.GetKeyDown(KeyCode.F11)){GameSettings.Data.fullscreen=!Screen.fullScreen;Screen.fullScreen=GameSettings.Data.fullscreen;GameSettings.Save();}}
+        void Update(){if(Input.GetKeyDown(KeyCode.F11)){GameSettings.Data.fullscreen=!Screen.fullScreen;ApplyDisplayMode();GameSettings.Save();}}
     }
 }
 

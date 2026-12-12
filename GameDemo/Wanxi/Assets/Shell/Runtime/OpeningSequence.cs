@@ -18,13 +18,13 @@ namespace Wanxi.Game {
             blocker=StoryArt.Hit("Opening skip surface",parent,Vector2.zero,new Vector2(1600,900));
             var click=blocker.gameObject.AddComponent<Button>();click.transition=Selectable.Transition.None;click.onClick.AddListener(Complete);
             skip=GameArt.Text("Skip opening",blocker.transform,"点击跳过",new Vector2(0,-410),new Vector2(300,32),15,GameArt.Plum);
-            began=Time.unscaledTime;SetPreview(0);
+            began=Time.unscaledTime;SetPreview(0);EscapeRouter.Register(this,EscapeRouter.OpeningPriority,()=>!Finished&&!ManualPreview&&!GameSettings.Testing,Complete);
             if(Shown)Complete();
         }
         public void SetPreview(float elapsed){ApplyPreview(elapsed,!ManualPreview);}
         void ApplyPreview(float elapsed,bool playback){Elapsed=elapsed;float write=GameSettings.Data.reduceMotion?.35f:3.35f;desk.SetFloat("_PenProgress",Mathf.Clamp01((elapsed-.18f)/write));WritingSound.SetTimeline(elapsed,write,playback);float objects=elapsed-(write+.42f);homeDesk.SetArrival(objects,playback);menu.alpha=Mathf.SmoothStep(0,1,Mathf.Clamp01((objects-.55f)/.35f));skip.color=new Color(GameArt.Plum.r,GameArt.Plum.g,GameArt.Plum.b,elapsed>1.3f?.6f:0);}
         public void Complete(){if(Finished)return;ApplyPreview(10,false);Finished=true;Shown=true;blocker.gameObject.SetActive(false);}
-        void Update(){if(Finished||ManualPreview)return;SetPreview(Time.unscaledTime-began);if(ObjectProgress>=.95f)Complete();if(!GameSettings.Testing&&Input.GetKeyDown(KeyCode.Escape))Complete();}
+        void Update(){if(Finished||ManualPreview)return;SetPreview(Time.unscaledTime-began);if(ObjectProgress>=.95f)Complete();}
         void OnDestroy(){if(Instance==this)Instance=null;}
     }
 }

@@ -162,6 +162,8 @@ namespace Wanxi.Game {
         int index = -1;
         int pageChange;
         Act act;
+        bool UsesPauseMenu => act.Number <= 6;
+        bool resumeVideo;
         Spread[] Pages => act.Pages;
         readonly Dictionary<int, int> actionStage = new Dictionary<int, int>();
         readonly Dictionary<int, int> chosenAction = new Dictionary<int, int>();
@@ -210,7 +212,22 @@ namespace Wanxi.Game {
             player.audioOutputMode = VideoAudioOutputMode.None;
             player.renderMode = VideoRenderMode.RenderTexture;
             player.skipOnDrop = true;
+            if (UsesPauseMenu) {
+                EscapeRouter.SetFallback(this, () => InGameSettings.Toggle(Home));
+                ChapterPause.Changed += OnPauseChanged;
+            }
             Show(0, 0);
+        }
+
+        void OnPauseChanged(bool paused) {
+            if (player == null) return;
+            if (paused) {
+                resumeVideo = player.isPlaying;
+                if (resumeVideo) player.Pause();
+            } else if (resumeVideo) {
+                resumeVideo = false;
+                player.Play();
+            }
         }
 
         IEnumerator Start() {
@@ -293,7 +310,9 @@ namespace Wanxi.Game {
         internal static bool IsValidation => Array.Exists(Environment.GetCommandLineArgs(), arg => arg == "-wanxi-comic-test");
 
         void Update() {
-            if (Input.GetKeyDown(KeyCode.Escape)) { Home(); return; }
+            if (UsesPauseMenu) {
+                if (ChapterPause.IsPaused || EscapeRouter.ConsumedThisFrame) return;
+            } else if (Input.GetKeyDown(KeyCode.Escape)) { Home(); return; }
             float wheel = Input.mouseScrollDelta.y;
             if (wheel < -.025f || Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.RightArrow)) Move(1);
             else if (wheel > .025f || Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.LeftArrow)) Move(-1);
@@ -458,7 +477,7 @@ namespace Wanxi.Game {
                         panel.Frame.anchoredPosition = panel.Home + Vector2.down * (28 * Mathf.Pow(1 - reveal, 3));
                     }
                     yield return null;
-                    age += Time.unscaledDeltaTime;
+                    age += UsesPauseMenu ? ChapterPause.Delta : Time.unscaledDeltaTime;
                 } while (age < duration);
             }
             strip.anchoredPosition = Vector2.zero;
@@ -580,7 +599,10 @@ namespace Wanxi.Game {
             return image;
         }
 
-        void OnDestroy() => StopVideo();
+        void OnDestroy() {
+            ChapterPause.Changed -= OnPauseChanged;
+            StopVideo();
+        }
     }
 
     sealed class GalleryDrawingDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler {
