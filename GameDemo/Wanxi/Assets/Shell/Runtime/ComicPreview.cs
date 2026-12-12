@@ -664,9 +664,37 @@ namespace Wanxi.Game {
                 old.gameObject.SetActive(false);
                 UnityEngine.Object.Destroy(old.gameObject);
             }
+            var size = target.rectTransform.sizeDelta;
+            if (id == "03") {
+                // Cover only the pencil production note below the cat with blank paper from the panel.
+                var note = GameArt.Rect("English caption", target.transform,
+                    new Vector2(0, -.17f * size.y), new Vector2(.40f * size.x, .22f * size.y));
+                var paper = note.gameObject.AddComponent<RawImage>();
+                paper.texture = target.texture;
+                paper.uvRect = new Rect(.3f, .76f, .40f, .22f);
+                paper.raycastTarget = false;
+                return;
+            }
+            if (id == "ExpoLin") {
+                // Turn the first I of DISIGN into an E, keeping the hand-drawn top and bottom strokes.
+                // Positions are in the 1840 x 1035 illustration, measured from the top left.
+                var sign = GameArt.Rect("English caption", target.transform, Vector2.zero, new Vector2(1840, 1035));
+                sign.localScale = Vector3.one * (size.x / 1840f);
+                void Stroke(string name, float x, float y, float width, float height, float angle, Color color) {
+                    var rect = GameArt.Rect(name, sign, new Vector2(x - 920, 517.5f - y), new Vector2(width, height));
+                    rect.localEulerAngles = new Vector3(0, 0, angle);
+                    var line = rect.gameObject.AddComponent<Image>();
+                    line.color = color;
+                    line.raycastTarget = false;
+                }
+                Stroke("Wall", 1327, 326, 21, 87, 0, GameArt.Hex("F5C2A7"));
+                var ink = GameArt.Hex("CFA38D");
+                Stroke("Stem", 1312, 329, 12, 101, 10, ink);
+                Stroke("Middle arm", 1330, 323, 43, 12, 15, ink);
+                return;
+            }
             bool phone = id == "PhoneMessage";
             if (!phone && !id.StartsWith("Diary", StringComparison.Ordinal)) return;
-            var size = target.rectTransform.sizeDelta;
             var center = phone ? new Vector2(535, 118) : new Vector2(180, 70);
             var offset = new Vector2((center.x / 804 - .5f) * size.x, (.5f - center.y / 452) * size.y);
             var layer = GameArt.Rect("English caption", target.transform, offset,

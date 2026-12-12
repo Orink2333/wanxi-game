@@ -88,7 +88,7 @@ namespace Wanxi.Game {
    pageLabel=StudioArt.Label("Studio page heading",overlay,"",new Vector2(0,365),new Vector2(950,50),23);
    hint=StudioArt.Label("Studio interaction hint",overlay,"",new Vector2(0,-355),new Vector2(1150,48),20);hint.gameObject.SetActive(false);
    StudioArt.Label("Studio page count",overlay,"",new Vector2(0,-425),new Vector2(1000,30),15);
-   finish=GameArt.Button("studio-finish",overlay,DemoChapterFlow.UseLegacyValidation?"Finish":"Next · First Meeting",new Vector2(0,-290),new Vector2(230,52),Complete,false,24);finish.GetComponentInChildren<Text>().font=GameArt.ChineseHand;Buttons["finish"]=finish;
+   finish=GameArt.Button("studio-finish",overlay,DemoChapterFlow.UseLegacyValidation?"Finish":"Next · First Meeting",new Vector2(0,-360),new Vector2(230,52),Complete,false,24);finish.GetComponentInChildren<Text>().font=GameArt.ChineseHand;Buttons["finish"]=finish;
    BuildNote();BuildPause();BuildObjectFeedback();BuildPerformance();if(FindObjectOfType<EventSystem>()==null)new GameObject("Studio input",typeof(EventSystem),typeof(StandaloneInputModule));
   }
   void BuildRoom(int index,bool actor){var p=pages[index];StudioArt.Draw("room",p,Vector2.zero,1440,"Studio room background");

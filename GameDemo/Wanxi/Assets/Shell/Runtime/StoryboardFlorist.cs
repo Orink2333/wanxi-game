@@ -33,7 +33,7 @@ namespace Wanxi.Game {
             }
             FloristPicture("flower-bucket",root,new Vector2(0,-50),112,"Painted bucket hides cut ends");
             StoryArt.Image("label-card",root,new Vector2(0,-56),new Vector2(156,43),"Handwritten flower tag");
-            FloristText("Flower name",root,FlowerNames[i],new Vector2(-4,-55),new Vector2(142,40),20);
+            FloristText("Flower name",root,FlowerNames[i],new Vector2(-4,-55),new Vector2(142,40),FlowerIds[i]=="campanula"?17:20);
             var check=SuppliedIcons.Draw(DeskIcon.Check,root,new Vector2(90,-54),24);check.gameObject.SetActive(false);shelfChecks.Add(check);
             var hit=StoryArt.Hit("flower-"+i,root,new Vector2(0,62),new Vector2(260,302));
             var b=hit.gameObject.AddComponent<Button>();b.transition=Selectable.Transition.None;b.onClick.AddListener(()=>SelectFlower(index));Buttons["flower-"+i]=b;
@@ -52,7 +52,7 @@ namespace Wanxi.Game {
     }
     void BuildArrangement(){
         photos[9].GetComponent<RawImage>().enabled=false;
-        StoryArt.Image("packing-mat",frames[9],new Vector2(0,-25),new Vector2(790,585),"Quiet painted wrapping work surface");
+        StoryArt.Image("packing-mat",frames[9],new Vector2(12,-12),new Vector2(728,550),"Quiet painted wrapping work surface");
         FloristText("Packing heading",frames[9],"Wrap Your Bouquet",new Vector2(0,365),new Vector2(700,54),34);
         packingSummary=FloristText("Bouquet instructions",frames[9],"Drag stems to arrange · Press R to rotate",new Vector2(0,318),new Vector2(1000,38),21,FloristQuiet);
         arrangement=NewBouquet(frames[9],new Vector2(0,9),1.03f,false);
@@ -83,7 +83,7 @@ namespace Wanxi.Game {
         SuppliedIcons.Draw(DeskIcon.Reset,rotate.transform.parent,new Vector2(-73,0),32);FloristText("Rotate stem",rotate.transform.parent,"Rotate",new Vector2(24,0),new Vector2(155,44),20);
         var reset=FloristButton("reset-arrangement",frames[9],new Vector2(124,-330),new Vector2(218,60),ResetArrangement,"label-card",out var resetPaper);
         SuppliedIcons.Draw(DeskIcon.Left,reset.transform.parent,new Vector2(-73,0),30);FloristText("Reset arrangement",reset.transform.parent,"Reset",new Vector2(24,0),new Vector2(155,44),20);
-        packingStem=FloristText("Selected stem guidance",frames[9],"",new Vector2(0,-274),new Vector2(630,36),19,FloristQuiet);
+        packingStem=FloristText("Selected stem guidance",frames[9],"",new Vector2(0,-263),new Vector2(630,36),19,FloristQuiet);
         FloristText("Wrapping hint",frames[9],"Choose your flowers and paper, then wrap the bouquet.",new Vector2(0,-396),new Vector2(1050,40),20,FloristQuiet);
     }
     void RefreshPackingChoices(){
