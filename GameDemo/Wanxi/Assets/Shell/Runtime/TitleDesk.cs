@@ -12,41 +12,56 @@ namespace Wanxi.Game {
         [Serializable] class LayoutFile { public int version; public Stage[] stages; }
         [Serializable] class Stage { public Item[] items; }
         [Serializable] class Item { public string id; public float x,y,w,angle; public bool hidden; }
-        const string Key="Wanxi.TitleStage.v1";
         const float Scale=1600f/1840;
         static readonly string OverridePath=Path.Combine(Application.dataPath,"..","TitleDesk.json");
         static readonly string[] Args=Environment.GetCommandLineArgs();
         internal static bool Testing=>Array.Exists(Args,x=>x.StartsWith("-wanxi-title-test="));
         static bool Smoke=>Array.Exists(Args,x=>x=="-wanxi-story-test"||x=="-wanxi-six-test");
+        // A fresh launch opens on the original desk. Story scenes can change it for this session.
+        static int sessionStage = Before;
         internal static int Current {
             get {
                 foreach(var arg in Args)
                     if(arg.StartsWith("-wanxi-title-test=")&&int.TryParse(arg.Substring(18),out var test))
-                        return Mathf.Clamp(test,0,3);
-                return Mathf.Clamp(PlayerPrefs.GetInt(Key,0),0,3);
+                        return Mathf.Clamp(test,0,2);
+                return sessionStage;
             }
         }
-        // The unedited two-person desk keeps the exact original painted composition.
-        internal static bool UseLayers=>!DemoChapterFlow.UseLegacyValidation&&!Smoke&&
-            (Current!=1||File.Exists(OverridePath));
-        public static int StageFor(string id) {
-            switch(id) {
-                case "studio":return 0;
-                case "daily":return 2;
-                case "conflict":case "argument":return 3;
-                default:return 1;
+        // Preserve the original painted home screen until this particular layout is edited.
+        internal static bool UseLayers {
+            get {
+                if(DemoChapterFlow.UseLegacyValidation||Smoke)return false;
+                if(Current!=Before)return true;
+                if(!File.Exists(OverridePath))return false;
+                var saved=ReadLayout(Resources.Load<TitleCatalog>("GameConfig/TitleCatalog")).stages[Before];
+                var original=JsonUtility.FromJson<LayoutFile>(Resources.Load<TextAsset>("GameConfig/TitleDesk").text);
+                return JsonUtility.ToJson(saved)!=JsonUtility.ToJson(original.stages[Before]);
             }
         }
+        // A chapter entry represents its opening state. Chapter six stays solo until the reunion ending.
+        internal const int Before=0, Together=1, Solo=2;
         public static void Visit(string id) {
-            if(DemoChapterFlow.UseLegacyValidation||Smoke||Testing)return;
-            PlayerPrefs.SetInt(Key,StageFor(id));
-            PlayerPrefs.Save();
+            switch(id) {
+                case "daily":case "conflict":case "argument": SetStage(Together);break;
+                case "growth":case "reunion": SetStage(Solo);break;
+                default: SetStage(Before);break;
+            }
+        }
+        internal static void FinishStory()=>SetStage(Before);
+        static void SetStage(int stage) {
+            if(DemoChapterFlow.UseLegacyValidation||Testing)return;
+            sessionStage = stage;
         }
         static LayoutFile ReadLayout(TitleCatalog art) {
             if(File.Exists(OverridePath))try{
                 if(new FileInfo(OverridePath).Length>1024*1024)throw new InvalidDataException();
                 var data=JsonUtility.FromJson<LayoutFile>(File.ReadAllText(OverridePath));
-                if(data==null||data.version!=1||data.stages==null||data.stages.Length!=4)throw new InvalidDataException();
+                if(data==null||data.stages==null)throw new InvalidDataException();
+                if(data.version==1&&data.stages.Length==4){
+                    data.stages=new[]{data.stages[1],data.stages[2],data.stages[0]};
+                    foreach(var stage in data.stages)
+                        if(stage?.items!=null)stage.items=Array.FindAll(stage.items,item=>item!=null&&art.Find(item.id)!=null);
+                }else if(data.version!=2||data.stages.Length!=3)throw new InvalidDataException();
                 foreach(var stage in data.stages){
                     if(stage==null||stage.items==null||stage.items.Length>80)throw new InvalidDataException();
                     foreach(var item in stage.items)
@@ -54,6 +69,12 @@ namespace Wanxi.Game {
                            Mathf.Abs(item.x)<=3400&&Mathf.Abs(item.y)<=3000&&Mathf.Abs(item.angle)<=360))
                             throw new InvalidDataException();
                 }
+                // Upgrade only the previous built-in pose. Keep custom pen placements.
+                for(int i=Before;i<=Together;i++)
+                    foreach(var item in data.stages[i].items)
+                        if(item.id=="stylus"&&item.x==610&&item.y==551&&item.w==334&&item.angle==103){
+                            item.x=689;item.y=509;item.w=278;item.angle=-74;
+                        }
                 return data;
             }catch(Exception ex){Debug.LogWarning("Invalid TitleDesk.json. Loading built-in layouts. "+ex.Message);}
             return JsonUtility.FromJson<LayoutFile>(Resources.Load<TextAsset>("GameConfig/TitleDesk").text);
@@ -89,12 +110,23 @@ namespace Wanxi.Game {
                 bool watch=item.id=="watch";
                 var pos=new Vector2(item.x-920,517.5f-item.y)*Scale;
                 var size=new Vector2(item.w,item.w*(watch?1014f/204:tex.height/(float)tex.width))*Scale;
+                bool pouch=item.id=="makeup";
+                if(pouch){
+                    float factor=item.w/717f;
+                    size=new Vector2(660,265)*(factor*Scale);
+                    pos+=(Vector2)(Quaternion.Euler(0,0,5-item.angle)*new Vector3(-33,-114.5f,0))*(factor*Scale);
+                }
                 var anchor=GameArt.Rect("Title "+item.id,transform,pos,size);
-                anchor.localEulerAngles=Vector3.back*item.angle;
+                anchor.localEulerAngles=Vector3.back*(pouch?item.angle-5:item.angle);
                 groups.Add(anchor.gameObject.AddComponent<CanvasGroup>());
                 var rt=GameArt.Rect("Lift",anchor,Vector2.zero,size);
-                var shadow=GameArt.Rect("Shadow",rt,new Vector2(-5,-8),size).gameObject.AddComponent<RawImage>();
-                var image=GameArt.Rect("Artwork",rt,Vector2.zero,size).gameObject.AddComponent<RawImage>();
+                RawImage Layer(string name,Vector2 offset){
+                    var layer=GameArt.Rect(name,rt,offset,size).gameObject;
+                    if(pouch)return layer.AddComponent<TitlePouch>();
+                    return layer.AddComponent<RawImage>();
+                }
+                var shadow=Layer("Shadow",new Vector2(-5,-8));
+                var image=Layer("Artwork",Vector2.zero);
                 image.texture=shadow.texture=tex;
                 shadow.color=new Color(.28f,.23f,.42f,.16f);
                 shadow.raycastTarget=false;

@@ -22,29 +22,29 @@ namespace Wanxi.Game {
             var sheet = GameArt.Rect("Settings sheet", root, Vector2.zero, new Vector2(940, 650));
             sheet.gameObject.AddComponent<Image>().color = GameArt.Hex("F9F0E5");
             settings.ink = sheet.gameObject.AddComponent<CanvasGroup>();
-            settings.Label(sheet, "设置", new Vector2(0, 252), 38);
-            settings.AddSlider(sheet, "音乐音量", 149, GameSettings.Data.music, value => {
+            settings.Label(sheet, "Settings", new Vector2(0, 252), 38);
+            settings.AddSlider(sheet, "Music", 149, GameSettings.Data.music, value => {
                 GameSettings.Data.music = value;
                 audioChanged?.Invoke();
             });
-            settings.AddSlider(sheet, "音效音量", 77, GameSettings.Data.effects, value => {
+            settings.AddSlider(sheet, "Sound effects", 77, GameSettings.Data.effects, value => {
                 GameSettings.Data.effects = value;
                 audioChanged?.Invoke();
             });
-            settings.AddSlider(sheet, "翻页节奏", 5, GameSettings.Data.textSpeed,
+            settings.AddSlider(sheet, "Page speed", 5, GameSettings.Data.textSpeed,
                 value => GameSettings.Data.textSpeed = value);
 
-            AddToggle("reduce-motion", "减少动态效果", new Vector2(-192, -89),
+            AddToggle("reduce-motion", "Reduce motion", new Vector2(-192, -89),
                 () => GameSettings.Data.reduceMotion, value => GameSettings.Data.reduceMotion = value);
-            AddToggle("fullscreen", "全屏", new Vector2(192, -89),
+            AddToggle("fullscreen", "Full screen", new Vector2(192, -89),
                 () => GameSettings.Data.fullscreen, value => {
                     GameSettings.Data.fullscreen = value;
                     if (!GameSettings.Testing) Screen.fullScreen = value;
                 });
 
-            AddButton("resume", "继续", new Vector2(0, -181), resume);
-            AddButton("restart", "重读本章", new Vector2(-220, -251), restart);
-            AddButton("home", "返回章节", new Vector2(220, -251), leave);
+            AddButton("resume", "Resume", new Vector2(0, -181), resume);
+            AddButton("restart", "Restart chapter", new Vector2(-220, -251), restart);
+            AddButton("home", "Chapters", new Vector2(220, -251), leave);
             root.gameObject.SetActive(false);
             return settings;
 
@@ -57,7 +57,7 @@ namespace Wanxi.Game {
 
             void AddToggle(string id, string label, Vector2 position, Func<bool> get, Action<bool> set) {
                 Text text = null;
-                string Caption() => label + (get() ? " · 开" : " · 关");
+                string Caption() => label + (get() ? " · On" : " · Off");
                 var button = AddButton(id, Caption(), position, () => {
                     set(!get());
                     GameSettings.Save();

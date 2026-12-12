@@ -53,7 +53,7 @@ namespace Wanxi.Flowers.Editor {
             var ink=AssetDatabase.LoadAssetAtPath<InkFile>(path);
             if(ink==null||!ink.isCompiled||ink.hasErrors)throw new Exception("FlowerShop.ink did not compile.");
             var story=new Ink.Runtime.Story(ink.storyJson);int count=0;bool joke=false;
-            while(story.canContinue){string text=story.Continue();count++;joke|=text.Contains("其实我们是情侣");}
+            while(story.canContinue){string text=story.Continue();count++;joke|=text.Contains("We're a couple.");}
             if(!joke||count!=9)throw new Exception("Unexpected Ink sequence: "+count+" joke="+joke);
             var catalog=JsonUtility.FromJson<FlowerCatalog>(Resources.Load<TextAsset>("Flowers/catalog").text);
             foreach(var f in catalog.flowers)if(Resources.Load<Texture2D>("Flowers/"+f.id)==null)throw new Exception("Missing flower: "+f.id);

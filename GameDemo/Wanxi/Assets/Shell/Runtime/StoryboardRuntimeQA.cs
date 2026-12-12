@@ -105,9 +105,9 @@ namespace Wanxi.Game {
         yield return CompletePerformance();Check(LayerAlpha("back-left",2)>.99f&&LayerAlpha("back-right",2)>.99f,"Both original rear-view layers enter the flower shop");yield return Shot("06c-customers-arrive");
         yield return AdvanceTo(3);yield return CompletePerformance();yield return Shot("07-front-pop");
         yield return AdvanceTo(4);Check(!layers.FacingFront&&LayerAlpha("back-left",4)>.99f&&LayerAlpha("back-right",4)>.99f,"Relationship shot starts with both backs already present");
-        yield return ProgressTo(.39f);Check(layers.ClerkRise==1&&FindObjectsOfType<Text>().Any(t=>t.text.Contains("你们是什么关系")&&t.color.a>.9f),"Clerk rises and asks the approved relationship question");yield return Shot("08a-relationship-question");
+        yield return ProgressTo(.39f);Check(layers.ClerkRise==1&&FindObjectsOfType<Text>().Any(t=>t.text.Contains("Are you two together")&&t.color.a>.9f),"Clerk rises and asks the approved relationship question");yield return Shot("08a-relationship-question");
         yield return ProgressTo(.56f);Check(layers.LinFacingFront&&!layers.XiaFacingFront&&Mathf.Abs(layers.LinFlipWidth-layers.XiaFlipWidth)>.15f,"Each protagonist turns around her own pivot with staggered timing");yield return Shot("08b-independent-card-turns");yield return ProgressTo(.75f);Check(layers.FacingFront&&layers.HugAmount==0,"Card flip turns the existing back artwork into the original front artwork");yield return Shot("08c-card-turn-front");
-        yield return CompletePerformance();Check(layers.HugAmount==1&&FindObjectsOfType<Text>().Any(t=>t.text=="夏熙：其实我们是情侣。"&&t.color.a>.9f),"Hugging pose follows the turn with the approved joke");yield return Shot("08d-hugging-answer");
+        yield return CompletePerformance();Check(layers.HugAmount==1&&FindObjectsOfType<Text>().Any(t=>t.text=="Xia Xi: We're a couple."&&t.color.a>.9f),"Hugging pose follows the turn with the approved joke");yield return Shot("08d-hugging-answer");
         yield return AdvanceTo(5);yield return CompletePerformance();yield return Shot("09a-embrace-detail");
         yield return AdvanceTo(6);yield return CompletePerformance();yield return Shot("09b-full-embrace-reaction");
         var pop=layers.Sound.Clip;var popSamples=new float[pop.samples];Check(pop.GetData(popSamples,0)&&popSamples.Any(x=>Mathf.Abs(x)>.03f)&&layers.Sound.CueCount>=12,"Bouncy entrances trigger an audible original soft-pop sound");
@@ -121,7 +121,7 @@ namespace Wanxi.Game {
             Check(a.ShelfMeaningText.Contains(StoryboardChapter.FlowerMeanings[i]),"Shelf hover displays flower meaning "+i);
             if(i==5)yield return Shot("10a-shelf-hover-meaning");
             ExecuteEvents.Execute(a.Buttons["flower-"+i].gameObject,hover,ExecuteEvents.pointerExitHandler);
-            Tap("flower-"+i);yield return null;Check(a.PanelIndex==7&&!a.Moving,"Selecting a flower keeps the page still until the player scrolls "+i);Check(a.ShelfMeaningText.Contains(StoryboardChapter.FlowerMeanings[i])&&a.ShelfMeaningText.Contains("已选"),"Selected flower meaning remains visible after the pointer leaves "+i);Wheel(-1);yield return Ready();yield return CompletePerformance();
+            Tap("flower-"+i);yield return null;Check(a.PanelIndex==7&&!a.Moving,"Selecting a flower keeps the page still until the player scrolls "+i);Check(a.ShelfMeaningText.Contains(StoryboardChapter.FlowerMeanings[i])&&a.ShelfMeaningText.Contains("Selected"),"Selected flower meaning remains visible after the pointer leaves "+i);Wheel(-1);yield return Ready();yield return CompletePerformance();
             string id=StoryboardChapter.FlowerIds[i];
             Check(a.PanelIndex==8&&a.State.mainIndex==i,"Flower can be taken and inspected: "+id);
             Check(a.MeaningText.Contains(StoryboardChapter.FlowerNames[i])&&a.MeaningText.Contains(StoryboardChapter.FlowerMeanings[i]),"Inspection text matches the selected flower "+i);
@@ -163,7 +163,7 @@ namespace Wanxi.Game {
         yield return Until(()=>SceneManager.GetActiveScene().name=="FlowerShop"&&StoryboardChapter.Instance!=null);
         var a=StoryboardChapter.Instance;var intro=a.Intro;
         if(intro!=null&&!intro.Finished){
-            intro.ManualPreview=true;intro.SetPreview(0);Check(!a.Ready&&intro.PenProgress==0&&intro.PaperProgress==0,"Chapter 02 starts with black screen and blocks story input");
+            intro.ManualPreview=true;intro.SetPreview(0);Check(!a.Ready&&intro.PenProgress==0&&intro.PaperProgress==0,"Chapter 03 starts with black screen and blocks story input");
             if(!capturedChapterIntro)yield return Shot("chapter-intro-00-black");
             intro.SetPreview(1.8f);Check(intro.PenProgress>0&&intro.PenProgress<1&&intro.PaperProgress==1&&intro.WritingSound.Envelope>.9f,"Supplied chapter lettering writes with pencil audio timing");
             if(!capturedChapterIntro)yield return Shot("chapter-intro-01-writing");

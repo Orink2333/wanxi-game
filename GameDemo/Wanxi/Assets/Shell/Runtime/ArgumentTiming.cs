@@ -41,14 +41,14 @@ namespace Wanxi.Game {
                 new Vector2(TrackWidth * halfWidth * 2, 21), "855E4E");
             window = windowInk.rectTransform;
             cursor = Paper("Moving marker", track, new Vector2(-TrackWidth * .5f, 0), new Vector2(7, 26), "D5A05B").rectTransform;
-            setHint("游标进入深色框时，点击屏幕任意位置");
+            setHint("Click anywhere when the marker is in the dark zone.");
         }
 
         internal void Press() {
             if (Finished || paused()) return;
             bool careful = IsInWindow;
-            string[] soft = { "……", "我只是想说……", "等等，听我说。" };
-            string[] sharp = { "你根本没听。", "每次都是这样。", "那就算了。" };
+            string[] soft = { "……", "I just meant…", "Wait. Hear me out." };
+            string[] sharp = { "You never listen.", "Every single time.", "Forget it, then." };
             Bubble(lin, true, careful ? soft[lines % soft.Length] : sharp[lines % sharp.Length], !careful);
             lines++;
             sound.Pop(careful ? .36f : .61f);
@@ -82,7 +82,7 @@ namespace Wanxi.Game {
 
             if (responses.Count > 0 && responses.Peek() <= age) {
                 responses.Dequeue();
-                string[] answers = { "……", "我在听。", "你先让我说完。" };
+                string[] answers = { "……", "I'm listening.", "Let me finish." };
                 Bubble(xia, false, answers[replies++ % 3], false);
                 sound.Pop(.30f);
             }
@@ -102,7 +102,7 @@ namespace Wanxi.Game {
             tail.rectTransform.localEulerAngles = new Vector3(0, 0, 45);
             Paper("Paper edge", bubble, Vector2.zero, bubble.sizeDelta, outline);
             Paper("Bubble paper", bubble, Vector2.zero, bubble.sizeDelta - new Vector2(2, 2), fill);
-            var text = GameArt.Text("Message", bubble, message, Vector2.zero, bubble.sizeDelta, 19, GameArt.Hex("604940"));
+            var text = GameArt.Text("Message", bubble, message, Vector2.zero, bubble.sizeDelta, 17, GameArt.Hex("604940"));
             text.font = GameArt.ChineseHand;
             text.raycastTarget = false;
             stack.Enqueue(bubble);

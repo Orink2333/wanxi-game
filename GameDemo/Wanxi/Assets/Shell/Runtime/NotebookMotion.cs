@@ -8,7 +8,7 @@ namespace Wanxi.Game {
             content=controls;paper=texture;
             shadow=GameArt.Rect("Turning cover shadow",transform,new Vector2(10,-8),new Vector2(1180,720)).gameObject.AddComponent<Image>();shadow.raycastTarget=false;
             var rt=GameArt.Rect("Bending notebook cover",transform,new Vector2(6,-2),new Vector2(1160,708));leaf=rt.gameObject.AddComponent<NotebookLeaf>();leaf.raycastTarget=false;
-            coverTitle=GameArt.Text("Notebook cover lettering",transform,"晚熙\n\n随 手 记",new Vector2(0,30),new Vector2(600,230),38,GameArt.Hex("777080"));coverTitle.font=GameArt.ChineseHand;
+            coverTitle=GameArt.Text("Notebook cover lettering",transform,"Dusk & Night\n\nNotes",new Vector2(0,30),new Vector2(600,230),38,GameArt.Hex("777080"));coverTitle.font=GameArt.ChineseHand;
             SetOpenProgress(1);
         }
         public void SetOpenProgress(float value){

@@ -8,7 +8,7 @@ namespace Wanxi.Game {
   public bool NoteAnimating=>noteAnimating;
   public bool WrittenInstructionsVisible=>hint.gameObject.activeInHierarchy;
   public Texture SuppliedTitle=>GameArt.Texture("chapter_1");
-  RectTransform notePaper;Image noteShade;Material chapterInk;bool noteAnimating;
+  RectTransform notePaper;Image noteShade;bool noteAnimating;
   StudioObjectFeedback lampFeedback,noteFeedback,bookFeedback;
   public StudioAttentionCue LampCue {get;private set;}
   public StudioAttentionCue NoteCue {get;private set;}

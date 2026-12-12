@@ -88,18 +88,18 @@ namespace Wanxi.Flowers {
             sceneBackground=GameArt.Picture("Painted flower shop",root,"shop",Vector2.zero,new Vector2(1600,900));
             counterBackground=GameArt.Picture("Painted story corner",root,"counter",Vector2.zero,new Vector2(1600,900));counterBackground.color=new Color(1,1,1,0);
             GameArt.Picture("Chapter header paper",root,"ui-kit",new Vector2(-480,382),new Vector2(560,100),GameArt.Cell(1,0));
-            chapter=Label("chapter",root,"02  /  互相试探",new Vector2(-480,379),new Vector2(470,45),28,Ink,TextAnchor.MiddleLeft,serif);
-            MakeButton("sound",root,"声音 开",new Vector2(555,391),new Vector2(125,45),ToggleSound,17,true);
+            chapter=Label("chapter",root,"02  /  A Little Closer",new Vector2(-480,379),new Vector2(470,45),28,Ink,TextAnchor.MiddleLeft,serif);
+            MakeButton("sound",root,"Sound On",new Vector2(555,391),new Vector2(125,45),ToggleSound,17,true);
             soundLabel=hotspots["sound"].GetComponentInChildren<Text>();
-            MakeButton("pause",root,"暂停",new Vector2(695,391),new Vector2(95,45),()=>SetPaused(!Paused),17,true);
+            MakeButton("pause",root,"Pause",new Vector2(695,391),new Vector2(95,45),()=>SetPaused(!Paused),17,true);
             world=Rect("Flower shop stage",root,Vector2.zero,new Vector2(1440,630));
             shelf=Rect("Shelf",world,new Vector2(-280,0),new Vector2(920,610));shelfFade=shelf.gameObject.AddComponent<CanvasGroup>();
             shelfFlower=new RectTransform[6];shelfPots=new RectTransform[6];for(int i=0;i<6;i++)BuildFlowerShelf(i);
             Rect("right divider",world,Vector2.zero,Vector2.one);Rect("bouquet halo",world,Vector2.zero,Vector2.one);
             var info=Rect("Flower meaning",world,new Vector2(490,242),new Vector2(430,150));flowerHintFade=info.gameObject.AddComponent<CanvasGroup>();
             GameArt.Picture("Flower meaning paper",info,"ui-kit",Vector2.zero,new Vector2(470,170),GameArt.Cell(1,0));
-            flowerName=Label("flower name",info,"慢慢挑一束花",new Vector2(0,35),new Vector2(420,45),28,Ink,TextAnchor.MiddleCenter,serif);
-            meaning=Label("flower meaning",info,"鼠标停在花上，看看花语",new Vector2(0,-7),new Vector2(400,35),18,Accent);
+            flowerName=Label("flower name",info,"Take Your Pick",new Vector2(0,35),new Vector2(420,45),28,Ink,TextAnchor.MiddleCenter,serif);
+            meaning=Label("flower meaning",info,"Hover over a flower to see what it means",new Vector2(0,-7),new Vector2(400,35),18,Accent);
             flowerNote=Label("flower note",info,"",new Vector2(0,-42),new Vector2(410,30),16,Muted);
             bouquet=Rect("Your bouquet",world,new Vector2(490,12),new Vector2(360,350));
             paperLayer=Rect("Wrapping behind",bouquet,Vector2.zero,new Vector2(360,350));
@@ -108,14 +108,14 @@ namespace Wanxi.Flowers {
             foldLeft=Rect("Wrapping motion anchor",bouquet,Vector2.zero,Vector2.one);
             foldRight=GameArt.Picture("Painted front wrapping",bouquet,"wrapper",new Vector2(0,-131),new Vector2(220,144),new Rect(.5f,0,.5f,.6f)).rectTransform;
             GameArt.Picture("Count paper",world,"ui-kit",new Vector2(490,-180),new Vector2(440,50),GameArt.Cell(1,0));
-            count=Label("selected count",world,"还没有选花",new Vector2(490,-180),new Vector2(420,35),16,Ink);
+            count=Label("selected count",world,"No flowers yet",new Vector2(490,-180),new Vector2(420,35),16,Ink);
             selectionPanel=Rect("Selection actions",world,Vector2.zero,new Vector2(1600,700)).gameObject;
-            MakeButton("confirm",selectionPanel.transform,"就选这些  →",new Vector2(490,-285),new Vector2(350,62),Confirm,23,true);
-            MakeButton("clear",selectionPanel.transform,"重新挑选",new Vector2(490,-322),new Vector2(230,28),ClearSelection,15,false);
+            MakeButton("confirm",selectionPanel.transform,"These ones  →",new Vector2(490,-285),new Vector2(350,62),Confirm,23,true);
+            MakeButton("clear",selectionPanel.transform,"Start over",new Vector2(490,-322),new Vector2(230,28),ClearSelection,15,false);
             actors=Rect("Illustrated actors",world,Vector2.zero,new Vector2(800,500));wan=new FlowerPuppet(this,actors,false,new Vector2(-160,-100));xi=new FlowerPuppet(this,actors,true,new Vector2(160,-100));actors.gameObject.SetActive(false);
             wrapPanel=Rect("Ribbon gesture",world,Vector2.zero,new Vector2(800,400)).gameObject;
             GameArt.Picture("Wrapping header",wrapPanel.transform,"ui-kit",new Vector2(0,245),new Vector2(710,94),GameArt.Cell(1,0));
-            Label("ribbon label",wrapPanel.transform,"把这束花，系在一起",new Vector2(0,245),new Vector2(650,50),29,Ink,TextAnchor.MiddleCenter,serif);
+            Label("ribbon label",wrapPanel.transform,"Tie the bouquet",new Vector2(0,245),new Vector2(650,50),29,Ink,TextAnchor.MiddleCenter,serif);
             GameArt.Picture("Ribbon guide",wrapPanel.transform,"ui-kit",new Vector2(0,-135),new Vector2(510,55),GameArt.Cell(2,0));
             GameArt.Picture("Ribbon end flower",wrapPanel.transform,"ui-kit",new Vector2(235,-135),new Vector2(45,45),GameArt.Cell(0,1));
             ribbon=Rect("ribbon fill",wrapPanel.transform,new Vector2(-235,-135),new Vector2(1,20));ribbon.pivot=new Vector2(0,.5f);
@@ -126,10 +126,10 @@ namespace Wanxi.Flowers {
             caption=Label("story text",footer,"",new Vector2(-55,15),new Vector2(1230,54),24,Ink,TextAnchor.MiddleCenter,serif);
             hint=Label("gesture hint",footer,"",new Vector2(0,-29),new Vector2(1240,30),15,Muted);
             phaseLabel=Label("phase",root,"",new Vector2(-650,-420),new Vector2(130,28),12,Muted,TextAnchor.MiddleLeft);
-            nextButton=MakeButton("next",footer,"继续  →",new Vector2(640,15),new Vector2(150,47),Advance,19,true).gameObject;
+            nextButton=MakeButton("next",footer,"Continue  →",new Vector2(640,15),new Vector2(150,47),Advance,19,true).gameObject;
             endActions=Rect("End actions",root,new Vector2(0,-391),new Vector2(1000,80)).gameObject;
-            MakeButton("again",endActions.transform,"再挑一束",new Vector2(-155,-8),new Vector2(250,55),Begin,21,true);
-            MakeButton("endhome",endActions.transform,"回到主页",new Vector2(155,-8),new Vector2(250,55),ShowTitle,21,true);endActions.SetActive(false);
+            MakeButton("again",endActions.transform,"Pick another",new Vector2(-155,-8),new Vector2(250,55),Begin,21,true);
+            MakeButton("endhome",endActions.transform,"Title screen",new Vector2(155,-8),new Vector2(250,55),ShowTitle,21,true);endActions.SetActive(false);
             titlePanel=Rect("Unused chapter cover",root,Vector2.zero,Vector2.one).gameObject;titleFade=titlePanel.AddComponent<CanvasGroup>();titlePanel.SetActive(false);
             BuildPause();if(FindObjectOfType<EventSystem>()==null)new GameObject("Input",typeof(EventSystem),typeof(StandaloneInputModule));
         }
@@ -147,11 +147,11 @@ namespace Wanxi.Flowers {
         void BuildPause() {
             pausePanel=Rect("Pause",root,Vector2.zero,new Vector2(1600,900)).gameObject;
             GameArt.Picture("Painted pause notebook",pausePanel.transform,"settings",Vector2.zero,new Vector2(1600,900));
-            Label("pause title",pausePanel.transform,"花还在这里，慢慢来。",new Vector2(0,220),new Vector2(1000,70),38,Ink,TextAnchor.MiddleCenter,serif);
-            MakeButton("resume",pausePanel.transform,"继续挑花",new Vector2(0,85),new Vector2(370,65),()=>SetPaused(false),26,true);
-            MakeButton("restart",pausePanel.transform,"重新开始这一章",new Vector2(0,-10),new Vector2(370,65),Begin,23,true);
-            MakeButton("home",pausePanel.transform,"回到主页",new Vector2(0,-105),new Vector2(370,65),ShowTitle,23,true);
-            MakeButton("quit",pausePanel.transform,"退出试玩",new Vector2(0,-200),new Vector2(370,65),()=>Application.Quit(),22,true);
+            Label("pause title",pausePanel.transform,"The flowers can wait.",new Vector2(0,220),new Vector2(1000,70),38,Ink,TextAnchor.MiddleCenter,serif);
+            MakeButton("resume",pausePanel.transform,"Keep picking",new Vector2(0,85),new Vector2(370,65),()=>SetPaused(false),26,true);
+            MakeButton("restart",pausePanel.transform,"Restart chapter",new Vector2(0,-10),new Vector2(370,65),Begin,23,true);
+            MakeButton("home",pausePanel.transform,"Title screen",new Vector2(0,-105),new Vector2(370,65),ShowTitle,23,true);
+            MakeButton("quit",pausePanel.transform,"Quit",new Vector2(0,-200),new Vector2(370,65),()=>Application.Quit(),22,true);
             pausePanel.SetActive(false);
         }
 
@@ -168,16 +168,16 @@ namespace Wanxi.Flowers {
             LeanTween.cancelAll(); CancelDrag();
             counterBackground.color=new Color(1,1,1,0);world.Find("Count paper").gameObject.SetActive(true);
             pausePanel.SetActive(false); Selection.Clear(); ClearStems(); RebuildChips();
-            chapter.text="02  /  互相试探";
+            chapter.text="02  /  A Little Closer";
             shelfFade.alpha=1; shelf.anchoredPosition=new Vector2(-280,0); shelf.localScale=Vector3.one;
             world.Find("right divider").gameObject.SetActive(true); world.Find("bouquet halo").gameObject.SetActive(true);
             flowerHintFade.gameObject.SetActive(true); selectionPanel.SetActive(false); wrapPanel.SetActive(false);
             nextButton.SetActive(false); endActions.SetActive(false); actors.gameObject.SetActive(false);
             bouquet.gameObject.SetActive(true); bouquet.anchoredPosition=new Vector2(490,12); bouquet.localScale=Vector3.one; bouquet.localEulerAngles=Vector3.zero;
-            count.gameObject.SetActive(true); count.text="还没有选花"; caption.gameObject.SetActive(true); hint.gameObject.SetActive(true);
+            count.gameObject.SetActive(true); count.text="No flowers yet"; caption.gameObject.SetActive(true); hint.gameObject.SetActive(true);
             wan.root.anchoredPosition=new Vector2(-160,-100); xi.root.anchoredPosition=new Vector2(160,-100);
             wan.Pose(0); xi.Pose(0); wan.Blush(0); xi.Blush(0); ApplyWrap(0); Hovered=-1; SetHover(null);
-            flowerName.text="慢慢挑，花会告诉你。"; meaning.text="鼠标停在花上，看看它的花语"; flowerNote.text="";
+            flowerName.text="Take your time. Let the flowers speak."; meaning.text="Hover to see what each flower means"; flowerNote.text="";
         }
 
         public void Advance() {
@@ -186,13 +186,13 @@ namespace Wanxi.Flowers {
             string line=story.Continue().Trim(), stage="";
             foreach(var tag in story.currentTags) if(tag.StartsWith("stage:")) stage=tag.Substring(6).Trim();
             Stage=stage; Events.Add("stage:"+stage); storyView.Show(caption,line);
-            phaseLabel.text=stage=="pick"?"01 / 挑花":stage=="wrap"?"03 / 包装":stage=="end"?"03 / 完成":"02 / 靠近";
+            phaseLabel.text=stage=="pick"?"01 / Pick":stage=="wrap"?"03 / Wrap":stage=="end"?"03 / Done":"02 / Closer";
             nextButton.SetActive(stage!="pick"&&stage!="wrap"&&stage!="end");
-            hint.text=stage=="pick"?"悬停看花语 · 点击或拖到右边选花 · 选 1–5 枝，重复也可以":stage=="wrap"?"按住左边的丝带圆点，慢慢向右拉到另一端":"点击「继续」或按空格";
+            hint.text=stage=="pick"?"Hover for meanings. Click or drag to pick up to five stems. Repeats are welcome.":stage=="wrap"?"Drag the ribbon from the left dot to the right.":"Click Continue or press Space";
             if(stage=="arrival") {
-                selectionPanel.SetActive(false); nextButton.SetActive(true); phaseLabel.text="00 / 进店";
+                selectionPanel.SetActive(false); nextButton.SetActive(true); phaseLabel.text="00 / Arrive";
             } else if(stage=="pick") {
-                selectionPanel.SetActive(true); TweenPulse(shelf.gameObject); count.text="挑 1–5 枝喜欢的花";
+                selectionPanel.SetActive(true); TweenPulse(shelf.gameObject); count.text="Pick up to five stems";
             } else if(stage=="dialogue") {
                 EnterCounter();
             } else if(stage=="closer") {
@@ -207,10 +207,10 @@ namespace Wanxi.Flowers {
             } else if(stage=="end") {
                 wrapPanel.SetActive(false); actors.gameObject.SetActive(true); endActions.SetActive(true);
                 caption.gameObject.SetActive(false); hint.gameObject.SetActive(false);
-                chapter.text="02  /  带花回家";
+                chapter.text="02  /  Homeward";
                 bouquet.SetAsLastSibling(); bouquet.anchoredPosition=new Vector2(0,-90); bouquet.localScale=Vector3.one*.72f;
                 ShowBow();
-                Label("end message",world,"这一束，是我们一起选的。",new Vector2(0,240),new Vector2(1000,60),34,Ink,TextAnchor.MiddleCenter,serif).gameObject.AddComponent<FlowerEndLabel>();
+                Label("end message",world,"We picked these together.",new Vector2(0,240),new Vector2(1000,60),34,Ink,TextAnchor.MiddleCenter,serif).gameObject.AddComponent<FlowerEndLabel>();
                 LinkedNear();
             }
             Busy=true; LeanTween.delayedCall(gameObject,.55f,()=>Busy=false);
@@ -242,29 +242,29 @@ namespace Wanxi.Flowers {
 
         public void Confirm() {
             if(Stage!="pick"||Busy) return;
-            if(Selection.Count==0) { hint.text="先选一枝喜欢的花吧。"; TweenPulse(count.gameObject); return; }
+            if(Selection.Count==0) { hint.text="Pick a flower first."; TweenPulse(count.gameObject); return; }
             Advance();
         }
         public void ClearSelection() {
             if(Stage!="pick"||Busy) return;
-            Selection.Clear(); ClearStems(); RebuildChips(); count.text="还没有选花"; Events.Add("clear");
+            Selection.Clear(); ClearStems(); RebuildChips(); count.text="No flowers yet"; Events.Add("clear");
         }
         void AddFlower(int index, Vector2 from) {
             if(Stage!="pick"||Busy) return;
-            if(Selection.Count>=5) { hint.text="这一束已经有五枝了。点花名旁的 × 可以换一枝。"; TweenPulse(count.gameObject); return; }
+            if(Selection.Count>=5) { hint.text="Five stems already! Click × to swap one out."; TweenPulse(count.gameObject); return; }
             Selection.Add(index); Events.Add("select:"+Catalog[index].id);
             var stem=FlowerImage("chosen "+Catalog[index].id,stemLayer,index,Vector2.zero,280);
             stem.anchoredPosition=stemLayer.InverseTransformPoint(root.TransformPoint(from));
             bouquetStems.Add(stem); Reflow(true); RebuildChips();
-            count.text="已经挑了 "+Selection.Count+" 枝  /  还可以慢慢换";
+            count.text="Selected: "+Selection.Count+" / 5 stems";
             Busy=true; LeanTween.delayedCall(gameObject,.56f,()=>Busy=false); sound.Paper();
-            hint.text=Selection.Count==1?"这一枝先放在这里。再挑几枝，或直接把它包起来。":"喜欢的花，可以放在同一束里。";
+            hint.text=Selection.Count==1?"Add another flower, or wrap the bouquet now.":"They look lovely together.";
         }
         void RemoveFlower(int slot) {
             if(Stage!="pick"||Busy||slot<0||slot>=Selection.Count) return;
             Events.Add("remove:"+Catalog[Selection[slot]].id); Selection.RemoveAt(slot);
             LeanTween.cancel(bouquetStems[slot].gameObject); Destroy(bouquetStems[slot].gameObject); bouquetStems.RemoveAt(slot);
-            Reflow(false); RebuildChips(); count.text=Selection.Count==0?"还没有选花":"已经挑了 "+Selection.Count+" 枝  /  还可以慢慢换";
+            Reflow(false); RebuildChips(); count.text=Selection.Count==0?"No flowers yet":"Selected: "+Selection.Count+" / 5 stems";
             sound.Paper();
         }
         void Reflow(bool arc) {
@@ -300,12 +300,12 @@ namespace Wanxi.Flowers {
             }
             hover=target; Hovered=(target!=null&&Stage=="pick"&&!Paused)?target.flower:-1;
             if(Hovered>=0) {
-                var f=Catalog[Hovered]; flowerName.text=f.name; meaning.text="花语 · "+f.meaning; flowerNote.text=f.note;
+                var f=Catalog[Hovered]; flowerName.text=f.name; meaning.text="Meaning · "+f.meaning; flowerNote.text=f.note;
                 var rt=shelfFlower[Hovered]; LeanTween.scale(rt,Vector3.one*1.07f,.3f).setEaseOutBack();
                 if(!GameSettings.Data.reduceMotion)LeanTween.rotateZ(rt.gameObject,3,.65f).setEaseInOutSine().setLoopPingPong();
                 sound.Nearness(.25f);
             } else if(Stage=="pick"&&!dragging) {
-                flowerName.text="把喜欢的，放在一起。"; meaning.text="悬停看花语 · 点击或拖动挑花"; flowerNote.text="";
+                flowerName.text="Put your favorites together."; meaning.text="Hover for meanings. Click or drag to pick."; flowerNote.text="";
             }
         }
 
@@ -385,7 +385,7 @@ namespace Wanxi.Flowers {
             CancelDrag(); Paused=value; pausePanel.SetActive(value); Time.timeScale=value?0:1;
             if(value) {SetHover(null); Events.Add("pause");}
         }
-        void ToggleSound() {sound.SetEnabled(!sound.Enabled); soundLabel.text=sound.Enabled?"声音 开":"声音 关";}
+        void ToggleSound() {sound.SetEnabled(!sound.Enabled); soundLabel.text=sound.Enabled?"Sound On":"Sound Off";}
         void Update() {
             if(!Paused) ambientTime+=Time.deltaTime;
             if(!Testing) {

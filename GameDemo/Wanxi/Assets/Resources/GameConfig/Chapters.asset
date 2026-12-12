@@ -14,12 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   chapters:
   - id: studio
-    title: "\u6797\u665A\u72EC\u81EA\u751F\u6D3B"
-    subtitle: "\u6574\u7406\u753B\u5177\uFF0C\u7559\u4E0B\u4ECA\u5929\u7684\u5C0F\u753B\u3002"
+    title: Lin Wan Lives Alone
+    subtitle: Tidy up and make a sketch.
     scene: StudioLife
     playable: 1
   - id: flower
-    title: "\u4E92\u76F8\u8BD5\u63A2  \xB7  \u4E70\u82B1"
-    subtitle: "\u4E00\u8D77\u6311\u82B1\uFF0C\u7ED9\u5BB6\u91CC\u6DFB\u4E00\u70B9\u989C\u8272\u3002"
+    title: Growing Closer
+    subtitle: Pick flowers together to brighten up the apartment.
     scene: FlowerShop
     playable: 1

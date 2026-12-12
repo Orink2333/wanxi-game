@@ -66,7 +66,7 @@ namespace Wanxi.Game {
     Root.localRotation=Quaternion.Euler(0,0,Mathf.Lerp(-9,0,opening));
     return;
    }
-   Flight=Mathf.Clamp01(p);float t=.5f-.5f*Mathf.Cos(Flight*Mathf.PI);Root.anchoredPosition=Vector2.Lerp(HomePosition,FocusPosition,t)+new Vector2(0,Mathf.Sin(t*Mathf.PI)*28);Root.localScale=new Vector3(Mathf.Lerp(.78f,1,t),Mathf.Lerp(.42f,1,t),1);Root.localRotation=Quaternion.identity;Scatter.SetProgress(t);liveWatch.anchoredPosition=liveWatchHome+Scatter.Offset(9);bool landed=Flight>=1;bookOpacity.alpha=landed?1:0;homeGhost.alpha=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(0,.38f,t));DeskBridge.SetPose(Root,t,landed?0:1);}
+   Flight=Mathf.Clamp01(p);float t=.5f-.5f*Mathf.Cos(Flight*Mathf.PI);Root.anchoredPosition=Vector2.Lerp(HomePosition,FocusPosition,t)+new Vector2(0,Mathf.Sin(t*Mathf.PI)*28);Root.localScale=new Vector3(Mathf.Lerp(.78f,1,t),Mathf.Lerp(.42f,1,t),1);Root.localRotation=Quaternion.identity;Scatter.SetProgress(t);if(liveWatch!=null)liveWatch.anchoredPosition=liveWatchHome+Scatter.Offset(9);bool landed=Flight>=1;bookOpacity.alpha=landed?1:0;homeGhost.alpha=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(0,.38f,t));DeskBridge.SetPose(Root,t,landed?0:1);}
   public void SetCover(float degrees){Angle=degrees;coverPair.gameObject.SetActive(degrees<359.9f);coverFront.material=coverBack.material=StudioArt.Cut;coverFront.SetPaper(Texture,parts["cover"].UV,degrees,false);coverBack.SetPaper(Texture,parts["cover"].UV,degrees,true);Order(coverPair,degrees);tabs.alpha=Mathf.SmoothStep(0,1,Mathf.InverseLerp(100,250,degrees));}
   void Order(RectTransform pair,float degrees){if(Mathf.Abs(degrees)>180)pair.SetSiblingIndex(1);else pair.SetSiblingIndex(content.GetSiblingIndex()+1);rings.transform.SetAsLastSibling();}
   public void SetTurn(Texture snapshot,Rect uv,float degrees){Angle=degrees;turnPair.gameObject.SetActive(true);cast.Turn(degrees);Front.SetPaper(snapshot,uv,degrees,false);Back.material=StudioArt.Cut;Back.SetPaper(Texture,parts["paper"].UV,degrees,true);Order(turnPair,degrees);}
@@ -74,7 +74,7 @@ namespace Wanxi.Game {
   public void CaptureMode(bool value){rings.gameObject.SetActive(!value);}
   public void SetOpen(){SetFlight(1);SetCover(360);EndTurn();}
   void Arrange(RectTransform page){
-   Move(page,"settings heading",new Vector2(0,273),new Vector2(440,60),32);Move(page,"settings chinese",new Vector2(0,226),new Vector2(440,35),20);
+   Move(page,"settings heading",new Vector2(0,273),new Vector2(440,60),32);
    Move(page,"settings-back",new Vector2(-155,318),new Vector2(110,42),18);
    var back=GameShell.Instance.Buttons["settings-back"];foreach(var im in back.GetComponentsInChildren<Image>())if(im.transform!=back.transform)im.rectTransform.anchoredPosition=new Vector2(-43,0);
    Move(page,"settings-close",new Vector2(219,318),new Vector2(31,31));
@@ -95,6 +95,8 @@ namespace Wanxi.Game {
   void BuildHomeGhost(){
    var root=GameArt.Rect("Home labels during seamless book flight",transform,Vector2.zero,new Vector2(1600,900));homeGhost=root.gameObject.AddComponent<CanvasGroup>();homeGhost.blocksRaycasts=homeGhost.interactable=false;
    foreach(string key in new[]{"start","settings","quit"})if(GameShell.Instance.Buttons.TryGetValue(key,out var button)){var original=button.GetComponentInChildren<Text>();var text=Instantiate(original,root);text.rectTransform.anchoredPosition=((RectTransform)button.transform).anchoredPosition;text.raycastTarget=false;}
+   // The fixed digits belong to the baked watch in DeskScatter only.
+   if(GameShell.Instance.Layout!=null)return;
    const float scale=1600f/1840f;var digits=GameArt.Rect("Continuous local watch during flight",transform,new Vector2((1184-920)*scale,(517.5f-777)*scale),new Vector2(68,24)*scale);liveWatch=digits;liveWatchHome=digits.anchoredPosition;digits.localEulerAngles=new Vector3(0,0,-20);var patch=digits.gameObject.AddComponent<Image>();patch.color=GameArt.Hex("6A4960");patch.raycastTarget=false;var label=GameArt.Text("Local time",digits,"",Vector2.zero,new Vector2(68,27)*scale,21,GameArt.Hex("F9E0D8"));label.fontStyle=FontStyle.Bold;var clock=digits.gameObject.AddComponent<DeskClock>();clock.label=label;clock.Refresh();
   }
   void OnDestroy(){if(focus!=null)Destroy(focus);if(bookExtract!=null)Destroy(bookExtract);}

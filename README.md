@@ -1,6 +1,6 @@
 # 晚熙 · Dusk & Night
 
-当前交接版包含六章。天台牵手是第三章通往第四章的过场。打开 [标题页工作台说明](Tools/TitleDesk/README.md) 可独立编辑四套桌面。
+当前交接版包含六章。天台牵手是第三章通往第四章的过场。打开 [标题页工作台说明](Tools/TitleDesk/README.md) 可独立编辑三套桌面。
 
 [查看本地试玩说明](GameDemo/README.md) · [查看历史发布校验记录](Maintenance/github-publication.json)
 

@@ -87,7 +87,7 @@ namespace Wanxi.Game {
             var controls=GameArt.Rect("Home controls",page,Vector2.zero,new Vector2(1600,900));var menu=controls.gameObject.AddComponent<CanvasGroup>();
             var start=B("start",controls,"START",new Vector2(-20,-165),new Vector2(360,85),()=>Push("Chapters"),false,32);start.GetComponentInChildren<Text>().font=GameArt.Hand;
             var settings=B("settings",controls,"SETTINGS",new Vector2(-20,-275),new Vector2(360,85),()=>Push("Settings"),false,29);settings.GetComponentInChildren<Text>().font=GameArt.Hand;
-            B("quit",controls,"退出游戏",new Vector2(650,-406),new Vector2(160,35),()=>Application.Quit(),false,17);
+            B("quit",controls,"Quit",new Vector2(650,-406),new Vector2(160,35),()=>Application.Quit(),false,17);
             if (TitleDesk.UseLayers) {
                 Layout=page.gameObject.AddComponent<TitleDesk>();
                 Layout.Build(desk, controls);
@@ -111,25 +111,25 @@ namespace Wanxi.Game {
         }
         void BuildChapters(Transform page) {
             StoryArt.Image("settings-quiet",page,Vector2.zero,new Vector2(1600,900),"Quiet chapter notebook");
-            GameArt.Text("chapter heading",page,"选择章节",new Vector2(0,320),new Vector2(800,65),40);
-            var back=B("chapters-back",page,"返回",new Vector2(-485,312),new Vector2(180,50),Back,false,21);SuppliedIcons.Draw(DeskIcon.Left,back.transform,new Vector2(-61,0),30);
-            B("chapters-settings",page,"设置",new Vector2(480,312),new Vector2(150,50),()=>Push("Settings"),false,21);
+            GameArt.Text("chapter heading",page,"Choose a Chapter",new Vector2(0,320),new Vector2(800,65),40);
+            var back=B("chapters-back",page,"Back",new Vector2(-485,312),new Vector2(180,50),Back,false,21);SuppliedIcons.Draw(DeskIcon.Left,back.transform,new Vector2(-61,0),30);
+            B("chapters-settings",page,"Settings",new Vector2(480,312),new Vector2(150,50),()=>Push("Settings"),false,21);
             foreach (var entry in Chapters.chapters) {
                 if (!entry.playable) continue;
                 if (entry.id == "studio")
-                    BuildChapterCard(page, 1, entry, "林晚独自生活", "StudioLife/01-room-background");
+                    BuildChapterCard(page, 1, entry, "Lin Wan Lives Alone", "StudioLife/01-room-background");
                 else if (entry.id == "flower")
-                    BuildChapterCard(page, 3, entry, "升温 · 买花", "ChapterCovers/flower-chapter");
+                    BuildChapterCard(page, 3, entry, "Growing Closer", "ChapterCovers/flower-chapter");
             }
             foreach (var act in ComicPreview.Acts) {
                 if (ComicPreview.IsValidation || act.Id == "meeting") {
                     BuildChapterCard(page, act.Number, act.Entry, act.Title, act.Cover, act);
                 } else if (act.Id == "daily") {
-                    BuildChapterCard(page, 4, act.Entry, "甜蜜日常", act.Cover, act);
+                    BuildChapterCard(page, 4, act.Entry, "Everyday Joys", act.Cover, act);
                 } else if (act.Id == "conflict") {
-                    BuildChapterCard(page, 5, act.Entry, "矛盾争吵", act.Cover, act);
+                    BuildChapterCard(page, 5, act.Entry, "The Argument", act.Cover, act);
                 } else if (act.Id == "growth") {
-                    BuildChapterCard(page, 6, act.Entry, "独处与重逢", "ComicPreview/ExpoLin", act);
+                    BuildChapterCard(page, 6, act.Entry, "Apart, Then Together", "ComicPreview/ExpoLin", act);
                 }
             }
         }
@@ -143,16 +143,14 @@ namespace Wanxi.Game {
             }, false);
             card.GetComponent<Image>().color = new Color(.99f, .965f, .935f, .94f);
             bool studio = entry.id == "studio";
-            string imageName = entry.id == "flower" ? "Current storyboard chapter cover" : title + " · 封面";
+            string imageName = entry.id == "flower" ? "Current storyboard chapter cover" : title + " · Cover";
             var preview = GameArt.Rect(imageName, card.transform, new Vector2(0, 16), new Vector2(246, 138))
                 .gameObject.AddComponent<RawImage>();
             preview.texture = Resources.Load<Texture2D>(cover);
             preview.raycastTarget = false;
             if (entry.id == "flower") preview.uvRect = new Rect(250f / 1600, 1 - 775f / 900, 1100f / 1600, 625f / 900);
             if (studio) BuildStudioCover(preview.rectTransform);
-            const string numerals = "一二三四五六七八九";
-            string unit = DemoChapterFlow.UseLegacyValidation ? "幕" : "章";
-            var label = GameArt.Text("chapter title", card.transform, $"第{numerals[slot]}{unit}  {title}",
+            var label = GameArt.Text("chapter title", card.transform, $"{number:00}  {title}",
                 new Vector2(0, -68), new Vector2(310, 35), 22);
             label.font = GameArt.ChineseHand;
             label.raycastTarget = false;
@@ -172,28 +170,27 @@ namespace Wanxi.Game {
             var backdrop=page;
             var content=GameArt.Rect("Notebook controls",page,Vector2.zero,new Vector2(1600,900));var ink=content.gameObject.AddComponent<CanvasGroup>();page=content;
             GameArt.Text("settings heading",page,"SETTINGS",new Vector2(0,300),new Vector2(800,65),40,null,TextAnchor.MiddleCenter,true);
-            GameArt.Text("settings chinese",page,"设置",new Vector2(0,245),new Vector2(800,40),21,GameArt.Plum);
-            var back=B("settings-back",page,"返回",new Vector2(-478,300),new Vector2(180,50),()=>{GameSettings.Save();Back();},false,21);SuppliedIcons.Draw(DeskIcon.Left,back.transform,new Vector2(-61,0),30);
+            var back=B("settings-back",page,"Back",new Vector2(-478,300),new Vector2(180,50),()=>{GameSettings.Save();Back();},false,21);SuppliedIcons.Draw(DeskIcon.Left,back.transform,new Vector2(-61,0),30);
             Buttons["settings-close"]=SuppliedIcons.Button("settings-close",DeskIcon.Close,page,new Vector2(525,300),36,()=>{GameSettings.Save();Back();});
             settingsGroups.Clear();settingTabs.Clear();
-            string[] ids={"display","audio","reading"},labels={"画面","音乐","阅读"};
+            string[] ids={"display","audio","reading"},labels={"Display","Audio","Reading"};
             for(int i=0;i<ids.Length;i++){string id=ids[i];var group=GameArt.Rect(id+" settings",page,Vector2.zero,new Vector2(1100,600));settingsGroups[id]=group.gameObject;var tab=B("tab-"+id,page,labels[i],new Vector2(-198+i*218,408),new Vector2(175,44),()=>TurnSettingsCategory(id),false,23);settingTabs[id]=tab.GetComponentInChildren<Text>();}
             var audio=settingsGroups["audio"].transform;var display=settingsGroups["display"].transform;var reading=settingsGroups["reading"].transform;
-            AddSlider(audio,"music","音乐音量",100,GameSettings.Data.music,v=>{GameSettings.Data.music=v;ApplyAudio();});
-            AddSlider(audio,"effects","音效音量",0,GameSettings.Data.effects,v=>{GameSettings.Data.effects=v;ApplyAudio();});
+            AddSlider(audio,"music","Music",100,GameSettings.Data.music,v=>{GameSettings.Data.music=v;ApplyAudio();});
+            AddSlider(audio,"effects","Sound effects",0,GameSettings.Data.effects,v=>{GameSettings.Data.effects=v;ApplyAudio();});
             SuppliedIcons.Draw(DeskIcon.Music,audio,new Vector2(-507,100),30);
-            GameArt.Text("audio hint",audio,"让音乐和花店里的细小声响陪你翻阅。",new Vector2(0,-160),new Vector2(850,50),20,GameArt.Plum);
-            AddSlider(reading,"textSpeed","翻页节奏",100,GameSettings.Data.textSpeed,v=>GameSettings.Data.textSpeed=v);
-            GameArt.Text("reading hint",reading,"滚轮向下继续，向上回看。\n有交互的画面，完成后再翻页。\n编排花束时可拖动花枝，按 R 旋转。",new Vector2(0,-60),new Vector2(900,150),22,GameArt.Plum);
+            GameArt.Text("audio hint",audio,"Set the mood for the flower shop.",new Vector2(0,-160),new Vector2(850,50),20,GameArt.Plum);
+            AddSlider(reading,"textSpeed","Page speed",100,GameSettings.Data.textSpeed,v=>GameSettings.Data.textSpeed=v);
+            GameArt.Text("reading hint",reading,"Scroll down to continue or up to go back.\nFinish each activity before moving on.\nDrag stems to arrange them. Press R to rotate.",new Vector2(0,-60),new Vector2(900,150),22,GameArt.Plum);
             Text fullscreen=null,reduce=null;
-            GameArt.Text("fullscreen label",display,"显示方式",new Vector2(-355,100),new Vector2(230,45),24,null,TextAnchor.MiddleLeft);
+            GameArt.Text("fullscreen label",display,"Display mode",new Vector2(-355,100),new Vector2(230,45),24,null,TextAnchor.MiddleLeft);
             var fb=B("fullscreen",display,"",new Vector2(155,100),new Vector2(360,65),()=>{
-                GameSettings.Data.fullscreen=!GameSettings.Data.fullscreen;if(!GameSettings.Testing&&!TitleDesk.Testing)Screen.fullScreen=GameSettings.Data.fullscreen;fullscreen.text=GameSettings.Data.fullscreen?"全屏模式":"窗口模式";GameSettings.Save();
-            },true,23);fullscreen=fb.GetComponentInChildren<Text>();fullscreen.text=GameSettings.Data.fullscreen?"全屏模式":"窗口模式";
-            GameArt.Text("reduce label",display,"减少动态效果",new Vector2(-355,0),new Vector2(260,45),24,null,TextAnchor.MiddleLeft);
-            var rb=B("reduce-motion",display,"",new Vector2(155,0),new Vector2(360,65),()=>{GameSettings.Data.reduceMotion=!GameSettings.Data.reduceMotion;reduce.text=GameSettings.Data.reduceMotion?"已开启":"已关闭";GameSettings.Save();},true,23);
-            reduce=rb.GetComponentInChildren<Text>();reduce.text=GameSettings.Data.reduceMotion?"已开启":"已关闭";
-            GameArt.Text("settings save notice",page,"滚轮翻阅分镜 · 设置自动保存",new Vector2(0,-330),new Vector2(900,35),17,GameArt.Plum);
+                GameSettings.Data.fullscreen=!GameSettings.Data.fullscreen;if(!GameSettings.Testing&&!TitleDesk.Testing)Screen.fullScreen=GameSettings.Data.fullscreen;fullscreen.text=GameSettings.Data.fullscreen?"Full screen":"Windowed";GameSettings.Save();
+            },true,23);fullscreen=fb.GetComponentInChildren<Text>();fullscreen.text=GameSettings.Data.fullscreen?"Full screen":"Windowed";
+            GameArt.Text("reduce label",display,"Reduce motion",new Vector2(-355,0),new Vector2(260,45),24,null,TextAnchor.MiddleLeft);
+            var rb=B("reduce-motion",display,"",new Vector2(155,0),new Vector2(360,65),()=>{GameSettings.Data.reduceMotion=!GameSettings.Data.reduceMotion;reduce.text=GameSettings.Data.reduceMotion?"On":"Off";GameSettings.Save();},true,23);
+            reduce=rb.GetComponentInChildren<Text>();reduce.text=GameSettings.Data.reduceMotion?"On":"Off";
+            GameArt.Text("settings save notice",page,"Settings save automatically",new Vector2(0,-330),new Vector2(900,35),17,GameArt.Plum);
             ShowSettingsCategory("audio");
             foreach(var text in content.GetComponentsInChildren<Text>(true))text.font=GameArt.ChineseHand;
             settingsMovie=backdrop.gameObject.AddComponent<NotebookMovie>();settingsMovie.Build(ink);

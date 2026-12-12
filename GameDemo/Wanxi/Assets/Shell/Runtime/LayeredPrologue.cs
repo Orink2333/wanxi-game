@@ -57,7 +57,7 @@ namespace Wanxi.Game {
             questionHug=LayeredArt.Image("hug",frames[4],new Vector2(0,-65),470);
             questionBubble=LayeredArt.Image("question",frames[4],new Vector2(-275,285),112);
             questionHeart=LayeredArt.Image("heart",frames[4],new Vector2(335,170),110);
-            questionLine=Line(frames[4],"店员：你们是什么关系呀？");jokeLine=Line(frames[4],"夏熙：其实我们是情侣。");
+            questionLine=Line(frames[4],"Florist: Are you two together?");jokeLine=Line(frames[4],"Xia Xi: We're a couple.");
             detailFrame=LayeredArt.Image("detail-frame",frames[5],new Vector2(0,30),540);
             var closeup=GameArt.Rect("Embrace close-up crop",frames[5],new Vector2(0,30),new Vector2(1120,500));closeup.gameObject.AddComponent<RectMask2D>();
             detail=LayeredArt.Image("detail",closeup,Vector2.zero,500);detailHeart=LayeredArt.Image("heart",frames[5],new Vector2(480,280),95);

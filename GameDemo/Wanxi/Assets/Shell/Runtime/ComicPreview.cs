@@ -60,80 +60,80 @@ namespace Wanxi.Game {
             new Spread(title, new[] { art }, actions: actions, choice: choice);
 
         internal static readonly Act[] Acts = {
-            new Act(2, "meeting", "相遇", "08", new[] {
-                Still("门的两边", "01", "02"),
-                Still("门口的小猫", "03"),
-                Still("两个人", "04", "05"),
-                Do("拆开画材快递", "06", false,
-                    new ActionBeat("拆左侧胶带", "左侧胶带撕开了。"),
-                    new ActionBeat("拆中间胶带", "箱盖松开了一点。"),
-                    new ActionBeat("拆右侧胶带", "三段胶带都拆开了。"),
-                    new ActionBeat("掀开箱盖", "门外传来脚步声。", "07")),
-                Still("门口见面", "07", "08"),
-                Do("误投的画笔", "09", false,
-                    new ActionBeat("接过画笔", "夏熙把误投的画笔递给林晚。", "10"),
-                    new ActionBeat("介绍自己", "我是住在这边的林晚。", "11"),
-                    new ActionBeat("回应握手", "两人在门边握手，画笔也收妥了。", "08"))
+            new Act(2, "meeting", "First Meeting", "08", new[] {
+                Still("On Either Side", "01", "02"),
+                Still("A Cat at the Door", "03"),
+                Still("The Two of Them", "04", "05"),
+                Do("A Parcel of Art Supplies", "06", false,
+                    new ActionBeat("Peel the left strip", "The left strip comes off."),
+                    new ActionBeat("Peel the middle strip", "The lid loosens a little."),
+                    new ActionBeat("Peel the right strip", "All three strips are off."),
+                    new ActionBeat("Lift the lid", "Footsteps approach the door.", "07")),
+                Still("At the Door", "07", "08"),
+                Do("A Brush at the Wrong Door", "09", false,
+                    new ActionBeat("Take the brush", "Xia Xi hands Lin Wan the brush that went to the wrong address.", "10"),
+                    new ActionBeat("Introduce yourself", "I'm Lin Wan. I live here.", "11"),
+                    new ActionBeat("Shake hands", "They shake hands at the door. Lin Wan puts the brush away.", "08"))
             }),
-            new Act(4, "romance", "相恋", "23", new[] {
-                Still("黄昏的天台", "23"),
-                Do("两人的明信片", "24", false,
-                    new ActionBeat("翻看明信片", "明信片上画着一把空椅子。"),
-                    new ActionBeat("回应夏熙", "林晚说，她也想试着开始交往。"),
-                    new ActionBeat("牵住手", "两人确认了彼此的心意。", "25"))
+            new Act(4, "romance", "Falling in Love", "23", new[] {
+                Still("Dusk on the Rooftop", "23"),
+                Do("Their Postcard", "24", false,
+                    new ActionBeat("Turn it over", "There's an empty chair on the postcard."),
+                    new ActionBeat("Answer Xia Xi", "Lin Wan says she'd like to give dating a try, too."),
+                    new ActionBeat("Take her hand", "Now they both know how the other feels.", "25"))
             }),
-            new Act(5, "daily", "甜蜜日常", "13", new[] {
-                Still("一起看鱼", "12", "13"),
-                Film("鱼群游过", "FishMove", "Aquarium", "Fish"),
-                Still("冰箱上的第一张便签", "14", "15"),
-                Do("把共同的日子贴起来", "16", false,
-                    new ActionBeat("贴上便签", "给对方留了一条提醒。", "14"),
-                    new ActionBeat("贴上照片", "冰箱逐渐有了两个人的生活痕迹。", "17")),
-                Do("一起备餐", "18", false,
-                    new ActionBeat("准备点心", "食材准备好了。"),
-                    new ActionBeat("把点心摆上桌", "蛋糕出炉，可以一起吃了。", "19")),
-                Still("试裙", "20", "21"),
-                Film("裙摆", "DressMove", "22"),
-                Still("林晚的回应", "22A")
+            new Act(5, "daily", "Everyday Joys", "13", new[] {
+                Still("Watching the Fish", "12", "13"),
+                Film("A School of Fish", "FishMove", "Aquarium", "Fish"),
+                Still("The First Fridge Note", "14", "15"),
+                Do("A Life in Little Notes", "16", false,
+                    new ActionBeat("Leave a note", "A little reminder for her.", "14"),
+                    new ActionBeat("Add a photo", "Little by little, the fridge tells the story of their life together.", "17")),
+                Do("Cooking Together", "18", false,
+                    new ActionBeat("Prepare a treat", "The ingredients are ready."),
+                    new ActionBeat("Set the table", "The cake is ready to share.", "19")),
+                Still("Trying On a Dress", "20", "21"),
+                Film("The Hem", "DressMove", "22"),
+                Still("Lin Wan's Reply", "22A")
             }),
-            new Act(6, "conflict", "矛盾", "26", new[] {
-                Do("撞在一起的安排", "26", false,
-                    new ActionBeat("查看约好的见面", "两人原本约在傍晚见面。"),
-                    new ActionBeat("查看画稿截稿", "交稿和见面撞在了同一时段。")),
-                Do("发一条改约消息", "26", true,
-                    new ActionBeat("改到今晚交稿后", "林晚发出「等我交完稿再见，好吗？」消息暂时没有回音。"),
-                    new ActionBeat("改到明天傍晚", "林晚发出「明天傍晚还能见吗？」消息暂时没有回音。"))
+            new Act(6, "conflict", "Crossed Wires", "26", new[] {
+                Do("Clashing Plans", "26", false,
+                    new ActionBeat("Check your plans", "They were going to meet this evening."),
+                    new ActionBeat("Check the deadline", "The illustration is due just when they're supposed to meet.")),
+                Do("Ask to reschedule", "26", true,
+                    new ActionBeat("After the deadline", "Lin Wan texts, “Can we meet after I turn in my work?” No reply yet."),
+                    new ActionBeat("Tomorrow evening", "Lin Wan texts, “How about tomorrow evening?” No reply yet."))
             }),
-            new Act(7, "argument", "争吵", "27", new[] {
-                Still("争执", "27"),
-                Do("让谈话停下来", "27", false,
-                    new ActionBeat("先听完", "两人终于把各自着急的事说了出来。"),
-                    new ActionBeat("请求暂停", "她们约定先冷静一段时间。"),
-                    new ActionBeat("收起各自的物件", "房间安静下来，只剩桌上的日记。", "Diary1")),
-                Still("日记", "Diary1", "Diary2", "Diary3", "Diary4", "Diary5")
+            new Act(7, "argument", "The Argument", "27", new[] {
+                Still("At Odds", "27"),
+                Do("A Moment of Silence", "27", false,
+                    new ActionBeat("Hear her out", "At last, they both say what's been weighing on them."),
+                    new ActionBeat("Ask for a break", "They agree to take some time apart."),
+                    new ActionBeat("Put things away", "The room falls quiet. Only the diary is left on the desk.", "Diary1")),
+                Still("Diary", "Diary1", "Diary2", "Diary3", "Diary4", "Diary5")
             }),
-            new Act(8, "growth", "独自成长", "28", new[] {
-                Still("各自的日子", "28", "29"),
-                Film("回到画桌", "DrawMove", "28"),
-                Film("忙碌的办公室", "OfficeMove", "29"),
-                Still("各自的节奏", "30", "31"),
-                Film("一杯咖啡", "CoffeeMove", "30"),
-                Film("汇报", "ReportMove", "31"),
-                Do("准备展览", "32", false,
-                    new ActionBeat("选中百合画", "林晚选出桌上的百合画。"),
-                    new ActionBeat("把画挂上展墙", "百合画有了自己的位置。", "33")),
-                Film("展墙前", "GalleryMove", "32"),
-                Compare("同一朵百合", "32", "33")
+            new Act(8, "growth", "Growing Apart", "28", new[] {
+                Still("Separate Days", "28", "29"),
+                Film("Back at the Desk", "DrawMove", "28"),
+                Film("A Busy Office", "OfficeMove", "29"),
+                Still("Finding a Rhythm", "30", "31"),
+                Film("A Cup of Coffee", "CoffeeMove", "30"),
+                Film("The Presentation", "ReportMove", "31"),
+                Do("Preparing for the Show", "32", false,
+                    new ActionBeat("Choose the lily", "Lin Wan picks up the lily drawing."),
+                    new ActionBeat("Hang the drawing", "The lily has a place of its own.", "33")),
+                Film("At the Gallery", "GalleryMove", "32"),
+                Compare("The Same Lily", "32", "33")
             }),
-            new Act(9, "reunion", "重逢", "33", new[] {
-                Compare("邀约与回应", "33A", "33B"),
-                Compare("林晚的表情", "33C", "33D"),
-                Compare("独处与人群", "33E", "33F"),
-                Do("展墙前重逢", "33", true,
-                    new ActionBeat("继续了解彼此", "她们约好下次再聊，先听听彼此现在的生活。"),
-                    new ActionBeat("先做朋友", "她们从朋友开始，给彼此留一点空间。")),
-                Do("留言册", "Diary1", false,
-                    new ActionBeat("合上留言册", "展览的一天结束了。"))
+            new Act(9, "reunion", "Meeting Again", "33", new[] {
+                Compare("An Invitation", "33A", "33B"),
+                Compare("Lin Wan's Expression", "33C", "33D"),
+                Compare("Alone in a Crowd", "33E", "33F"),
+                Do("Together Again", "33", true,
+                    new ActionBeat("Keep talking", "They agree to meet again and catch up on each other's lives."),
+                    new ActionBeat("Start as friends", "They decide to start as friends and give each other space.")),
+                Do("Guest Book", "Diary1", false,
+                    new ActionBeat("Close the book", "The show is over for the day."))
             })
         };
 
@@ -161,6 +161,7 @@ namespace Wanxi.Game {
         RenderTexture movieTarget;
         ChapterPopSound pop;
         NotebookFoley pageSound;
+        internal ChapterOpening Intro { get; private set; }
         int index = -1;
         float pageChange;
         ChapterSettings chapterSettings;
@@ -201,43 +202,43 @@ namespace Wanxi.Game {
             GameSettings.Load();
             bool rooftop = act.Id == "romance" && !DemoChapterFlow.UseLegacyValidation;
             Pages = rooftop
-                ? new[] { Still("黄昏的天台", "23"), Still("两人的明信片", "24"), Still("牵住手", "25") }
+                ? new[] { Still("Dusk on the Rooftop", "23"), Still("Their Postcard", "24"), Still("Take her hand", "25") }
                 : act.Pages;
             if (act.Id == "meeting" && !DemoChapterFlow.UseLegacyValidation) {
                 Pages = (Spread[])Pages.Clone();
                 int box = Array.FindIndex(Pages, page => page.Art[0] == "06");
                 var meeting = new List<Spread>(Pages);
-                meeting[box] = Still("拆开画材快递", "SealedBox");
-                meeting.Insert(box + 1, Still("林晚打开箱子", "06"));
+                meeting[box] = Still("A Parcel of Art Supplies", "SealedBox");
+                meeting.Insert(box + 1, Still("Lin Wan Opens the Box", "06"));
                 Pages = meeting.ToArray();
-                Pages[Pages.Length - 1] = Still("误投的画笔", "09", "10", "11");
+                Pages[Pages.Length - 1] = Still("A Brush at the Wrong Door", "09", "10", "11");
             }
             if (!DemoChapterFlow.UseLegacyValidation) {
-                var diary = Still("日记", "Diary5", "Diary4", "Diary3", "Diary2", "Diary1");
+                var diary = Still("Diary", "Diary5", "Diary4", "Diary3", "Diary2", "Diary1");
                 if (act.Id == "conflict")
-                    Pages = new[] { Still("未读消息", "26"), Still("争执", "27"), diary };
-                if (act.Id == "argument") Pages = new[] { Still("争执", "27"), diary };
+                    Pages = new[] { Still("Unread Messages", "26"), Still("At Odds", "27"), diary };
+                if (act.Id == "argument") Pages = new[] { Still("At Odds", "27"), diary };
                 if (act.Id == "reunion")
                     Pages = new[] {
                         act.Pages[0], act.Pages[1], act.Pages[2],
-                        Still("游戏展 · 台上", "ExpoLin"),
-                        Still("游戏展 · 人群中", "ExpoXia"),
-                        Still("散场以后", "PhoneSleep"),
-                        Still("新消息", "PhoneMessage")
+                        Still("Game Expo · On Stage", "ExpoLin"),
+                        Still("Game Expo · In the Crowd", "ExpoXia"),
+                        Still("After the Show", "PhoneSleep"),
+                        Still("A New Message", "PhoneMessage")
                     };
             }
             if (DailyFridge) Pages = new[] {
-                Still("贴上第一张便签", "14", "15"),
-                Still("冰箱", "FridgeClean"),
-                Still("一起看鱼", "12", "13"),
-                Film("鱼群游过", "FishMove", "Aquarium", "Fish"),
-                Still("冰箱", "FridgeClean"),
-                Still("一起备料", "18"),
-                Still("蛋糕出炉", "19"),
-                Still("冰箱", "FridgeClean"),
-                Still("试裙", "20", "21"),
-                Film("裙摆", "DressMove", "22"),
-                Still("林晚的回应", "22A")
+                Still("The First Note", "14", "15"),
+                Still("The Fridge", "FridgeClean"),
+                Still("Watching the Fish", "12", "13"),
+                Film("A School of Fish", "FishMove", "Aquarium", "Fish"),
+                Still("The Fridge", "FridgeClean"),
+                Still("Getting Ready", "18"),
+                Still("Fresh from the Oven", "19"),
+                Still("The Fridge", "FridgeClean"),
+                Still("Trying On a Dress", "20", "21"),
+                Film("The Hem", "DressMove", "22"),
+                Still("Lin Wan's Reply", "22A")
             };
             LeanTween.init(2000);
             if (Camera.main != null) Camera.main.backgroundColor = Paper;
@@ -259,14 +260,14 @@ namespace Wanxi.Game {
             panels = GameArt.Rect("Page viewport", page, new Vector2(0, -4), new Vector2(1272, 694));
             panels.gameObject.AddComponent<RectMask2D>();
             title = HandText("Story beat", page, "", new Vector2(0, 383), new Vector2(620, 55), 36);
-            number = HandText("Page number", page, "", new Vector2(0, -388), new Vector2(220, 40), 22);
+            number = HandText("Page number", page, "", new Vector2(0, -388), new Vector2(430, 40), 22);
             actionResult = HandText("Action result", page, "", new Vector2(0, -341), new Vector2(1050, 40), 20);
-            GameArt.Button("comic-home", page, "返回章节", new Vector2(-590, 383), new Vector2(150, 48), Home, false, 22);
-            previous = GameArt.Button("comic-previous", page, "↑ 回看", new Vector2(-558, -388), new Vector2(150, 48), () => Move(-1), false, 22);
-            next = GameArt.Button("comic-next", page, "继续 ↓", new Vector2(558, -388), new Vector2(190, 48), Advance, false, 22);
+            GameArt.Button("comic-home", page, "Chapters", new Vector2(-590, 383), new Vector2(150, 48), Home, false, 22);
+            previous = GameArt.Button("comic-previous", page, "↑ Back", new Vector2(-558, -388), new Vector2(150, 48), () => Move(-1), false, 22);
+            next = GameArt.Button("comic-next", page, "Next ↓", new Vector2(558, -388), new Vector2(190, 48), Advance, false, 22);
             nextLabel = next.GetComponentInChildren<Text>();
-            replay = GameArt.Button("comic-replay", page, "重播", new Vector2(570, 383), new Vector2(120, 48), () => Show(index, 0), false, 22);
-            GameArt.Button("comic-settings", page, "设置", new Vector2(425, 383),
+            replay = GameArt.Button("comic-replay", page, "Replay", new Vector2(570, 383), new Vector2(120, 48), () => Show(index, 0), false, 22);
+            GameArt.Button("comic-settings", page, "Settings", new Vector2(425, 383),
                 new Vector2(110, 48), () => SetPaused(true), false, 22);
             var sound = gameObject.AddComponent<WanxiSound>();
             sound.Initialize(!DemoChapterFlow.UseLegacyValidation);
@@ -289,7 +290,21 @@ namespace Wanxi.Game {
             player.audioOutputMode = VideoAudioOutputMode.None;
             player.renderMode = VideoRenderMode.RenderTexture;
             player.skipOnDrop = true;
-            Show(0, 0);
+            int chapterNumber = 0;
+            if (!DemoChapterFlow.UseLegacyValidation) {
+                switch (act.Id) {
+                    case "meeting": chapterNumber = 2; break;
+                    case "daily": chapterNumber = 4; break;
+                    case "conflict": chapterNumber = 5; break;
+                    case "growth": chapterNumber = 6; break;
+                }
+            }
+            if (chapterNumber == 0) {
+                Show(0, 0);
+            } else {
+                Intro = gameObject.AddComponent<ChapterOpening>();
+                Intro.Build(canvas.transform, chapterNumber, () => Show(0, 0));
+            }
         }
 
         IEnumerator Start() {
@@ -373,6 +388,7 @@ namespace Wanxi.Game {
 
         void Update() {
             if (DemoChapterFlow.UseLegacyValidation) return;
+            if (Intro != null && !Intro.Finished) return;
             if (Input.GetKeyDown(KeyCode.Escape)) { SetPaused(!paused); return; }
             if (paused || ending || index < 0) return;
             if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.RightArrow)) Advance();
@@ -428,13 +444,14 @@ namespace Wanxi.Game {
         }
 
         void ShowEnding() {
+            TitleDesk.FinishStory();
             ending = true;
             StopVideo();
             if (sequence != null) StopCoroutine(sequence);
             chapterInput.gameObject.SetActive(false);
             var sheet = GameArt.Rect("Ending", chapterInput.transform.parent, Vector2.zero, new Vector2(800, 330));
-            HandText("Ending title", sheet, "晚熙", new Vector2(0, 80), new Vector2(660, 120), 55);
-            var button = GameArt.Button("return", sheet, "返回章节", new Vector2(0, -74),
+            HandText("Ending title", sheet, "Dusk & Night", new Vector2(0, 80), new Vector2(660, 120), 55);
+            var button = GameArt.Button("return", sheet, "Chapters", new Vector2(0, -74),
                 new Vector2(240, 62), Home, true, 27);
             button.GetComponentInChildren<Text>().font = GameArt.ChineseHand;
         }
@@ -479,9 +496,9 @@ namespace Wanxi.Game {
             previous.interactable = index > 0;
             next.gameObject.SetActive(!transition && !IsFridge && !IsArgumentTiming);
             nextLabel.text = index == Pages.Length - 1 && (act.Id == "reunion" || DemoChapterFlow.UseLegacyValidation)
-                ? "结束本章" : "继续 ↓";
+                ? "Finish" : "Next ↓";
             if (DailyFridge && index + 1 < Pages.Length && Pages[index + 1].Art[0] == "FridgeClean")
-                nextLabel.text = "回到冰箱";
+                nextLabel.text = "Back to the fridge";
             if (!actionStage.ContainsKey(index)) actionStage[index] = 0;
             next.interactable = CanAdvance;
             actionResult.text = "";
@@ -508,8 +525,8 @@ namespace Wanxi.Game {
                         pop.Pop(.42f);
                         Advance();
                     });
-                if (!tapeOpened) actionResult.text = "按住胶带的一端，沿胶带滑动撕开";
-                else actionResult.text = "胶带已撕开";
+                if (!tapeOpened) actionResult.text = "Hold one end of the tape and slide along it to peel it off.";
+                else actionResult.text = "Tape removed";
             } else if (IsFridge) {
                 var frame = AddPanel("FridgeClean", new Vector2(0, 46), new Vector2(1080, 575), false);
                 frames.Add(frame);
@@ -520,7 +537,7 @@ namespace Wanxi.Game {
                         fridgeReadyToAdvance = true;
                         Advance();
                     });
-                actionResult.text = "按住下方的物件，拖到冰箱上";
+                actionResult.text = "Drag the items below onto the fridge.";
             } else if (spread.Actions != null) {
                 var frame = AddPanel(art[0], new Vector2(0, 39), new Vector2(1040, 535), false);
                 frames.Add(frame);
@@ -587,14 +604,14 @@ namespace Wanxi.Game {
             actionButtons.Add(button);
             if (spread.Art[0] == "06" && action < 3) {
                 var position = new Vector2((action - 1) * 310, action == 1 ? -150 : -70);
-                var tape = GameArt.Button("Box tape", panel.Frame, "撕", position,
+                var tape = GameArt.Button("Box tape", panel.Frame, "Peel", position,
                     new Vector2(70, 57), Apply, true, 22);
                 tape.GetComponentInChildren<Text>().font = GameArt.ChineseHand;
                 actionButtons.Add(tape);
             }
             if (!hanging) return;
-            actionResult.text = "把百合画拖到展墙，或点击挂画按钮。";
-            var mount = GameArt.Button("Gallery wall", strip, "挂到这里", new Vector2(480, 182),
+            actionResult.text = "Drag the lily to the wall or click Hang the drawing.";
+            var mount = GameArt.Button("Gallery wall", strip, "Hang here", new Vector2(480, 182),
                 new Vector2(160, 75), Apply, true, 19);
             mount.GetComponentInChildren<Text>().font = GameArt.ChineseHand;
             actionButtons.Add(mount);
@@ -623,6 +640,40 @@ namespace Wanxi.Game {
             if (texture == null) throw new InvalidOperationException("Missing comic art: " + id);
             target.texture = texture;
             target.rectTransform.sizeDelta = Fit(texture.width, texture.height, bounds);
+            LocalizeArtwork(target, id);
+        }
+
+        // Keep the caption in the illustrated panel's own coordinates as the camera moves.
+        static void LocalizeArtwork(RawImage target, string id) {
+            var old = target.transform.Find("English caption");
+            if (old != null) {
+                old.gameObject.SetActive(false);
+                UnityEngine.Object.Destroy(old.gameObject);
+            }
+            bool phone = id == "PhoneMessage";
+            if (!phone && !id.StartsWith("Diary", StringComparison.Ordinal)) return;
+            var size = target.rectTransform.sizeDelta;
+            var center = phone ? new Vector2(535, 118) : new Vector2(180, 70);
+            var offset = new Vector2((center.x / 804 - .5f) * size.x, (.5f - center.y / 452) * size.y);
+            var layer = GameArt.Rect("English caption", target.transform, offset,
+                phone ? new Vector2(262, 58) : new Vector2(120, 30));
+            layer.localScale = Vector3.one * (size.x / 804);
+            if (phone) {
+                layer.localEulerAngles = new Vector3(0, 0, 24.2f);
+                var paper = layer.gameObject.AddComponent<Image>();
+                paper.color = GameArt.Hex("FFE7DA");
+                paper.raycastTarget = false;
+            } else {
+                // Borrow the adjacent blank portion of the same ruled line.
+                var paper = layer.gameObject.AddComponent<RawImage>();
+                paper.texture = target.texture;
+                paper.uvRect = new Rect(242f / 804, 1 - 85f / 452, 120f / 804, 30f / 452);
+                paper.raycastTarget = false;
+            }
+            var label = HandText("Ink", layer, phone ? "Xia Xi: Amazing!" : "MM / DD",
+                Vector2.zero, layer.sizeDelta, phone ? 26 : 20);
+            if (phone) label.color = GameArt.Hex("B48672");
+            label.raycastTarget = false;
         }
 
         static Vector2 Fit(float width, float height, Vector2 bounds) {

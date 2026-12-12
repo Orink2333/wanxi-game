@@ -12,8 +12,8 @@ namespace Wanxi.Game {
  public sealed partial class StoryboardChapter:MonoBehaviour {
     public static StoryboardChapter Instance {get;private set;}
     public static readonly string[] FlowerIds={"campanula","freesia","orange-rose","red-rose","lisianthus","alstroemeria","ranunculus","red-tulip"};
-    public static readonly string[] FlowerNames={"白色风铃草","小苍兰","橙玫瑰","红玫瑰","洋桔梗","六出花","花毛茛","红郁金香"};
-    public static readonly string[] FlowerMeanings={"感谢 · 温柔的祝福","信任 · 珍惜这份陪伴","心动 · 悄悄靠近","热烈的爱意","感谢相遇 · 真挚的心意","陪伴 · 友谊长久","迷人的吸引 · 怦然心动","爱的告白"};
+    public static readonly string[] FlowerNames={"White Bellflower","Freesia","Orange Rose","Red Rose","Lisianthus","Peruvian Lily","Ranunculus","Red Tulip"};
+    public static readonly string[] FlowerMeanings={"Gratitude · Warm wishes","Trust · Time together","A spark · Growing closer","Passionate love","Grateful we met","Lasting friendship","A flutter of attraction","A declaration of love"};
     public BouquetState State {get;private set;}
     public int PanelIndex {get;private set;}
     public int ShotNumber=>new[]{1,2,3,4,5,6,7,6,7,10,11,11,12}[PanelIndex];
@@ -97,7 +97,7 @@ namespace Wanxi.Game {
         Icon("pause",overlay,3,new Vector2(755,390),()=>SetPaused(true),52);
         for(int i=0;i<frames.Count;i++){var dot=StoryArt.Image("knob-quiet",overlay,new Vector2((i-(frames.Count-1)/2f)*18,-428),new Vector2(8,8));dots.Add(dot);}
         BuildPause(c.transform);
-        Intro=gameObject.AddComponent<ChapterOpening>();Intro.Build(c.transform,()=>{});
+        Intro=gameObject.AddComponent<ChapterOpening>();Intro.Build(c.transform, 3, null, GameSettings.Testing);
         if(FindObjectOfType<EventSystem>()==null)new GameObject("Storyboard Input",typeof(EventSystem),typeof(StandaloneInputModule));
     }
     Button Icon(string key,Transform parent,int cell,Vector2 p,Action action,float size=68){var b=StoryArt.Icon(key,parent,cell,p,action,size);Buttons[key]=b;return b;}
@@ -112,7 +112,7 @@ namespace Wanxi.Game {
     BouquetView NewBouquet(Transform parent,Vector2 p,float scale,bool wrapping){var go=new GameObject("Bouquet renderer");var v=go.AddComponent<BouquetView>();v.Build(parent,p,scale,wrapping);bouquets.Add(v);return v;}
     void Caption(int frame,string line,bool onJoke=false){var p=GameArt.Rect("Story dialogue",frames[frame],new Vector2(0,-350),new Vector2(850,64));var bg=p.gameObject.AddComponent<Image>();bg.color=new Color(1,.97f,.92f,.84f);bg.raycastTarget=false;GameArt.Text("Dialogue",p,line,Vector2.zero,new Vector2(820,54),25);}
     void BuildCheckout(){checkout=NewBouquet(frames[10],new Vector2(40,-110),.8f,true);leaving=NewBouquet(frames[11],new Vector2(-56,-210),.34f,true);var grip=new Vector2(-56,-298);var patchSize=new Vector2(146,86);var hands=StoryArt.Image("leaving-front",frames[11],grip,patchSize,"Matching painted hands in front of chosen bouquet",new Rect(.5f+(grip.x-patchSize.x/2)/1440,.5f+(grip.y-patchSize.y/2)/810,patchSize.x/1440,patchSize.y/810));hands.material=new Material(Shader.Find("Wanxi/HandsForeground"));}
-    void BuildEpilogue(){home=NewBouquet(frames[12],new Vector2(427,-15),.37f,true);finish=GameArt.Button("finish",frames[12],DemoChapterFlow.UseLegacyValidation?"回到主页":"继续",new Vector2(560,-330),new Vector2(250,62),CompleteChapter,true,22);Buttons["finish"]=finish;}
+    void BuildEpilogue(){home=NewBouquet(frames[12],new Vector2(427,-15),.37f,true);finish=GameArt.Button("finish",frames[12],DemoChapterFlow.UseLegacyValidation?"Title screen":"Continue",new Vector2(560,-330),new Vector2(250,62),CompleteChapter,true,22);Buttons["finish"]=finish;}
     void BuildPause(Transform parent) {
         chapterSettings = ChapterSettings.Build(parent, () => SetPaused(false), () => {
             Time.timeScale = 1f;

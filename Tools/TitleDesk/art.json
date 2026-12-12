@@ -33,14 +33,14 @@
     ]
   },
   "pair-photo": {
-    "name": "合照占位",
+    "name": "双人拍立得",
     "w": 258,
     "src": "../../GameDemo/Wanxi/Assets/Resources/HomeObjects/pair-photo.png",
     "crop": [
       0,
       0,
-      151,
-      178
+      750,
+      673
     ]
   },
   "rabbit": {
@@ -68,23 +68,23 @@
   "tablet": {
     "name": "数位板",
     "w": 656,
-    "src": "../../GameDemo/Wanxi/Assets/ArtLibrary/tablet.png",
+    "src": "../../GameDemo/Wanxi/Assets/Resources/HomeObjects/lin-tablet.png",
     "crop": [
       0,
       0,
-      1536,
-      1024
+      1278,
+      837
     ]
   },
   "stylus": {
-    "name": "手写笔",
+    "name": "数位笔",
     "w": 300,
-    "src": "../../GameDemo/Wanxi/Assets/ArtLibrary/stylus.png",
+    "src": "../../GameDemo/Wanxi/Assets/Resources/HomeObjects/lin-stylus.png",
     "crop": [
       0,
       0,
-      1536,
-      1024
+      1060,
+      754
     ]
   },
   "lily-paper": {
@@ -131,17 +131,6 @@
       1014
     ]
   },
-  "makeup": {
-    "name": "收纳包",
-    "w": 720,
-    "src": "../../GameDemo/Wanxi/Assets/ArtLibrary/makeup.png",
-    "crop": [
-      0,
-      0,
-      1536,
-      1024
-    ]
-  },
   "candy": {
     "name": "奶糖",
     "w": 76,
@@ -153,125 +142,15 @@
       1812
     ]
   },
-  "art-bag": {
-    "name": "画具包",
-    "w": 505,
-    "src": "../../GameDemo/Wanxi/Assets/ArtLibrary/art-bag.png",
-    "crop": [
-      0,
-      0,
-      1586,
-      992
-    ]
-  },
-  "bookmark": {
-    "name": "书签",
-    "w": 148,
-    "src": "../../GameDemo/Wanxi/Assets/ArtLibrary/bookmark.png",
-    "crop": [
-      0,
-      0,
-      1362,
-      1155
-    ]
-  },
-  "branch": {
-    "name": "绿叶",
-    "w": 335,
-    "src": "../../GameDemo/Wanxi/Assets/ArtLibrary/branch.png",
-    "crop": [
-      0,
-      0,
-      2003,
-      785
-    ]
-  },
-  "cat-badge": {
-    "name": "猫咪徽章",
-    "w": 162,
-    "src": "../../GameDemo/Wanxi/Assets/ArtLibrary/cat-badge.png",
-    "crop": [
-      0,
-      0,
-      1518,
-      1036
-    ]
-  },
   "cat-mug": {
-    "name": "猫咪杯",
+    "name": "林晚的杯子",
     "w": 235,
-    "src": "../../GameDemo/Wanxi/Assets/ArtLibrary/cat-mug.png",
+    "src": "../../GameDemo/Wanxi/Assets/Resources/HomeObjects/lin-cat-mug.png",
     "crop": [
       0,
       0,
-      1321,
-      1191
-    ]
-  },
-  "charm": {
-    "name": "星星挂件",
-    "w": 155,
-    "src": "../../GameDemo/Wanxi/Assets/ArtLibrary/charm.png",
-    "crop": [
-      0,
-      0,
-      1302,
-      1208
-    ]
-  },
-  "clip-black": {
-    "name": "小黑夹",
-    "w": 135,
-    "src": "../../GameDemo/Wanxi/Assets/ArtLibrary/clip-black.png",
-    "crop": [
-      0,
-      0,
-      1448,
-      1086
-    ]
-  },
-  "clip-paper": {
-    "name": "长尾夹",
-    "w": 142,
-    "src": "../../GameDemo/Wanxi/Assets/ArtLibrary/clip-paper.png",
-    "crop": [
-      0,
-      0,
-      1314,
-      1197
-    ]
-  },
-  "clip-red": {
-    "name": "小粉夹",
-    "w": 132,
-    "src": "../../GameDemo/Wanxi/Assets/ArtLibrary/clip-red.png",
-    "crop": [
-      0,
-      0,
-      1388,
-      1133
-    ]
-  },
-  "coaster": {
-    "name": "杯垫",
-    "w": 247,
-    "src": "../../GameDemo/Wanxi/Assets/ArtLibrary/coaster.png",
-    "crop": [
-      0,
-      0,
-      1828,
-      860
-    ]
-  },
-  "eraser": {
-    "name": "橡皮",
-    "w": 145,
-    "src": "../../GameDemo/Wanxi/Assets/ArtLibrary/eraser.png",
-    "crop": [
-      0,
-      0,
-      1536,
-      1024
+      863,
+      695
     ]
   },
   "floral-note": {
@@ -285,72 +164,6 @@
       820
     ]
   },
-  "ink": {
-    "name": "墨水",
-    "w": 186,
-    "src": "../../GameDemo/Wanxi/Assets/ArtLibrary/ink.png",
-    "crop": [
-      0,
-      0,
-      1319,
-      1192
-    ]
-  },
-  "jacket": {
-    "name": "外套",
-    "w": 550,
-    "src": "../../GameDemo/Wanxi/Assets/ArtLibrary/jacket.png",
-    "crop": [
-      0,
-      0,
-      1672,
-      941
-    ]
-  },
-  "landscape": {
-    "name": "风景相片",
-    "w": 198,
-    "src": "../../GameDemo/Wanxi/Assets/ArtLibrary/landscape.png",
-    "crop": [
-      0,
-      0,
-      1140,
-      1380
-    ]
-  },
-  "note-tape": {
-    "name": "蓝色胶带",
-    "w": 204,
-    "src": "../../GameDemo/Wanxi/Assets/ArtLibrary/note-tape.png",
-    "crop": [
-      0,
-      0,
-      1910,
-      823
-    ]
-  },
-  "pink-cover": {
-    "name": "粉色封皮",
-    "w": 490,
-    "src": "../../GameDemo/Wanxi/Assets/ArtLibrary/pink-cover.png",
-    "crop": [
-      0,
-      0,
-      1536,
-      1024
-    ]
-  },
-  "pink-star": {
-    "name": "粉色星星",
-    "w": 141,
-    "src": "../../GameDemo/Wanxi/Assets/ArtLibrary/pink-star.png",
-    "crop": [
-      0,
-      0,
-      1301,
-      1209
-    ]
-  },
   "ruler": {
     "name": "尺子",
     "w": 470,
@@ -362,39 +175,6 @@
       664
     ]
   },
-  "sky-photo": {
-    "name": "天空相片",
-    "w": 232,
-    "src": "../../GameDemo/Wanxi/Assets/ArtLibrary/sky-photo.png",
-    "crop": [
-      0,
-      0,
-      1296,
-      1213
-    ]
-  },
-  "washi": {
-    "name": "纸胶带",
-    "w": 182,
-    "src": "../../GameDemo/Wanxi/Assets/ArtLibrary/washi.png",
-    "crop": [
-      0,
-      0,
-      1536,
-      1024
-    ]
-  },
-  "yellow-star": {
-    "name": "黄色星星",
-    "w": 142,
-    "src": "../../GameDemo/Wanxi/Assets/ArtLibrary/yellow-star.png",
-    "crop": [
-      0,
-      0,
-      1278,
-      1230
-    ]
-  },
   "logo": {
     "name": "游戏标题",
     "w": 521,
@@ -404,6 +184,17 @@
       309,
       514,
       326
+    ]
+  },
+  "makeup": {
+    "name": "紫色收纳包",
+    "w": 660,
+    "src": "../../GameDemo/Wanxi/Assets/Resources/HomeLayout/desk-layout.png",
+    "crop": [
+      830,
+      0,
+      660,
+      265
     ]
   }
 }

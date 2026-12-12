@@ -57,7 +57,7 @@ section{display:grid;grid-template-rows:52px minmax(0,1fr) auto;background:radia
 #holder{display:flex;align-items:center;justify-content:center;padding:18px 24px;min-height:0;position:relative;overflow:hidden}
 #canvas{width:100%;height:auto;aspect-ratio:16/9;display:block;box-shadow:0 2px 4px #33234912,0 12px 30px #51497816;background:#fce9e2;touch-action:none;user-select:none}
 #holder.drag{box-shadow:inset 0 0 0 3px var(--accent)}
-#stageStrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:14px 20px 16px;background:#fcfbfd;border-top:1px solid var(--line)}
+#stageStrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:14px 20px 16px;background:#fcfbfd;border-top:1px solid var(--line)}
 .stage{padding:4px 4px 6px;border-radius:8px;border-color:var(--line);flex-direction:column;background:white;gap:5px;min-width:0}
 .stage canvas{width:100%;max-height:clamp(50px,10.5vh,112px);object-fit:contain;display:block;border-radius:4px}
 .stage.selected{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);color:var(--accent);background:#f4f1ff}
@@ -148,13 +148,13 @@ dialog p{margin:14px 0;font-size:14px;line-height:1.9}
 <div id="toast" role="status"></div>
 <dialog id="info">
 <div class="row"><h2>使用工作台</h2><div class="spacer"></div><button data-icon="exit" id="close" title="关闭"></button></div>
-<p>下方切换四套桌面。第 2、3、6 章共用一套，第 1、4、5 章分别保存。合照占位取自冰箱上的双人拍立得。</p>
+<p>下方切换三套桌面。表白前用双人桌面，天台牵手后换合照并对调玩偶。第五章结束后只留下小林的物品，第六章结束后恢复开场桌面。合照占位取自冰箱上的双人拍立得。</p>
 <p>拖动物件移动，拖四角缩放，拖圆点旋转。方向键微调，按住 Shift 每次移动 10 像素。滚轮等比缩放，按 P 预览。锁定后可从图层面板解锁。</p>
 <p>浏览器会保留本机草稿。交接时导出全部布局，将 <b>TitleDesk.json</b> 放在 <b>Wanxi.exe</b> 旁，重启游戏。移走该文件即可恢复内置桌面。</p>
 </dialog>
 <script>
 'use strict';
-const art=/*ART*/{"sketchbook":{"name":"线圈本","w":530,"src":"../../GameDemo/Wanxi/Assets/Resources/HomeObjects/sketchbook.png","crop":[0,0,1053,893]},"black-photo":{"name":"林晚拍立得","w":208,"src":"../../GameDemo/Wanxi/Assets/Resources/HomePhotos/black-photo.png","crop":[0,0,563,711]},"red-photo":{"name":"夏熙拍立得","w":208,"src":"../../GameDemo/Wanxi/Assets/Resources/HomePhotos/red-photo.png","crop":[0,0,749,934]},"pair-photo":{"name":"合照占位","w":258,"src":"../../GameDemo/Wanxi/Assets/Resources/HomeObjects/pair-photo.png","crop":[0,0,151,178]},"rabbit":{"name":"兔子玩偶","w":284,"src":"../../GameDemo/Wanxi/Assets/ArtLibrary/rabbit.png","crop":[0,0,498,984]},"fox":{"name":"狐狸玩偶","w":288,"src":"../../GameDemo/Wanxi/Assets/ArtLibrary/fox.png","crop":[0,0,506,773]},"tablet":{"name":"数位板","w":656,"src":"../../GameDemo/Wanxi/Assets/ArtLibrary/tablet.png","crop":[0,0,1536,1024]},"stylus":{"name":"手写笔","w":300,"src":"../../GameDemo/Wanxi/Assets/ArtLibrary/stylus.png","crop":[0,0,1536,1024]},"lily-paper":{"name":"百合画稿","w":445,"src":"../../GameDemo/Wanxi/Assets/Resources/HomeObjects/lily-paper.png","crop":[0,0,881,820]},"headphones":{"name":"粉色耳机","w":495,"src":"../../GameDemo/Wanxi/Assets/ArtLibrary/headphones.png","crop":[0,0,1251,1421]},"camera":{"name":"拍立得相机","w":416,"src":"../../GameDemo/Wanxi/Assets/ArtLibrary/camera.png","crop":[0,0,1080,955]},"watch":{"name":"电子表","w":115,"src":"../../GameDemo/Wanxi/Assets/Resources/HomeObjects/watch-transparent.png","crop":[0,0,204,1014]},"makeup":{"name":"收纳包","w":720,"src":"../../GameDemo/Wanxi/Assets/ArtLibrary/makeup.png","crop":[0,0,1536,1024]},"candy":{"name":"奶糖","w":76,"src":"../../GameDemo/Wanxi/Assets/ArtLibrary/candy.png","crop":[0,0,656,1812]},"art-bag":{"name":"画具包","w":505,"src":"../../GameDemo/Wanxi/Assets/ArtLibrary/art-bag.png","crop":[0,0,1586,992]},"bookmark":{"name":"书签","w":148,"src":"../../GameDemo/Wanxi/Assets/ArtLibrary/bookmark.png","crop":[0,0,1362,1155]},"branch":{"name":"绿叶","w":335,"src":"../../GameDemo/Wanxi/Assets/ArtLibrary/branch.png","crop":[0,0,2003,785]},"cat-badge":{"name":"猫咪徽章","w":162,"src":"../../GameDemo/Wanxi/Assets/ArtLibrary/cat-badge.png","crop":[0,0,1518,1036]},"cat-mug":{"name":"猫咪杯","w":235,"src":"../../GameDemo/Wanxi/Assets/ArtLibrary/cat-mug.png","crop":[0,0,1321,1191]},"charm":{"name":"星星挂件","w":155,"src":"../../GameDemo/Wanxi/Assets/ArtLibrary/charm.png","crop":[0,0,1302,1208]},"clip-black":{"name":"小黑夹","w":135,"src":"../../GameDemo/Wanxi/Assets/ArtLibrary/clip-black.png","crop":[0,0,1448,1086]},"clip-paper":{"name":"长尾夹","w":142,"src":"../../GameDemo/Wanxi/Assets/ArtLibrary/clip-paper.png","crop":[0,0,1314,1197]},"clip-red":{"name":"小粉夹","w":132,"src":"../../GameDemo/Wanxi/Assets/ArtLibrary/clip-red.png","crop":[0,0,1388,1133]},"coaster":{"name":"杯垫","w":247,"src":"../../GameDemo/Wanxi/Assets/ArtLibrary/coaster.png","crop":[0,0,1828,860]},"eraser":{"name":"橡皮","w":145,"src":"../../GameDemo/Wanxi/Assets/ArtLibrary/eraser.png","crop":[0,0,1536,1024]},"floral-note":{"name":"空白画纸","w":362,"src":"../../GameDemo/Wanxi/Assets/ArtLibrary/floral-note.png","crop":[0,0,881,820]},"ink":{"name":"墨水","w":186,"src":"../../GameDemo/Wanxi/Assets/ArtLibrary/ink.png","crop":[0,0,1319,1192]},"jacket":{"name":"外套","w":550,"src":"../../GameDemo/Wanxi/Assets/ArtLibrary/jacket.png","crop":[0,0,1672,941]},"landscape":{"name":"风景相片","w":198,"src":"../../GameDemo/Wanxi/Assets/ArtLibrary/landscape.png","crop":[0,0,1140,1380]},"note-tape":{"name":"蓝色胶带","w":204,"src":"../../GameDemo/Wanxi/Assets/ArtLibrary/note-tape.png","crop":[0,0,1910,823]},"pink-cover":{"name":"粉色封皮","w":490,"src":"../../GameDemo/Wanxi/Assets/ArtLibrary/pink-cover.png","crop":[0,0,1536,1024]},"pink-star":{"name":"粉色星星","w":141,"src":"../../GameDemo/Wanxi/Assets/ArtLibrary/pink-star.png","crop":[0,0,1301,1209]},"ruler":{"name":"尺子","w":470,"src":"../../GameDemo/Wanxi/Assets/ArtLibrary/ruler.png","crop":[0,0,2151,664]},"sky-photo":{"name":"天空相片","w":232,"src":"../../GameDemo/Wanxi/Assets/ArtLibrary/sky-photo.png","crop":[0,0,1296,1213]},"washi":{"name":"纸胶带","w":182,"src":"../../GameDemo/Wanxi/Assets/ArtLibrary/washi.png","crop":[0,0,1536,1024]},"yellow-star":{"name":"黄色星星","w":142,"src":"../../GameDemo/Wanxi/Assets/ArtLibrary/yellow-star.png","crop":[0,0,1278,1230]},"logo":{"name":"游戏标题","w":521,"src":"../../GameDemo/Wanxi/Assets/Resources/GameArt/logo.jpg","crop":[555,309,514,326]}}, initial=/*LAYOUT*/{"version":1,"stages":[{"items":[{"id":"tablet","x":217,"y":625,"w":754,"angle":-2},{"id":"stylus","x":610,"y":551,"w":334,"angle":103},{"id":"sketchbook","x":200,"y":112,"w":552,"angle":0},{"id":"headphones","x":1624,"y":207,"w":539,"angle":8},{"id":"black-photo","x":533,"y":219,"w":278,"angle":1},{"id":"rabbit","x":193,"y":757,"w":337,"angle":0},{"id":"lily-paper","x":465,"y":876,"w":433,"angle":-4},{"id":"ink","x":1380,"y":912,"w":242,"angle":2},{"id":"art-bag","x":1712,"y":809,"w":513,"angle":3},{"id":"eraser","x":1296,"y":183,"w":147,"angle":6},{"id":"ruler","x":1654,"y":561,"w":497,"angle":11}]},{"items":[{"id":"tablet","x":263,"y":558,"w":748,"angle":0},{"id":"stylus","x":610,"y":551,"w":334,"angle":103},{"id":"sketchbook","x":200,"y":112,"w":552,"angle":0},{"id":"makeup","x":1193,"y":18,"w":717,"angle":5},{"id":"headphones","x":1641,"y":226,"w":515,"angle":14},{"id":"candy","x":1280,"y":242,"w":68,"angle":53},{"id":"candy","x":1811,"y":541,"w":66,"angle":-57},{"id":"watch","x":1165,"y":843,"w":128,"angle":20},{"id":"camera","x":1463,"y":805,"w":425,"angle":0},{"id":"rabbit","x":197,"y":723,"w":319,"angle":0},{"id":"fox","x":1752,"y":783,"w":298,"angle":-52},{"id":"lily-paper","x":463,"y":857,"w":448,"angle":0},{"id":"black-photo","x":565,"y":186,"w":260,"angle":0},{"id":"red-photo","x":1391,"y":456,"w":251,"angle":0}]},{"items":[{"id":"tablet","x":263,"y":558,"w":748,"angle":0},{"id":"stylus","x":610,"y":551,"w":334,"angle":103},{"id":"sketchbook","x":200,"y":112,"w":552,"angle":0},{"id":"makeup","x":1193,"y":18,"w":717,"angle":5},{"id":"headphones","x":1641,"y":226,"w":515,"angle":14},{"id":"candy","x":1280,"y":242,"w":68,"angle":53},{"id":"candy","x":1811,"y":541,"w":66,"angle":-57},{"id":"watch","x":1165,"y":843,"w":128,"angle":20},{"id":"camera","x":1463,"y":805,"w":425,"angle":0},{"id":"lily-paper","x":463,"y":857,"w":448,"angle":0},{"id":"fox","x":161,"y":764,"w":307,"angle":-8},{"id":"rabbit","x":1721,"y":802,"w":312,"angle":-51},{"id":"pair-photo","x":1377,"y":423,"w":249,"angle":-9}]},{"items":[{"id":"tablet","x":217,"y":625,"w":754,"angle":-2},{"id":"stylus","x":610,"y":551,"w":334,"angle":103},{"id":"sketchbook","x":200,"y":112,"w":552,"angle":0},{"id":"headphones","x":1624,"y":207,"w":539,"angle":8},{"id":"black-photo","x":533,"y":219,"w":278,"angle":1},{"id":"rabbit","x":193,"y":757,"w":337,"angle":0},{"id":"lily-paper","x":465,"y":876,"w":433,"angle":-4},{"id":"ink","x":1380,"y":912,"w":242,"angle":2},{"id":"art-bag","x":1712,"y":809,"w":513,"angle":3},{"id":"eraser","x":1296,"y":183,"w":147,"angle":6},{"id":"ruler","x":1654,"y":561,"w":497,"angle":11}]}]};
+const art=/*ART*/{"sketchbook":{"name":"线圈本","w":530,"src":"../../GameDemo/Wanxi/Assets/Resources/HomeObjects/sketchbook.png","crop":[0,0,1053,893]},"black-photo":{"name":"林晚拍立得","w":208,"src":"../../GameDemo/Wanxi/Assets/Resources/HomePhotos/black-photo.png","crop":[0,0,563,711]},"red-photo":{"name":"夏熙拍立得","w":208,"src":"../../GameDemo/Wanxi/Assets/Resources/HomePhotos/red-photo.png","crop":[0,0,749,934]},"pair-photo":{"name":"双人拍立得","w":258,"src":"../../GameDemo/Wanxi/Assets/Resources/HomeObjects/pair-photo.png","crop":[0,0,750,673]},"rabbit":{"name":"兔子玩偶","w":284,"src":"../../GameDemo/Wanxi/Assets/ArtLibrary/rabbit.png","crop":[0,0,498,984]},"fox":{"name":"狐狸玩偶","w":288,"src":"../../GameDemo/Wanxi/Assets/ArtLibrary/fox.png","crop":[0,0,506,773]},"tablet":{"name":"数位板","w":656,"src":"../../GameDemo/Wanxi/Assets/Resources/HomeObjects/lin-tablet.png","crop":[0,0,1278,837]},"stylus":{"name":"数位笔","w":300,"src":"../../GameDemo/Wanxi/Assets/Resources/HomeObjects/lin-stylus.png","crop":[0,0,1060,754]},"lily-paper":{"name":"百合画稿","w":445,"src":"../../GameDemo/Wanxi/Assets/Resources/HomeObjects/lily-paper.png","crop":[0,0,881,820]},"headphones":{"name":"粉色耳机","w":495,"src":"../../GameDemo/Wanxi/Assets/ArtLibrary/headphones.png","crop":[0,0,1251,1421]},"camera":{"name":"拍立得相机","w":416,"src":"../../GameDemo/Wanxi/Assets/ArtLibrary/camera.png","crop":[0,0,1080,955]},"watch":{"name":"电子表","w":115,"src":"../../GameDemo/Wanxi/Assets/Resources/HomeObjects/watch-transparent.png","crop":[0,0,204,1014]},"candy":{"name":"奶糖","w":76,"src":"../../GameDemo/Wanxi/Assets/ArtLibrary/candy.png","crop":[0,0,656,1812]},"cat-mug":{"name":"林晚的杯子","w":235,"src":"../../GameDemo/Wanxi/Assets/Resources/HomeObjects/lin-cat-mug.png","crop":[0,0,863,695]},"floral-note":{"name":"空白画纸","w":362,"src":"../../GameDemo/Wanxi/Assets/ArtLibrary/floral-note.png","crop":[0,0,881,820]},"ruler":{"name":"尺子","w":470,"src":"../../GameDemo/Wanxi/Assets/ArtLibrary/ruler.png","crop":[0,0,2151,664]},"logo":{"name":"游戏标题","w":521,"src":"../../GameDemo/Wanxi/Assets/Resources/GameArt/logo.jpg","crop":[555,309,514,326]},"makeup":{"name":"紫色收纳包","w":660,"src":"../../GameDemo/Wanxi/Assets/Resources/HomeLayout/desk-layout.png","crop":[830,0,660,265]}}, initial=/*LAYOUT*/{"version":2,"stages":[{"items":[{"id":"tablet","x":263,"y":558,"w":748,"angle":0},{"id":"stylus","x":689,"y":509,"w":278,"angle":-74},{"id":"sketchbook","x":200,"y":112,"w":552,"angle":0},{"id":"makeup","x":1193,"y":18,"w":717,"angle":5},{"id":"headphones","x":1641,"y":226,"w":515,"angle":14},{"id":"candy","x":1280,"y":242,"w":68,"angle":53},{"id":"candy","x":1811,"y":541,"w":66,"angle":-57},{"id":"watch","x":1165,"y":843,"w":128,"angle":20},{"id":"camera","x":1463,"y":805,"w":425,"angle":0},{"id":"rabbit","x":197,"y":723,"w":319,"angle":0},{"id":"fox","x":1752,"y":783,"w":298,"angle":-52},{"id":"lily-paper","x":463,"y":857,"w":448,"angle":0},{"id":"black-photo","x":565,"y":186,"w":260,"angle":0},{"id":"red-photo","x":1391,"y":456,"w":251,"angle":0}]},{"items":[{"id":"tablet","x":263,"y":558,"w":748,"angle":0},{"id":"stylus","x":689,"y":509,"w":278,"angle":-74},{"id":"sketchbook","x":200,"y":112,"w":552,"angle":0},{"id":"makeup","x":1193,"y":18,"w":717,"angle":5},{"id":"headphones","x":1641,"y":226,"w":515,"angle":14},{"id":"candy","x":1280,"y":242,"w":68,"angle":53},{"id":"camera","x":1438,"y":867.4,"w":425,"angle":0},{"id":"candy","x":1811,"y":541,"w":66,"angle":-57},{"id":"watch","x":1165,"y":843,"w":128,"angle":20},{"id":"lily-paper","x":463,"y":857,"w":448,"angle":0},{"id":"fox","x":161,"y":764,"w":307,"angle":-8},{"id":"rabbit","x":1663.9,"y":723.6,"w":312,"angle":-12.8},{"id":"pair-photo","x":567.8,"y":193.8,"w":249,"angle":0}]},{"items":[{"id":"tablet","x":1443.8,"y":795.5,"w":754,"angle":-2},{"id":"stylus","x":1744,"y":602.7,"w":284.6,"angle":103},{"id":"sketchbook","x":200,"y":112,"w":552,"angle":0},{"id":"black-photo","x":533,"y":286.8,"w":278,"angle":1},{"id":"rabbit","x":186.6,"y":697.1,"w":337,"angle":0},{"id":"lily-paper","x":445.4,"y":802.8,"w":433,"angle":-4}]}]};
 
 const $=s=>document.getElementById(s);
 const paths={
@@ -173,17 +173,33 @@ const paths={
 };
 const icon=id=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[id]+'"/></svg>';
 document.querySelectorAll('[data-icon]').forEach(b=>{b.insertAdjacentHTML('afterbegin',icon(b.dataset.icon));if(b.title)b.setAttribute('aria-label',b.title)});
-const titles=['林晚独自生活','相遇 · 升温 · 重逢','甜蜜日常','矛盾争吵'];
-const chapters=['第 1 章','第 2、3、6 章','第 4 章','第 5 章'];
-const cv=$('canvas'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height,key="wanxi.title.layout.1";
+const titles=['表白前','相恋后','小林独处'];
+const chapters=['第 1–3 章及通关后','第 4、5 章','第 6 章'];
+const cv=$('canvas'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height,key="wanxi.title.layout.2";
 const imgs={},hits={},trayThumbs={},minis=[],hist=[],future=[];
 const copy=o=>JSON.parse(JSON.stringify(o)), clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rad=a=>a*Math.PI/180;
 let data=copy(initial),stage=0,selected=-1,drag=null,guide=false,preview=false,timer,paintFrame,miniTimer,photoError=false;
 const items=()=>data.stages[stage].items, item=()=>items()[selected],editable=()=>item()&&!item().locked;
 const height=o=>o.w*art[o.id].crop[3]/art[o.id].crop[2];
+const pouchRings=[[[78, 0], [646, 0], [623, 102], [617, 124], [608, 141], [594, 151], [579, 158], [385, 202], [246, 231], [217, 236], [192, 232], [171, 221], [150, 196], [131, 166], [116, 137], [100, 103], [95, 84], [93, 53]], [[87, 13], [107, 19], [100, 38], [74, 77], [50, 106], [34, 125], [27, 126], [14, 116], [10, 107], [13, 95]]];
+function display(o){
+ if(o.id!=='makeup')return o;
+ const k=o.w/717,a=rad(o.angle-5);
+ return {...o,x:o.x-k*(33*Math.cos(a)+114.5*Math.sin(a)),y:o.y+k*(114.5*Math.cos(a)-33*Math.sin(a)),w:660*k,angle:o.angle-5}
+}
+function paintedDesk(idx){
+ if(idx!==0||!imgs.makeup?.naturalWidth)return false;
+ const orig=initial.stages[0].items,now=data.stages[0].items;
+ return now.length===orig.length&&now.every((o,i)=>!o.hidden&&['id','x','y','w','angle'].every(k=>o[k]===orig[i][k]))
+}
+function paintPouch(c,im,w,h){
+ c.save();c.translate(-w/2,-h/2);c.scale(w/660,h/265);c.beginPath();
+ for(const points of pouchRings){points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath()}
+ c.clip();c.drawImage(im,...art.makeup.crop,0,0,660,265);c.restore()
+}
 const clampItem=o=>{for(const k of ['x','y','w','angle'])o[k]=clamp(Math.round(o[k]*10)/10,+$(k).min,+$(k).max)};
 function check(d){
- if(!d||d.version!==1||d.stages?.length!==4)throw Error();
+ if(!d||d.version!==2||!Array.isArray(d.stages)||d.stages.length!==3)throw Error();
  for(const s of d.stages){
   if(!Array.isArray(s.items)||s.items.length>80)throw Error();
   for(const o of s.items){
@@ -193,7 +209,35 @@ function check(d){
  }
  return d;
 }
-try{const saved=JSON.parse(localStorage.getItem(key));if(saved)data=check(saved)}catch{}
+// Migrate only the retired assets. Retain the user's layer order and transforms.
+const retired=new Set(["art-bag", "bookmark", "branch", "cat-badge", "charm", "clip-black", "clip-paper", "clip-red", "coaster", "eraser", "ink", "jacket", "landscape", "note-tape", "pink-cover", "pink-star", "sky-photo", "washi", "yellow-star"]);
+function migrate(doc){
+ let skipped=0;
+ if(doc?.version===1&&Array.isArray(doc.stages)&&doc.stages.length===4){
+  doc={version:2,stages:[doc.stages[1],doc.stages[2],doc.stages[0]]}
+ }
+ if(doc?.version===2&&Array.isArray(doc.stages))for(const stage of doc.stages){
+  if(Array.isArray(stage?.items))stage.items=stage.items.filter(o=>{
+   if(!retired.has(o?.id))return true;
+   skipped++;return false
+  })
+ }
+ check(doc);
+ for(const stage of doc.stages.slice(0,2)){
+  for(const o of stage.items){
+   if(o.id==='stylus'&&o.x===610&&o.y===551&&o.w===334&&o.angle===103)
+    Object.assign(o,{x:689,y:509,w:278,angle:-74})
+  }
+ }
+ return {doc,skipped}
+}
+try{
+ const saved=JSON.parse(localStorage.getItem(key));
+ if(saved){
+  const m=migrate(saved);data=m.doc;
+  if(m.skipped)notify('已保留原布局，跳过已下架的物件')
+ }
+}catch{}
 function notify(s){clearTimeout(timer);$('toast').textContent=s;$('toast').className='show';timer=setTimeout(()=>$('toast').className='',3200)}
 function persist(){
  try{localStorage.setItem(key,JSON.stringify(data));$('saved').innerHTML=icon('ok')+'已保存到本机'}
@@ -214,12 +258,20 @@ $('redo').onclick=()=>historyStep(future,hist);
 function scene(c,idx,scale){
  c.save();c.scale(scale,scale);c.fillStyle='#fce9e2';c.fillRect(0,0,W,H);
  c.imageSmoothingQuality='high';
- for(const o of data.stages[idx].items){
+ const painted=paintedDesk(idx);
+ if(painted){
+  c.drawImage(imgs.makeup,0,0,W,H);
+  c.save();c.translate(1184,777);c.rotate(rad(20));c.fillStyle='#6a4960';c.fillRect(-34,-12,68,24);
+  c.fillStyle='#f9e0d8';c.font='bold 21px Arial';c.textAlign='center';c.textBaseline='middle';
+  c.fillText(new Date().toTimeString().slice(0,5),0,0);c.restore()
+ }
+ if(!painted)for(const raw of data.stages[idx].items){
+  const o=display(raw);
   const im=imgs[o.id];if(o.hidden||!im?.naturalWidth)continue;
   const w=o.w,h=height(o);
   c.save();c.translate(o.x,o.y);c.rotate(rad(o.angle));
   c.shadowColor='#48346337';c.shadowOffsetX=-5*scale;c.shadowOffsetY=8*scale;
-  c.drawImage(im,...art[o.id].crop,-w/2,-h/2,w,h);
+  if(o.id==='makeup')paintPouch(c,im,w,h);else c.drawImage(im,...art[o.id].crop,-w/2,-h/2,w,h);
   c.shadowColor='transparent';
   if(o.id==='watch'){
    c.translate(-.042*w,-.49*w);
@@ -229,20 +281,30 @@ function scene(c,idx,scale){
   }
   c.restore();
  }
- if(imgs.logo?.naturalWidth){
-  c.save();c.globalCompositeOperation='multiply';c.drawImage(imgs.logo,...art.logo.crop,637,292,521,330);c.restore()
+ if(!painted&&imgs.logo?.naturalWidth){
+  c.save();c.beginPath();c.rect(637,292,521,330);c.rect(637,423,146,150);
+  c.clip('evenodd');c.globalCompositeOperation='multiply';c.drawImage(imgs.logo,...art.logo.crop,637,292,521,330);c.restore()
+  if(imgs.makeup?.naturalWidth){
+   // Keep the original mascot in front of the pen.
+   c.save();c.beginPath();
+   c.moveTo(643,481);c.quadraticCurveTo(629,396,681,453);
+   c.lineTo(682,425);c.quadraticCurveTo(685,388,724,451);
+   c.lineTo(737,482);c.lineTo(750,481);c.quadraticCurveTo(739,527,669,536);
+   c.quadraticCurveTo(631,541,643,481);c.clip();
+   c.drawImage(imgs.makeup,0,0,W,H);c.restore()
+  }
  }
  c.fillStyle='#555b64';c.textAlign='center';c.textBaseline='middle';
  c.font='italic 37px "Segoe Print", cursive';c.fillText('START',897,707);
  c.font='italic 33px "Segoe Print", cursive';c.fillText('SETTINGS',897,834);
- c.font='19px "Microsoft YaHei"';c.fillText('退出游戏',1667,984);c.restore();
+ c.font='19px "Microsoft YaHei"';c.fillText('Quit',1667,984);c.restore();
 }
 const factor=()=>W/cv.getBoundingClientRect().width;
 function repaint(){
  paintFrame=0;
  scene(ctx,stage,1);
  if(preview)return;
- const u=factor(),o=item();
+ const u=factor(),o=item()&&display(item());
  ctx.save();ctx.strokeStyle='#7165b4';ctx.lineWidth=1.3*u;
  if(guide){
   ctx.save();ctx.setLineDash([5*u,5*u]);ctx.globalAlpha=.65;ctx.beginPath();
@@ -339,14 +401,14 @@ function local(o,p){
  return {x:x*Math.cos(a)-y*Math.sin(a),y:x*Math.sin(a)+y*Math.cos(a)}
 }
 function pick(p){
- const u=factor(),o=item();
+ const u=factor(),o=item()&&display(item());
  if(editable()&&!o.hidden){
   const q=local(o,p);
   if(Math.hypot(q.x,q.y+height(o)/2+24*u)<11*u)return [selected,'turn'];
   if(Math.abs(Math.abs(q.x)-o.w/2)<10*u&&Math.abs(Math.abs(q.y)-height(o)/2)<10*u)return [selected,'scale']
  }
  for(let i=items().length-1;i>=0;i--){
-  const o=items()[i];if(o.hidden||o.locked)continue;
+  const o=display(items()[i]);if(o.hidden||o.locked)continue;
   const q=local(o,p),x=q.x/o.w+.5,y=q.y/height(o)+.5;
   if(x<0||x>=1||y<0||y>=1)continue;
   const h=hits[o.id];
@@ -410,9 +472,9 @@ $('file').onchange=async e=>{
  const f=e.target.files[0];e.target.value='';if(!f)return;
  try{
   if(f.size>1048576)throw Error();
-  const doc=check(JSON.parse(await f.text()));
-  const clean={version:1,stages:doc.stages.map(s=>({items:s.items.map(({id,x,y,w,angle,hidden,locked})=>({id,x,y,w,angle,hidden,locked}))}))};
-  change(()=>{data=clean;selected=-1});notify('已载入四套布局，可撤销')
+  const {doc,skipped}=migrate(JSON.parse(await f.text()));
+  const clean={version:2,stages:doc.stages.map(s=>({items:s.items.map(({id,x,y,w,angle,hidden,locked})=>({id,x,y,w,angle,hidden,locked}))}))};
+  change(()=>{data=clean;selected=-1});notify(skipped?'已载入布局，跳过已下架的物件':'已载入三套布局，可撤销')
  }catch{notify('布局无效，当前草稿已保留')}
 };
 $('save').onclick=()=>{
@@ -438,7 +500,7 @@ for(const [id,a] of Object.entries(art)){
  im.onload=()=>{
   const map=document.createElement('canvas'),r=a.crop[2]/a.crop[3];
   map.width=Math.max(1,Math.round(256*Math.min(r,1)));map.height=Math.max(1,Math.round(256*Math.min(1/r,1)));
-  const c=map.getContext('2d');c.drawImage(im,...a.crop,0,0,map.width,map.height);
+  const c=map.getContext('2d');if(id==='makeup')paintPouch(c,im,map.width,map.height);else c.drawImage(im,...a.crop,0,0,map.width,map.height);
   try{
    hits[id]=c.getImageData(0,0,map.width,map.height);trayThumbs[id]=map.toDataURL();
    const thumb=document.querySelector('#tray [data-id="'+id+'"] img');if(thumb)thumb.src=trayThumbs[id]

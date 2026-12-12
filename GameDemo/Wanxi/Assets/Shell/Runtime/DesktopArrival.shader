@@ -24,7 +24,14 @@ Shader "Wanxi/DesktopArrival" {
     float arrival=smoothstep(timing.r,timing.r+timing.g,_TimeIn);
     float blue=timing.a*smoothstep(.015,.065,c.b-c.r)*smoothstep(.025,.08,c.g-c.r)*(1-smoothstep(.45,.8,c.r));
     float pen=smoothstep(timing.b-.004,timing.b+.004,_PenProgress)*step(.001,_PenProgress);
-    if (_TitleOnly>.5) return fixed4(c.rgb,blue*pen)*i.color;
+    if (_TitleOnly>.5) {
+        // The cream mascot fills must cover the stylus, just like the original painting.
+        float2 mark=float2(i.uv.x,1-i.uv.y)*float2(1840,1035);
+        float mascot=(mark.x>633 && mark.x<757 && mark.y>405 && mark.y<546) ||
+                      (mark.x>1018 && mark.x<1146 && mark.y>282 && mark.y<425);
+        float fill=mascot*(1-smoothstep(.015,.065,distance(c.rgb,float3(.953,.949,.871))));
+        return fixed4(c.rgb,max(blue*pen,fill*step(.99,_PenProgress)))*i.color;
+    }
     float2 p=float2(i.uv.x*1840,(1-i.uv.y)*1035);
     if (_Lifted.x > 0) {
         float edge=min(520-p.y*.26-p.x,366+p.x*.017-p.y);

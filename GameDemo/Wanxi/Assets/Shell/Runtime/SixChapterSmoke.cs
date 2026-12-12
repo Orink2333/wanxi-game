@@ -42,6 +42,8 @@ namespace Wanxi.Game {
             yield return PlayComics("daily", "conflict", "growth", "reunion");
             if (!passed) yield break;
             if (!Require(GameObject.Find("Ending") != null, "Finale did not show ending")) yield break;
+            if(!Require(TitleDesk.Current==TitleDesk.Before,"Opening desk missing after ending"))yield break;
+            Debug.Log("WANXI_TITLE_FLOW_PASS");
             Debug.Log("WANXI_SIX_CHAPTERS_PASS");
             Debug.Log($"WANXI_SIX_SMOKE_PASS {Screen.width}x{Screen.height}");
             Application.Quit(0);
@@ -128,6 +130,9 @@ namespace Wanxi.Game {
             string[] finale = { "ExpoLin","ExpoXia","PhoneSleep","PhoneMessage" };
             foreach (var id in ids) {
                 yield return WaitForComic(id);
+                int expectedDesk = id=="daily" || id=="conflict" ? TitleDesk.Together :
+                    id=="growth" || id=="reunion" ? TitleDesk.Solo : TitleDesk.Before;
+                if(!Require(TitleDesk.Current==expectedDesk,"Wrong title desk during "+id))yield break;
                 var comic = FindObjectOfType<ComicPreview>();
                 while (comic != null && comic.isActiveAndEnabled && GameObject.Find("Ending") == null) {
                     if (comic.CurrentArt=="26") {
@@ -158,7 +163,7 @@ namespace Wanxi.Game {
                         while (timing.IsInWindow) yield return null;
                         var point=RectTransformUtility.WorldToScreenPoint(null,GameObject.Find("Careful reply window").transform.position);
                         if(!Require(ClickPaperAt(point),"Track blocked input"))yield break;
-                        if(!Require(FindObjectsOfType<Text>().Any(t=>t.text=="每次都是这样。"),"Pointer location overrode a miss"))yield break;
+                        if(!Require(FindObjectsOfType<Text>().Any(t=>t.text=="Every single time."),"Pointer location overrode a miss"))yield break;
                         Debug.Log("WANXI_ANYWHERE_CLICK_PASS");
                         float changeBy = Time.realtimeSinceStartup + 15;
                         while (comic.CurrentArt=="27" && Time.realtimeSinceStartup < changeBy) yield return null;
@@ -191,7 +196,7 @@ namespace Wanxi.Game {
                             }
                         }
                         if (!Require(comic.PageIndex == sealedPage + 1 &&
-                            GameObject.Find("Story beat").GetComponent<Text>().text == "林晚打开箱子",
+                            GameObject.Find("Story beat").GetComponent<Text>().text == "Lin Wan Opens the Box",
                             "Tearing the tape did not reveal the inside-box shot")) yield break;
                         Debug.Log("WANXI_BOX_TAPE_PASS");
                         yield return new WaitForSecondsRealtime(.55f);
@@ -219,7 +224,7 @@ namespace Wanxi.Game {
                         item.OnEndDrag(pointer);
                         if (!Require(fridge.IsPlaced(item.Index), "Correct drop did not attach")) yield break;
                         yield return new WaitForSecondsRealtime(.85f);
-                        string[] titles = { "一起看鱼", "一起备料", "试裙" };
+                        string[] titles = { "Watching the Fish", "Getting Ready", "Trying On a Dress" };
                         var beat = GameObject.Find("Story beat").GetComponent<Text>();
                         if (!Require(beat.text == titles[fridgeRound], "Flashbacks did not play in order")) yield break;
                         Debug.Log("WANXI_FRIDGE_PASS " + titles[fridgeRound]);
@@ -261,8 +266,20 @@ namespace Wanxi.Game {
             if(ids.Contains("reunion"))Require(endingShots==4,"Missing final panels");
         }
 
-        static IEnumerator WaitForComic(string id) {
-            while (FindObjectOfType<ComicPreview>()?.CurrentAct != id) yield return null;
+        IEnumerator WaitForComic(string id) {
+            ComicPreview comic;
+            do {
+                yield return null;
+                comic = FindObjectOfType<ComicPreview>();
+            } while (comic == null || comic.CurrentAct != id);
+
+            int number = id == "meeting" ? 2 : id == "daily" ? 4 :
+                id == "conflict" ? 5 : id == "growth" ? 6 : 0;
+            if (!Require(number == (comic.Intro?.ChapterNumber ?? 0), "Wrong opening card for " + id)) yield break;
+            if (comic.Intro == null || comic.Intro.Finished) yield break;
+            while (!comic.Intro.Finished && comic.Intro.PenProgress < 1) yield return null;
+            if (!comic.Intro.Finished) Capture("chapter-" + number);
+            while (!comic.Intro.Finished) yield return null;
         }
 
         IEnumerator Timeout() {

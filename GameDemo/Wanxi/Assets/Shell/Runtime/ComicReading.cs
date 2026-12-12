@@ -167,8 +167,8 @@ namespace Wanxi.Game {
             thread=GameArt.Rect("Message history",phone,Vector2.zero,new Vector2(600,1100));
             threadBottom=178;
             Clock("16:32");
-            actionResult.text="点击屏幕或向下滚动，发送消息";
-            nextLabel.text="发送";
+            actionResult.text="Click or scroll down to send a message.";
+            nextLabel.text="Send";
             replay.gameObject.SetActive(true);
             if (outgoing != null) { Destroy(outgoing.gameObject); outgoing=null; }
             if(!GameSettings.Data.reduceMotion){
@@ -197,7 +197,7 @@ namespace Wanxi.Game {
             if(sent==ChatWidths.Length){
                 var mark=HandText("Question",bubble,"？",new Vector2(3,0),bubble.sizeDelta,36);
                 mark.color=ink;
-                nextLabel.text="继续 ↓";
+                nextLabel.text="Next ↓";
                 actionResult.text="";
             }
             float target=Mathf.Max(0,-threadBottom-129);
