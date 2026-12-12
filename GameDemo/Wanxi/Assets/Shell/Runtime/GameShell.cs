@@ -33,7 +33,7 @@ namespace Wanxi.Game {
         readonly Dictionary<string,GameObject> settingsGroups=new Dictionary<string,GameObject>();
         readonly Dictionary<string,Text> settingTabs=new Dictionary<string,Text>();
         void Awake() {
-            Instance=this;GameSettings.Load();Application.targetFrameRate=60;Application.runInBackground=GameSettings.Testing;
+            Instance=this;GameSettings.Load();EscapeRouter.SetFallback(this,()=>{if(Ready)Back();});Application.targetFrameRate=60;Application.runInBackground=GameSettings.Testing;
             if(!GameSettings.Testing)Screen.fullScreen=GameSettings.Data.fullscreen;
             LeanTween.init(2000);Camera.main.backgroundColor=GameArt.Hex("FCE9E2");
             sound=gameObject.AddComponent<WanxiSound>();sound.Initialize(!GameSettings.Testing);sound.Mood("roof","stay");ApplyAudio();
@@ -86,6 +86,7 @@ namespace Wanxi.Game {
             var start=B("start",controls,"START",new Vector2(-20,-165),new Vector2(360,85),()=>Push("Chapters"),false,32);start.GetComponentInChildren<Text>().font=GameArt.Hand;
             var settings=B("settings",controls,"SETTINGS",new Vector2(-20,-275),new Vector2(360,85),()=>Push("Settings"),false,29);settings.GetComponentInChildren<Text>().font=GameArt.Hand;
             B("quit",controls,"退出游戏",new Vector2(650,-406),new Vector2(160,35),()=>Application.Quit(),false,17);
+            var hover=page.gameObject.AddComponent<HomeHover>();hover.Build(desk);
             HomeHotspot("home-notebook",page,desk,0,()=>Push("Settings"));
             HomeHotspot("home-watch",page,desk,9,()=>Watch.Open());
             HomeHotspot("home-lin-photo",page,desk,1,()=>Photos.Open(0));
@@ -99,7 +100,7 @@ namespace Wanxi.Game {
             var region=HomeLayout.Regions[index];Vector2 lo=region.points[0],hi=lo;foreach(var v in region.points){lo=Vector2.Min(lo,v);hi=Vector2.Max(hi,v);}var center=(lo+hi)*.5f;
             var rt=GameArt.Rect(key,page,new Vector2((center.x-920)*1600/1840,(517.5f-center.y)*1600/1840),(hi-lo)*1600/1840);
             var hit=rt.gameObject.AddComponent<Image>();hit.color=Color.clear;var filter=rt.gameObject.AddComponent<DeskHotspot>();filter.Desk=desk.Background.rectTransform;filter.Region=region;
-            var button=rt.gameObject.AddComponent<Button>();button.transition=Selectable.Transition.None;button.onClick.AddListener(()=>action());Buttons[key]=button;
+            var button=rt.gameObject.AddComponent<Button>();button.transition=Selectable.Transition.None;button.onClick.AddListener(()=>action());Buttons[key]=button;if(HomeHover.Instance!=null)HomeHover.Instance.Track(rt.gameObject,index);
         }
         void BuildChapters(Transform page) {
             StoryArt.Image("settings-quiet",page,Vector2.zero,new Vector2(1600,900),"Quiet chapter notebook");
@@ -199,7 +200,7 @@ namespace Wanxi.Game {
         IEnumerator LoadChapter(string scene){var cg=book.GetComponent<CanvasGroup>();LeanTween.alphaCanvas(cg,0,GameSettings.Duration(.45f));yield return new WaitForSecondsRealtime(GameSettings.Duration(.48f));SceneManager.LoadScene(scene);}
         public Vector2 ControlScreen(string key){var t=Buttons[key].transform;return RectTransformUtility.WorldToScreenPoint(canvas.worldCamera,t.position);}
         public Vector2 SliderScreen(string key,float fraction){var r=(RectTransform)Sliders[key].transform;return RectTransformUtility.WorldToScreenPoint(canvas.worldCamera,r.TransformPoint(new Vector2(Mathf.Lerp(-r.rect.width*.5f,r.rect.width*.5f,fraction),0)));}
-        void Update(){if(Input.GetKeyDown(KeyCode.Escape)&&Ready)Back();if(Input.GetKeyDown(KeyCode.F11)){GameSettings.Data.fullscreen=!Screen.fullScreen;Screen.fullScreen=GameSettings.Data.fullscreen;GameSettings.Save();}}
+        void Update(){if(Input.GetKeyDown(KeyCode.F11)){GameSettings.Data.fullscreen=!Screen.fullScreen;Screen.fullScreen=GameSettings.Data.fullscreen;GameSettings.Save();}}
     }
 }
 

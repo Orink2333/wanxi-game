@@ -21,8 +21,12 @@ namespace Wanxi.Game {
             public readonly bool Comparison;
             public readonly ActionBeat[] Actions;
             public readonly bool Choice;
+            // Motion additions: wordless chat page, and optional 漫画插帧 between comparison stages.
+            public readonly bool Chat;
+            public readonly string[][] Inserts;
             public Spread(string title, string[] art, string clip = null, int videoPanel = 0,
-                bool comparison = false, ActionBeat[] actions = null, bool choice = false) {
+                bool comparison = false, ActionBeat[] actions = null, bool choice = false,
+                bool chat = false, string[][] inserts = null) {
                 Title = title;
                 Art = art;
                 Clip = clip;
@@ -30,6 +34,8 @@ namespace Wanxi.Game {
                 Comparison = comparison;
                 Actions = actions;
                 Choice = choice;
+                Chat = chat;
+                Inserts = inserts;
             }
         }
 
@@ -55,6 +61,10 @@ namespace Wanxi.Game {
         static Spread Still(string title, params string[] art) => new Spread(title, art);
         static Spread Film(string title, string clip, params string[] art) => new Spread(title, art, clip);
         static Spread Compare(string title, params string[] art) => new Spread(title, art, comparison: true);
+        // inserts[i]: art ids flicked between comparison stage i and i + 1 (art team; none yet).
+        static Spread CompareWithInserts(string title, string[][] inserts, params string[] art) =>
+            new Spread(title, art, comparison: true, inserts: inserts);
+        static Spread Talk(string title, string backdrop) => new Spread(title, new[] { backdrop }, chat: true);
         static Spread Do(string title, string art, bool choice, params ActionBeat[] actions) =>
             new Spread(title, new[] { art }, actions: actions, choice: choice);
 
@@ -104,6 +114,7 @@ namespace Wanxi.Game {
                     new ActionBeat("改到明天傍晚", "林晚发出「明天傍晚还能见吗？」消息暂时没有回音。"))
             }),
             new Act(7, "argument", "争吵", "27", new[] {
+                Talk("无字的聊天", "26"),
                 Still("争执", "27"),
                 Do("让谈话停下来", "27", false,
                     new ActionBeat("先听完", "两人终于把各自着急的事说了出来。"),
@@ -166,8 +177,13 @@ namespace Wanxi.Game {
         readonly Dictionary<int, int> actionStage = new Dictionary<int, int>();
         readonly Dictionary<int, int> chosenAction = new Dictionary<int, int>();
         readonly List<Button> actionButtons = new List<Button>();
+        readonly HashSet<int> chatDone = new HashSet<int>();
+        CenteredComparison comparison;
+        WordlessChat chat;
+        bool resumeVideo;
         Text actionResult, nextLabel;
-        bool CanAdvance => Pages[index].Actions == null || actionStage[index] == Pages[index].Actions.Length;
+        bool CanAdvance => (Pages[index].Actions == null || actionStage[index] == Pages[index].Actions.Length) &&
+            (!Pages[index].Chat || chatDone.Contains(index));
         internal int VisibleMessageCount { get; private set; }
 
         void Awake() {
@@ -210,7 +226,21 @@ namespace Wanxi.Game {
             player.audioOutputMode = VideoAudioOutputMode.None;
             player.renderMode = VideoRenderMode.RenderTexture;
             player.skipOnDrop = true;
+            // Esc: close the top popup if any, otherwise drop the in-game settings notebook over the page.
+            EscapeRouter.SetFallback(this, () => InGameSettings.Toggle(Home));
+            ChapterPause.Changed += OnPauseChanged;
             Show(0, 0);
+        }
+
+        void OnPauseChanged(bool paused) {
+            if (player == null) return;
+            if (paused) {
+                resumeVideo = player.isPlaying;
+                if (resumeVideo) player.Pause();
+            } else if (resumeVideo) {
+                resumeVideo = false;
+                player.Play();
+            }
         }
 
         IEnumerator Start() {
@@ -266,10 +296,32 @@ namespace Wanxi.Game {
                         yield break;
                     }
                 }
+                if (spread.Chat) {
+                    // Mash every frame: only clicks that land between messages may send.
+                    float deadline = Time.realtimeSinceStartup + 40f;
+                    while (!CanAdvance && Time.realtimeSinceStartup < deadline) {
+                        if (chat != null) chat.TrySend();
+                        yield return null;
+                    }
+                    if (!CanAdvance || chat == null || chat.Sent != chat.Total) {
+                        Debug.LogError("Wordless chat did not finish with one send per message.");
+                        Application.Quit(9);
+                        yield break;
+                    }
+                }
                 if (spread.Comparison) {
-                    var left = strip.Find("Comic panel " + spread.Art[0]) as RectTransform;
-                    var right = strip.Find("Comic panel " + spread.Art[1]) as RectTransform;
-                    if (left == null || right == null || left.anchoredPosition.x >= right.anchoredPosition.x) {
+                    // Centred comparison: same mount, wheel dissolves stage by stage, then the page turns.
+                    if (comparison == null || comparison.Count != spread.Art.Length || comparison.Stage != 0) {
+                        Application.Quit(7);
+                        yield break;
+                    }
+                    float deadline = Time.realtimeSinceStartup + 10f;
+                    while (!comparison.Completed && Time.realtimeSinceStartup < deadline) {
+                        Move(1);
+                        yield return null;
+                    }
+                    if (!comparison.Completed || index != i) {
+                        Debug.LogError("Centred comparison did not dissolve to its last image.");
                         Application.Quit(7);
                         yield break;
                     }
@@ -293,13 +345,16 @@ namespace Wanxi.Game {
         internal static bool IsValidation => Array.Exists(Environment.GetCommandLineArgs(), arg => arg == "-wanxi-comic-test");
 
         void Update() {
-            if (Input.GetKeyDown(KeyCode.Escape)) { Home(); return; }
+            if (ChapterPause.IsPaused) return;
             float wheel = Input.mouseScrollDelta.y;
             if (wheel < -.025f || Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.RightArrow)) Move(1);
             else if (wheel > .025f || Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.LeftArrow)) Move(-1);
         }
 
         void Move(int direction) {
+            // Wheel first walks through a centred comparison, then turns the page.
+            if (comparison != null && Time.frameCount >= pageChange && comparison.Step(direction)) return;
+            if (comparison != null && comparison.Busy) return;
             if (index + direction < 0 || index + direction >= Pages.Length || Time.frameCount < pageChange ||
                 (direction > 0 && !CanAdvance)) return;
             pageSound.Play(.45f);
@@ -307,6 +362,7 @@ namespace Wanxi.Game {
         }
 
         void Advance() {
+            if (comparison != null && Time.frameCount >= pageChange && comparison.Step(1)) return;
             if (!CanAdvance || Time.frameCount < pageChange) return;
             if (index == Pages.Length - 1) Home();
             else Move(1);
@@ -326,6 +382,8 @@ namespace Wanxi.Game {
             }
             index = pageIndex;
             VisibleMessageCount = 0;
+            comparison = null;
+            chat = null;
             pageChange = Time.frameCount + (direction == 0 ? 0 : 22);
             var spread = Pages[index];
             title.text = spread.Title;
@@ -345,11 +403,39 @@ namespace Wanxi.Game {
                 var frame = AddPanel(art[0], new Vector2(0, 39), new Vector2(1040, 535), false);
                 frames.Add(frame);
                 BuildActions(spread, frame);
-            } else if (art.Length == 1 || art[0] == "Diary1") {
+            } else if (!spread.Chat && (art.Length == 1 || art[0] == "Diary1")) {
                 frames.Add(AddPanel(art[0], Vector2.zero, new Vector2(1172, 654)));
+            } else if (spread.Chat) {
+                // Faded scene behind a wordless chat window; each click sends one message.
+                var backdrop = AddPanel(art[0], Vector2.zero, new Vector2(1172, 654));
+                backdrop.Art.color = new Color(1, 1, 1, .28f);
+                frames.Add(backdrop);
+                chat = strip.gameObject.AddComponent<WordlessChat>();
+                chat.Build(strip, new Vector2(760, 600));
+                if (IsValidation) chat.Speed = 8;
+                int page = index;
+                if (chatDone.Contains(page)) chat.ShowCompleted();
+                chat.Finished += () => { chatDone.Add(page); if (index == page) next.interactable = CanAdvance; };
             } else if (spread.Comparison) {
-                frames.Add(AddPanel(art[0], new Vector2(-307, 0), new Vector2(590, 346)));
-                frames.Add(AddPanel(art[1], new Vector2(307, 0), new Vector2(590, 346)));
+                // Chapter 6: both images share one centred mount and dissolve on the wheel.
+                var stages = new Texture2D[art.Length];
+                for (int i = 0; i < art.Length; i++) stages[i] = LoadArt(art[i]);
+                Texture2D[][] inserts = null;
+                if (spread.Inserts != null) {
+                    inserts = new Texture2D[spread.Inserts.Length][];
+                    for (int i = 0; i < inserts.Length; i++) {
+                        var ids = spread.Inserts[i] ?? new string[0];
+                        inserts[i] = new Texture2D[ids.Length];
+                        for (int n = 0; n < ids.Length; n++) inserts[i][n] = LoadArt(ids[n]);
+                    }
+                }
+                var holder = GameArt.Rect("Comic panel " + art[0], strip, Vector2.zero, new Vector2(1172, 600));
+                comparison = holder.gameObject.AddComponent<CenteredComparison>();
+                comparison.Build(holder, holder.sizeDelta, stages, inserts);
+                // Coming back from the next page lands on the last image, so the wheel reverses naturally.
+                if (direction < 0) comparison.Snap(stages.Length - 1);
+                frames.Add(new Panel { Frame = holder, Opacity = holder.gameObject.AddComponent<CanvasGroup>(), Home = Vector2.zero,
+                    ImageArea = holder });
             } else if (art.Length == 2) {
                 frames.Add(AddPanel(art[0], new Vector2(-307, 24), new Vector2(590, 540)));
                 frames.Add(AddPanel(art[1], new Vector2(307, -24), new Vector2(590, 540)));
@@ -430,9 +516,14 @@ namespace Wanxi.Game {
                 Opacity = frame.gameObject.AddComponent<CanvasGroup>(), Home = place };
         }
 
-        static void SetArt(RawImage target, string id, Vector2 bounds) {
+        static Texture2D LoadArt(string id) {
             var texture = Resources.Load<Texture2D>(Root + id);
             if (texture == null) throw new InvalidOperationException("Missing comic art: " + id);
+            return texture;
+        }
+
+        static void SetArt(RawImage target, string id, Vector2 bounds) {
+            var texture = LoadArt(id);
             target.texture = texture;
             target.rectTransform.sizeDelta = Fit(texture.width, texture.height, bounds);
         }
@@ -458,7 +549,7 @@ namespace Wanxi.Game {
                         panel.Frame.anchoredPosition = panel.Home + Vector2.down * (28 * Mathf.Pow(1 - reveal, 3));
                     }
                     yield return null;
-                    age += Time.unscaledDeltaTime;
+                    age += ChapterPause.Delta;
                 } while (age < duration);
             }
             strip.anchoredPosition = Vector2.zero;
@@ -468,11 +559,11 @@ namespace Wanxi.Game {
                 panel.Frame.anchoredPosition = panel.Home;
             }
 
-            if (spread.Actions != null) yield break;
+            if (spread.Actions != null || spread.Chat || spread.Comparison) yield break;
             if (spread.Art[0] == "27") yield return Messages(frames[0]);
             else if (spread.Art[0] == "Diary1") {
                 for (int i = 1; i < spread.Art.Length; i++) {
-                    yield return new WaitForSecondsRealtime(.48f);
+                    yield return ChapterPause.Wait(.48f);
                     SetArt(frames[0].Art, spread.Art[i], frames[0].ImageArea.sizeDelta);
                 }
             }
@@ -528,7 +619,7 @@ namespace Wanxi.Game {
             bool reduced = GameSettings.Data.reduceMotion;
             for (;;) {
                 for (int i = 0; i < glyphs.Length; i++) {
-                    yield return new WaitForSecondsRealtime(beats[i]);
+                    yield return ChapterPause.Wait(beats[i]);
                     bool left = i % 2 == 0;
                     int slot = (i / 2) % 3;
                     var position = new Vector2(left ? -122 - slot * 22 : 122 + slot * 22, 194 - slot * 67);
@@ -550,11 +641,11 @@ namespace Wanxi.Game {
                     }
                     pop.Pop(.30f + i * .025f);
                 }
-                yield return new WaitForSecondsRealtime(1.45f);
+                yield return ChapterPause.Wait(1.45f);
                 while (bubbles.Count > 0) Retire(bubbles.Dequeue(), reduced);
                 VisibleMessageCount = 0;
                 if (reduced) yield break;
-                yield return new WaitForSecondsRealtime(.9f);
+                yield return ChapterPause.Wait(.9f);
             }
         }
 
@@ -580,7 +671,10 @@ namespace Wanxi.Game {
             return image;
         }
 
-        void OnDestroy() => StopVideo();
+        void OnDestroy() {
+            ChapterPause.Changed -= OnPauseChanged;
+            StopVideo();
+        }
     }
 
     sealed class GalleryDrawingDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler {
