@@ -1,6 +1,23 @@
-param([int]$Width=1600,[int]$Height=900,[switch]$Comic)
+param([int]$Width=1600,[int]$Height=900,[switch]$Comic,[switch]$Cutscene)
 $ErrorActionPreference='Stop'
 $wanxiExe=Join-Path $PSScriptRoot 'Windows\Wanxi.exe'
+if($Cutscene){
+    $wanxiRoot=(Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
+    $wanxiCutsceneLog=Join-Path $PSScriptRoot 'QA-StudioLife/comic-cutscene.log'
+    New-Item -ItemType Directory -Force -Path (Join-Path $PSScriptRoot 'QA-StudioLife') | Out-Null
+    $wanxiArgs=@('-screen-fullscreen','0','-screen-width',$Width,'-screen-height',$Height,
+        '-force-d3d11','-wanxi-cutscene-test','-logFile',('"'+$wanxiCutsceneLog+'"'))
+    $wanxiPlayer=Start-Process -FilePath $wanxiExe -ArgumentList $wanxiArgs -WorkingDirectory $wanxiRoot -WindowStyle Hidden -PassThru
+    if(-not $wanxiPlayer.WaitForExit(120000)){
+        Stop-Process -Id $wanxiPlayer.Id -ErrorAction SilentlyContinue
+        throw 'Comic cutscene validation timed out.'
+    }
+    if($wanxiPlayer.ExitCode -ne 0 -or -not (Select-String -LiteralPath $wanxiCutsceneLog -SimpleMatch 'WANXI_CUTSCENE_QA_PASS' -Quiet)){
+        throw ('Comic cutscene validation failed. See '+$wanxiCutsceneLog)
+    }
+    Write-Output ('Comic cutscene validation passed: '+$wanxiCutsceneLog)
+    return
+}
 if($Comic){
     $wanxiRoot=(Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
     $wanxiComicLog=Join-Path $PSScriptRoot 'QA-StudioLife/comic-preview.log'
