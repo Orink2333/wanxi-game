@@ -196,7 +196,7 @@ namespace Wanxi.Game {
             shape.Fill=ink;
             shape.Left=left;
             shape.raycastTarget=false;
-            ChatAvatar.Create(bubble,!left,new Vector2((left?-1:1)*(width*.5f+33),0),46);
+            ChatAvatar.Create(bubble,!left,new Vector2((left?-1:1)*(width*.5f+33),0),46,phone:true);
             if(sent==ChatWidths.Length){
                 var mark=HandText("Question",bubble,"？",new Vector2(3,0),bubble.sizeDelta,36);
                 mark.color=GameArt.Hex("FFF7EF");

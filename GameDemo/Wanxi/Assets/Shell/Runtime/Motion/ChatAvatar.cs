@@ -2,8 +2,8 @@ using UnityEngine;
 using UnityEngine.UI;
 
 namespace Wanxi.Game {
-    // Round profile pictures for the chapter 5 phone chat and argument, cropped from the
-    // team's own home polaroids (Lin: black photo, Xia: red photo) and ringed in the speaker's colour.
+    // Phone chat uses the supplied icons. The argument keeps the home portraits,
+    // with the same speaker-coloured rings in both views.
     internal static class ChatAvatar {
         internal static readonly Color LinColour = GameArt.Hex("3E8A6C");
         internal static readonly Color XiaColour = GameArt.Hex("BE5650");
@@ -14,7 +14,7 @@ namespace Wanxi.Game {
 
         static Sprite circle;
 
-        internal static RectTransform Create(Transform parent, bool lin, Vector2 position, float size) {
+        internal static RectTransform Create(Transform parent, bool lin, Vector2 position, float size, bool phone = false) {
             var root = GameArt.Rect(lin ? "Lin avatar" : "Xia avatar", parent, position, Vector2.one * size);
             var ring = root.gameObject.AddComponent<Image>();
             ring.sprite = Circle();
@@ -28,8 +28,12 @@ namespace Wanxi.Game {
             hole.gameObject.AddComponent<Mask>().showMaskGraphic = false;
 
             var face = GameArt.Rect("Face", hole, Vector2.zero, hole.sizeDelta).gameObject.AddComponent<RawImage>();
-            face.texture = Resources.Load<Texture2D>(lin ? "HomePhotos/black-photo" : "HomePhotos/red-photo");
-            face.uvRect = lin ? LinFace : XiaFace;
+            if (phone) {
+                face.texture = Resources.Load<Texture2D>(lin ? "ChatAvatars/Lin" : "ChatAvatars/Xia");
+            } else {
+                face.texture = Resources.Load<Texture2D>(lin ? "HomePhotos/black-photo" : "HomePhotos/red-photo");
+                face.uvRect = lin ? LinFace : XiaFace;
+            }
             face.raycastTarget = false;
             if (face.texture == null) face.color = GameArt.Hex("F3E4D6");
             return root;
