@@ -65,6 +65,7 @@ namespace Wanxi.Game {
     }
     void Awake(){
         Instance=this;GameSettings.Load();Application.targetFrameRate=60;LeanTween.init(4000);
+        EscapeRouter.Register(this,EscapeRouter.PopupPriority,()=>Paused,()=>SetPaused(false));EscapeRouter.SetFallback(this,()=>{if(!GameSettings.Testing&&(Intro==null||Intro.Finished))InGameSettings.Toggle(GoHome);});
         config=Resources.Load<StoryboardConfig>("GameConfig/Storyboard");
         State=new BouquetState(BouquetState.TestPriorAffection??(config!=null&&config.previousAffection));
         sound=gameObject.AddComponent<WanxiSound>();sound.Initialize(!GameSettings.Testing);sound.MusicVolume=GameSettings.Data.music;sound.EffectsVolume=GameSettings.Data.effects;sound.Mood("roof","stay");
@@ -168,7 +169,7 @@ namespace Wanxi.Game {
     public Vector2 ControlScreen(string key)=>RectTransformUtility.WorldToScreenPoint(canvas.worldCamera,Buttons[key].transform.position);
     public Vector2 StemScreen(int i)=>RectTransformUtility.WorldToScreenPoint(canvas.worldCamera,stemHandles[i].position);
     public Vector2 FramePoint(int index,Vector2 p)=>RectTransformUtility.WorldToScreenPoint(canvas.worldCamera,frames[index].TransformPoint(p));
-    void Update(){if(forward!=null)forward.GetComponent<Image>().color=((PanelIndex<LayeredPrologue.Count?!Prologue.Released:!Aftermath.Released)||CanAdvance)?Color.white:new Color(1,1,1,.38f);if(GameSettings.Testing||Intro!=null&&!Intro.Finished)return;if(Input.GetKeyDown(KeyCode.Escape))SetPaused(!Paused);if(Input.GetKeyDown(KeyCode.DownArrow)||Input.GetKeyDown(KeyCode.PageDown))Next();if(Input.GetKeyDown(KeyCode.UpArrow)||Input.GetKeyDown(KeyCode.PageUp))Previous();if(Input.GetKeyDown(KeyCode.Return)||Input.GetKeyDown(KeyCode.Space))Next();if(PanelIndex==9&&Input.GetKeyDown(KeyCode.R))RotateSelected(Input.GetKey(KeyCode.LeftShift)?-15:15);}
+    void Update(){if(forward!=null)forward.GetComponent<Image>().color=((PanelIndex<LayeredPrologue.Count?!Prologue.Released:!Aftermath.Released)||CanAdvance)?Color.white:new Color(1,1,1,.38f);if(GameSettings.Testing||Intro!=null&&!Intro.Finished||ChapterPause.IsPaused)return;if(Input.GetKeyDown(KeyCode.DownArrow)||Input.GetKeyDown(KeyCode.PageDown))Next();if(Input.GetKeyDown(KeyCode.UpArrow)||Input.GetKeyDown(KeyCode.PageUp))Previous();if(Input.GetKeyDown(KeyCode.Return)||Input.GetKeyDown(KeyCode.Space))Next();if(PanelIndex==9&&Input.GetKeyDown(KeyCode.R))RotateSelected(Input.GetKey(KeyCode.LeftShift)?-15:15);}
     void OnDestroy(){Time.timeScale=1;LeanTween.cancelAll();if(floristCardEdge!=null)Destroy(floristCardEdge);}
  }
 }

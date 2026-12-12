@@ -19,7 +19,7 @@ namespace Wanxi.Game {
    var liveClock=Instantiate(desk.ClockGroup,overlay);clock=liveClock.GetComponent<RectTransform>();clockHome=clock.anchoredPosition;liveClock.alpha=1;liveClock.blocksRaycasts=false;
    Surface=GameArt.Rect("Original protagonist Polaroid in flight",overlay,Vector2.zero,new Vector2(1600,900)).gameObject.AddComponent<DeskPhotoSurface>();Surface.Initialize();Surface.raycastTarget=false;
    var info=GameArt.Rect("Photo caption",overlay,new Vector2(0,-335),new Vector2(650,85));caption=info.gameObject.AddComponent<CanvasGroup>();caption.blocksRaycasts=false;nameLabel=GameArt.Text("Photo owner",info,"林晚",new Vector2(0,15),new Vector2(500,40),25,GameArt.Hex("6A4960"));nameLabel.font=GameArt.ChineseHand;GameArt.Text("Photo return hint",info,"点击空白处收回",new Vector2(0,-25),new Vector2(500,32),17,GameArt.Plum);
-   SetPose(0);overlay.gameObject.SetActive(false);
+   SetPose(0);overlay.gameObject.SetActive(false);EscapeRouter.Register(this,EscapeRouter.FocusPriority,()=>IsOpen,Close);
   }
   public void Open(int index){
    if(IsOpen||index<0||index>1||!GameShell.Instance.Ready||GameShell.Instance.ActivePage!="home")return;
@@ -32,6 +32,5 @@ namespace Wanxi.Game {
    SetPose(returning?0:1);Busy=false;if(returning){IsOpen=false;overlay.gameObject.SetActive(false);desk.ClockGroup.alpha=1;}
   }
   void SetPose(float t){Progress=t;Surface.SetProgress(t);clearing.SetProgress(t);clock.anchoredPosition=clockHome+clearing.Offset(9);labels.alpha=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(0,.38f,t));caption.alpha=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.65f,1,t));}
-  void Update(){if(IsOpen&&!Busy&&Input.GetKeyDown(KeyCode.Escape))Close();}
  }
 }
