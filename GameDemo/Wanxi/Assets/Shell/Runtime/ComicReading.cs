@@ -187,16 +187,19 @@ namespace Wanxi.Game {
             int value=ChatWidths[sent++];
             bool left=value>0;
             float width=Mathf.Abs(value);
-            float x=(left?-1:1)*(241-width*.5f);
+            // Bubbles stop short of the screen edge to leave room for the sender's avatar.
+            float x=(left?-1:1)*(213-width*.5f);
             var bubble=GameArt.Rect(left?"Xia · outgoing":"Lin · reply",thread,new Vector2(x,threadBottom),new Vector2(width,56));
-            var ink=left?GameArt.Hex("B8504A"):GameArt.Hex("31836E");
+            var ink=left?ChatAvatar.XiaColour:ChatAvatar.LinColour;
             var shape=bubble.gameObject.AddComponent<ChatOutline>();
-            shape.color=ink;
+            shape.color=Color.Lerp(ink,Color.black,.22f);
+            shape.Fill=ink;
             shape.Left=left;
             shape.raycastTarget=false;
+            ChatAvatar.Create(bubble,!left,new Vector2((left?-1:1)*(width*.5f+33),0),46,phone:true);
             if(sent==ChatWidths.Length){
                 var mark=HandText("Question",bubble,"？",new Vector2(3,0),bubble.sizeDelta,36);
-                mark.color=ink;
+                mark.color=GameArt.Hex("FFF7EF");
                 nextLabel.text="Next ↓";
                 actionResult.text="";
             }
@@ -232,13 +235,14 @@ namespace Wanxi.Game {
     // material respects the rectangular viewport even as old bubbles scroll off.
     internal sealed class ChatOutline : MaskableGraphic {
         internal bool Left;
+        internal Color Fill = Color.white;   // solid speaker colour inside the ink outline
         protected override void OnPopulateMesh(VertexHelper mesh) {
             mesh.Clear();
             var rect=rectTransform.rect;
             for(int layer=0;layer<2;layer++){
                 float pad=layer*3.4f;
                 float w=rect.width/2-pad, h=rect.height/2-pad, r=12-pad;
-                Color tint=layer==0?color:GameArt.Hex("FFFDFC");
+                Color tint=layer==0?color:Fill;
                 int first=mesh.currentVertCount;
                 mesh.AddVert(Vector3.zero,tint,Vector2.zero);
                 void Add(float x,float y){
