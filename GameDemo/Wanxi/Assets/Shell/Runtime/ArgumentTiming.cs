@@ -96,13 +96,17 @@ namespace Wanxi.Game {
             float x = left ? -128 : 128;
             if (stack.Count == 3) Destroy(stack.Dequeue().gameObject);
             var bubble = GameArt.Rect(left ? "Lin's message" : "Xia's reply", art, Vector2.zero, new Vector2(185, 49));
-            string fill = harsh ? "EDB8AB" : left ? "FBF1DC" : "EAD9CB";
-            string outline = harsh ? "966259" : "967C69";
+            // Solid speaker colours, as in the phone chat: Lin green on the left, Xia red on the right.
+            // A sharp line from Lin darkens her green instead of changing who is speaking.
+            var fill = left ? ChatAvatar.LinColour : ChatAvatar.XiaColour;
+            if (harsh) fill = Color.Lerp(fill, GameArt.Hex("2A1C1A"), .32f);
+            var outline = Color.Lerp(fill, Color.black, .25f);
             var tail = Paper("Paper fold", bubble, new Vector2(left ? -88 : 88, -6), new Vector2(13, 13), fill);
             tail.rectTransform.localEulerAngles = new Vector3(0, 0, 45);
             Paper("Paper edge", bubble, Vector2.zero, bubble.sizeDelta, outline);
             Paper("Bubble paper", bubble, Vector2.zero, bubble.sizeDelta - new Vector2(2, 2), fill);
-            var text = GameArt.Text("Message", bubble, message, Vector2.zero, bubble.sizeDelta, 17, GameArt.Hex("604940"));
+            ChatAvatar.Create(bubble, left, new Vector2(left ? -122 : 122, 0), 42);
+            var text = GameArt.Text("Message", bubble, message, Vector2.zero, bubble.sizeDelta, 17, GameArt.Hex("FFF8F0"));
             text.font = GameArt.ChineseHand;
             text.raycastTarget = false;
             stack.Enqueue(bubble);
@@ -114,9 +118,11 @@ namespace Wanxi.Game {
             }
         }
 
-        Image Paper(string name, RectTransform root, Vector2 at, Vector2 size, string tint) {
+        Image Paper(string name, RectTransform root, Vector2 at, Vector2 size, string tint) => Paper(name, root, at, size, GameArt.Hex(tint));
+
+        Image Paper(string name, RectTransform root, Vector2 at, Vector2 size, Color tint) {
             var image = GameArt.Rect(name, root, at, size).gameObject.AddComponent<Image>();
-            image.color = GameArt.Hex(tint);
+            image.color = tint;
             image.material = round;
             image.raycastTarget = false;
             return image;
