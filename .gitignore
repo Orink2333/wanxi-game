@@ -46,3 +46,5 @@ Thumbs.db
 /Trailer/**/Work/
 /Trailer/**/AfterEffects/Media/
 /Trailer/**/AfterEffects/*.mp4
+# Licensed ending song for the end credits: kept out of the public repo, copy it in locally
+/GameDemo/Wanxi/Assets/Resources/Credits/Musubi.*

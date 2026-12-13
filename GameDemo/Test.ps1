@@ -1,6 +1,23 @@
-param([int]$Width=1600,[int]$Height=900,[switch]$Comic,[switch]$Cutscene)
+param([int]$Width=1600,[int]$Height=900,[switch]$Comic,[switch]$Cutscene,[switch]$Credits)
 $ErrorActionPreference='Stop'
 $wanxiExe=Join-Path $PSScriptRoot 'Windows\Wanxi.exe'
+if($Credits){
+    $wanxiRoot=(Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
+    $wanxiCreditsLog=Join-Path $PSScriptRoot 'QA-StudioLife/credits.log'
+    New-Item -ItemType Directory -Force -Path (Join-Path $PSScriptRoot 'QA-StudioLife') | Out-Null
+    $wanxiArgs=@('-screen-fullscreen','0','-screen-width',$Width,'-screen-height',$Height,
+        '-force-d3d11','-wanxi-credits-test','-logFile',('"'+$wanxiCreditsLog+'"'))
+    $wanxiPlayer=Start-Process -FilePath $wanxiExe -ArgumentList $wanxiArgs -WorkingDirectory $wanxiRoot -WindowStyle Hidden -PassThru
+    if(-not $wanxiPlayer.WaitForExit(120000)){
+        Stop-Process -Id $wanxiPlayer.Id -ErrorAction SilentlyContinue
+        throw 'Credits validation timed out.'
+    }
+    if($wanxiPlayer.ExitCode -ne 0 -or -not (Select-String -LiteralPath $wanxiCreditsLog -SimpleMatch 'WANXI_CREDITS_QA_PASS' -Quiet)){
+        throw ('Credits validation failed. See '+$wanxiCreditsLog)
+    }
+    Write-Output ('Credits validation passed: '+$wanxiCreditsLog)
+    return
+}
 if($Cutscene){
     $wanxiRoot=(Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
     $wanxiCutsceneLog=Join-Path $PSScriptRoot 'QA-StudioLife/comic-cutscene.log'
