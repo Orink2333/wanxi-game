@@ -1,0 +1,205 @@
+{
+    "music": "Credits/Musubi",
+    "startDelay": 2.5,
+    "holdSeconds": 18,
+    "logo": "",
+    "title": {
+        "zh": "晚熙",
+        "en": "Wanxi"
+    },
+    "subtitle": {
+        "zh": "六章试玩版",
+        "en": "Six-chapter demo"
+    },
+    "sections": [
+        {
+            "zh": "制作人",
+            "en": "Producer",
+            "avatars": true,
+            "people": [
+                {
+                    "zh": "成员姓名（待填）",
+                    "en": "Member Name (TBD)",
+                    "roleZh": "",
+                    "roleEn": "",
+                    "avatar": ""
+                }
+            ]
+        },
+        {
+            "zh": "策划与剧本",
+            "en": "Design & Story",
+            "avatars": true,
+            "people": [
+                {
+                    "zh": "成员姓名（待填）",
+                    "en": "Member Name (TBD)",
+                    "roleZh": "",
+                    "roleEn": "",
+                    "avatar": ""
+                }
+            ]
+        },
+        {
+            "zh": "美术",
+            "en": "Art",
+            "avatars": true,
+            "people": [
+                {
+                    "zh": "孙瑞阳",
+                    "en": "Sun Ruiyang",
+                    "roleZh": "插画与分镜",
+                    "roleEn": "Illustration & storyboards",
+                    "avatar": ""
+                },
+                {
+                    "zh": "成员姓名（待填）",
+                    "en": "Member Name (TBD)",
+                    "roleZh": "",
+                    "roleEn": "",
+                    "avatar": ""
+                }
+            ]
+        },
+        {
+            "zh": "程序",
+            "en": "Programming",
+            "avatars": true,
+            "people": [
+                {
+                    "zh": "成员姓名（待填）",
+                    "en": "Member Name (TBD)",
+                    "roleZh": "",
+                    "roleEn": "",
+                    "avatar": ""
+                }
+            ]
+        },
+        {
+            "zh": "音乐与音效",
+            "en": "Music & Sound",
+            "avatars": true,
+            "people": [
+                {
+                    "zh": "孙瑞阳",
+                    "en": "Sun Ruiyang",
+                    "roleZh": "作曲",
+                    "roleEn": "Composer",
+                    "avatar": ""
+                },
+                {
+                    "zh": "成员姓名（待填）",
+                    "en": "Member Name (TBD)",
+                    "roleZh": "音效",
+                    "roleEn": "Sound effects",
+                    "avatar": ""
+                }
+            ]
+        },
+        {
+            "zh": "指导老师",
+            "en": "Advisor",
+            "avatars": true,
+            "people": [
+                {
+                    "zh": "老师姓名（待填）",
+                    "en": "Advisor Name (TBD)",
+                    "roleZh": "",
+                    "roleEn": "",
+                    "avatar": ""
+                }
+            ]
+        },
+        {
+            "zh": "片尾曲",
+            "en": "Ending Song",
+            "avatars": false,
+            "people": [
+                {
+                    "zh": "「結び」 Ayumu Imazu",
+                    "en": "\"Musubi\" by Ayumu Imazu",
+                    "roleZh": "",
+                    "roleEn": "",
+                    "avatar": ""
+                }
+            ]
+        },
+        {
+            "zh": "特别鸣谢",
+            "en": "Special Thanks",
+            "avatars": false,
+            "people": [
+                {
+                    "zh": "（待填）",
+                    "en": "(TBD)",
+                    "roleZh": "",
+                    "roleEn": "",
+                    "avatar": ""
+                },
+                {
+                    "zh": "所有试玩并给出意见的朋友",
+                    "en": "Everyone who played and gave feedback",
+                    "roleZh": "",
+                    "roleEn": "",
+                    "avatar": ""
+                }
+            ]
+        },
+        {
+            "zh": "字体与工具",
+            "en": "Fonts & Tools",
+            "avatars": false,
+            "people": [
+                {
+                    "zh": "霞鹜文楷 Lite",
+                    "en": "LXGW WenKai Lite (OFL)",
+                    "roleZh": "",
+                    "roleEn": "",
+                    "avatar": ""
+                },
+                {
+                    "zh": "LeanTween",
+                    "en": "LeanTween",
+                    "roleZh": "",
+                    "roleEn": "",
+                    "avatar": ""
+                },
+                {
+                    "zh": "ink",
+                    "en": "ink by inkle",
+                    "roleZh": "",
+                    "roleEn": "",
+                    "avatar": ""
+                },
+                {
+                    "zh": "Unity Screen Navigator",
+                    "en": "Unity Screen Navigator",
+                    "roleZh": "",
+                    "roleEn": "",
+                    "avatar": ""
+                },
+                {
+                    "zh": "Unity",
+                    "en": "Made with Unity",
+                    "roleZh": "",
+                    "roleEn": "",
+                    "avatar": ""
+                }
+            ]
+        }
+    ],
+    "artwork": [
+        "ComicPreview/12",
+        "ComicPreview/18",
+        "ComicPreview/21",
+        "ComicPreview/22",
+        "ComicPreview/30",
+        "ComicPreview/32",
+        "ComicPreview/33D",
+        "ComicPreview/ExpoXia"
+    ],
+    "closing": {
+        "zh": "感谢游玩",
+        "en": "Thank you for playing"
+    }
+}
