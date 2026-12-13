@@ -4,7 +4,8 @@ using UnityEngine;
 
 namespace Wanxi.Game {
     [Serializable] public sealed class Preferences {
-        public float music=.65f,effects=.75f,textSpeed=.55f;
+        public float music=.40f,effects=.75f,textSpeed=.55f;
+        public int mixVersion;
         public bool fullscreen,reduceMotion;
     }
     public static class GameSettings {
@@ -15,6 +16,7 @@ namespace Wanxi.Game {
             if(Data!=null)return;
             Data=new Preferences();
             if(!Testing&&File.Exists(SavePath)) {try{Data=JsonUtility.FromJson<Preferences>(File.ReadAllText(SavePath))??new Preferences();}catch(Exception e){Debug.LogWarning("Settings reset: "+e.Message);}}
+            if(Data.mixVersion<1){if(Mathf.Abs(Data.music-.65f)<.005f)Data.music=.40f;Data.mixVersion=1;}
             Sanitize();
         }
         public static void Sanitize() {Data.music=Mathf.Clamp01(Data.music);Data.effects=Mathf.Clamp01(Data.effects);Data.textSpeed=Mathf.Clamp01(Data.textSpeed);}

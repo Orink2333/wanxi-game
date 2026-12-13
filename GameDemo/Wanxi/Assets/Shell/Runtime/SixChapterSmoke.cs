@@ -126,8 +126,8 @@ namespace Wanxi.Game {
             ScreenCapture.CaptureScreenshot(System.IO.Path.Combine(System.IO.Path.GetTempPath(),"wanxi-story-"+name+".png"));
         }
         IEnumerator PlayComics(params string[] ids) {
-            int fridgeRound = 0, endingShots = 0;
-            string[] finale = { "ExpoLin","ExpoXia","PhoneSleep","PhoneMessage" };
+            int fridgeRound = 0, comicShots = 0;
+            bool reunionComicDone = false;
             foreach (var id in ids) {
                 yield return WaitForComic(id);
                 int expectedDesk = id=="daily" || id=="conflict" ? TitleDesk.Together :
@@ -135,6 +135,24 @@ namespace Wanxi.Game {
                 if(!Require(TitleDesk.Current==expectedDesk,"Wrong title desk during "+id))yield break;
                 var comic = FindObjectOfType<ComicPreview>();
                 while (comic != null && comic.isActiveAndEnabled && GameObject.Find("Ending") == null) {
+                    // Comic sequences (chapter 4 memories, chapter 6): auto-play fast, shoot each held panel.
+                    var pages = comic.Cutscene;
+                    if (pages != null) {
+                        pages.Auto = true;
+                        pages.Speed = 6;
+                        bool held = false;
+                        float comicBy = Time.realtimeSinceStartup + 90;
+                        while (pages != null && !pages.IsFinished && Time.realtimeSinceStartup < comicBy) {
+                            if (pages.WaitingForInput && !held && comicShots < 40)
+                                Capture(id + "-comic-" + (comicShots++).ToString("00"));
+                            held = pages.WaitingForInput;
+                            yield return null;
+                        }
+                        if (!Require(pages == null || pages.IsFinished, "Comic sequence did not finish in " + id)) yield break;
+                        if (id == "reunion") reunionComicDone = true;
+                        yield return new WaitForSecondsRealtime(.55f);
+                        continue;
+                    }
                     if (comic.CurrentArt=="26") {
                         if (!Require(id=="conflict" && comic.PageIndex==0, "Chat not at chapter start")) yield break;
                         yield return new WaitForSecondsRealtime(.35f);
@@ -208,7 +226,7 @@ namespace Wanxi.Game {
                     }
                     var fridge = FindObjectOfType<FridgeMemory>();
                     if (fridge != null && fridgeRound < 3) {
-                        if (!Require(comic.PageIndex == 1 + fridgeRound * 3, "Unexpected fridge return")) yield break;
+                        if (!Require(comic.PageIndex == 1 + fridgeRound * 2, "Unexpected fridge return")) yield break;
                         // The intro advances automatically, so the new page may still be sliding in.
                         while (!fridge.ReadyForDrag) yield return null;
                         var order = new[] { 2, 0, 1 };
@@ -239,19 +257,6 @@ namespace Wanxi.Game {
                         Capture("meeting-"+GameObject.Find("Comic panel 11").GetComponent<CanvasGroup>().alpha);
                         yield return null;
                     }
-                    if(id=="reunion" && comic.PageIndex<3){
-                        Capture("comparison-"+comic.PageIndex);
-                        yield return null;
-                    }
-                    if(id=="reunion" && comic.PageIndex>=3){
-                        if(!Require(endingShots<4&&comic.CurrentArt==finale[endingShots],"Finale out of order"))yield break;
-                        Capture(finale[endingShots++]);
-                        yield return null;
-                        if(endingShots%2==0)comic.Scroll(-1);
-                        else if(!Require(ClickPaperAt(new Vector2(Screen.width*.72f,Screen.height*.45f)), "Finale click blocked"))yield break;
-                        yield return new WaitForSecondsRealtime(.65f);
-                        continue;
-                    }
                     var next = GameObject.Find("comic-next").GetComponent<Button>();
                     if (next.interactable) next.onClick.Invoke();
                     else {
@@ -263,7 +268,7 @@ namespace Wanxi.Game {
                     yield return new WaitForSecondsRealtime(.55f);
                 }
             }
-            if(ids.Contains("reunion"))Require(endingShots==4,"Missing final panels");
+            if(ids.Contains("reunion"))Require(reunionComicDone,"Chapter 6 comic sequence did not play");
         }
 
         IEnumerator WaitForComic(string id) {

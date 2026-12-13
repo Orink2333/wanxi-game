@@ -8,7 +8,7 @@ namespace Wanxi.Demo
         AudioSource foley;
         WanxiMusic music;
         public bool Enabled { get; private set; }
-        public float MusicVolume = .65f, EffectsVolume = .75f;
+        public float MusicVolume = .40f, EffectsVolume = .75f;
 
         public void Initialize(bool enabled)
         {

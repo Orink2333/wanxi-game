@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using UnityEngine.Video;
 using Wanxi.Game;
 
 namespace Wanxi.ComicTemplate {
@@ -18,13 +19,17 @@ namespace Wanxi.ComicTemplate {
     //
     // Input: click / Space / Enter / → / wheel down advances (and hurries a running animation),
     // A toggles auto-play, the 跳过 button skips. Honours Wanxi.Game.ChapterPause.
-    public sealed class ComicCutscenePlayer : MonoBehaviour {
+    public sealed class ComicCutscenePlayer : MonoBehaviour, IComicSequence {
         public const string ResourceFolder = "ComicCutscenes/";
 
         public event Action Finished;
         public bool Auto { get; set; }
         public float Speed { get; set; } = 1;
         public bool DestroyOnFinish { get; set; } = true;
+        // Optional: called once per panel that has an id, with an invisible RawImage laid exactly over
+        // the panel's picture. Children added to it (translated captions, patches) move, scale and
+        // parallax with the picture and fade in once the panel has landed.
+        public Action<RawImage, ComicPanel> Decorate;
 
         // State, readable by tests and by the chapter that started the cutscene.
         public bool IsPlaying { get; private set; }
@@ -61,6 +66,7 @@ namespace Wanxi.ComicTemplate {
         float shakeAge = 99, shakeAmp;
         float flashAlpha, linesAlpha;
         bool advance, hurry;
+        Color hintInk = Color.white;
 
         sealed class Layer {
             public ComicQuad Quad;
@@ -70,11 +76,16 @@ namespace Wanxi.ComicTemplate {
 
         sealed class PanelView {
             public ComicPanel Data;
+            public RectTransform Holder, Overlay;
+            public CanvasGroup OverlayGroup;
+            public bool FadeAsUnit;
+            public VideoPlayer Video;
+            public RenderTexture Movie;
             public Vector2[] Final, FinalBorder;
             public Vector2 Centre;
             public Rect Bounds, Cover;
             public ComicEnter Enter;
-            public ComicQuad Shadow, Border, Picture;
+            public ComicQuad Shadow, Border, Backing, Picture;
             public readonly List<Layer> Layers = new List<Layer>();
             public float Reveal, Brightness = 1, BrightTarget = 1, Pop;
             public bool Visible;
@@ -161,6 +172,10 @@ namespace Wanxi.ComicTemplate {
 
             hint = NewText("Next arrow", root, "▶", 26, new Vector2(-46, 40), new Vector2(1, 0));
             hint.raycastTarget = false;
+            // Dark ink on a light paper backdrop, white on a dark one.
+            Color.RGBToHSV(data.backdrop, out _, out _, out float value);
+            hintInk = value > .6f ? new Color(data.ink.r, data.ink.g, data.ink.b, .85f) : new Color(1, 1, 1, .85f);
+            hint.color = hintInk;
             autoLabel = CornerButton(root, "Auto", new Vector2(-170, -38), () => { Auto = !Auto; RefreshAuto(); });
             CornerButton(root, "Skip ›", new Vector2(-70, -38), Skip);
             RefreshAuto();
@@ -202,8 +217,11 @@ namespace Wanxi.ComicTemplate {
             if (panel.image == null) Debug.LogWarning($"Comic panel {index + 1} on page {PageIndex + 1} has no image.");
 
             var holder = NewRect("Panel " + (index + 1), parent, Vector2.zero, Vector2.zero);
+            pv.Holder = holder;
             pv.Shadow = ComicQuad.Create("Shadow", holder, new Color(0, 0, 0, .2f));
             pv.Border = ComicQuad.Create("Ink border", holder, data.ink);
+            // Paper inside the border, so a faded picture shows paper rather than ink.
+            pv.Backing = ComicQuad.Create("Panel paper", holder, data.paper);
             pv.Picture = ComicQuad.Create("Picture", holder, Color.white, panel.image);
             if (panel.image == null) pv.Picture.color = new Color(.82f, .8f, .78f);
             if (panel.layers != null)
@@ -213,6 +231,25 @@ namespace Wanxi.ComicTemplate {
                     pv.Layers.Add(new Layer { Quad = q, Depth = l.depth, Breakout = l.breakFrame });
                 }
             foreach (var l in pv.Layers) if (l.Breakout) l.Quad.transform.SetParent(parent, false);
+            if (Decorate != null && !string.IsNullOrEmpty(panel.id)) {
+                var host = NewRect("Panel artwork " + panel.id, holder, pv.Cover.center, pv.Cover.size);
+                var raw = host.gameObject.AddComponent<RawImage>();
+                raw.texture = panel.image;
+                raw.raycastTarget = false;
+                Decorate(raw, panel);
+                raw.enabled = false; // the quad draws the picture; the host only carries what was added
+                if (host.childCount == 0) Destroy(host.gameObject);
+                else {
+                    pv.Overlay = host;
+                    pv.OverlayGroup = host.gameObject.AddComponent<CanvasGroup>();
+                    pv.OverlayGroup.blocksRaycasts = false;
+                    // On a full-page pop, the translation must mask the printed text even mid-fade.
+                    // Fade the panel paper off the assembled image instead of fading its layers separately.
+                    pv.FadeAsUnit = slotCount == 1 && pv.Enter == ComicEnter.Pop;
+                    if (pv.FadeAsUnit) pv.Backing.transform.SetAsLastSibling();
+                    pv.OverlayGroup.alpha = pv.FadeAsUnit ? 1 : 0;
+                }
+            }
             UpdatePanel(pv);
             return pv;
         }
@@ -270,6 +307,7 @@ namespace Wanxi.ComicTemplate {
             float enterSeconds = Mathf.Max(.05f, timing.enterSeconds);
             bool impactDone = false;
             pv.Visible = true;
+            if (pv.Data.video != null) StartVideo(pv);
             float elapsed = 0, total = delay + enterSeconds;
             if (camSeconds > total) total = camSeconds;
             while (elapsed < total) {
@@ -330,18 +368,24 @@ namespace Wanxi.ComicTemplate {
             var startPos = leaving.Root.anchoredPosition;
             var startScale = leaving.Root.localScale;
             camCentre = firstCentre; camZoom = firstZoom; ResetDrift();
+            bool up = data.turn == ComicTurn.Up;
+            // Left: flung aside and tilted. Up: scrolled off the top, the next page rising from below.
+            var outward = up ? new Vector2(40, 1150) : new Vector2(-1900, 140);
+            var inward = up ? new Vector2(-30, -1150) : new Vector2(1900, -90);
+            float outTilt = up ? 2 : 6, inTilt = up ? -1.5f : -4;
             yield return Tween(timing.pageSeconds, t => {
                 float outE = t * t * t;
-                leaving.Root.anchoredPosition = startPos + new Vector2(-1900, 140) * outE;
+                leaving.Root.anchoredPosition = startPos + outward * outE;
                 leaving.Root.localScale = startScale;
-                leaving.Root.localEulerAngles = new Vector3(0, 0, 6 * outE);
+                leaving.Root.localEulerAngles = new Vector3(0, 0, outTilt * outE);
                 leaving.Group.alpha = 1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.45f, 1, t));
                 float inE = 1 - Mathf.Pow(1 - Mathf.Clamp01((t - .2f) / .8f), 3);
-                pageSlide = new Vector2(1900, -90) * (1 - inE);
-                pageTilt = -4 * (1 - inE);
+                pageSlide = inward * (1 - inE);
+                pageTilt = inTilt * (1 - inE);
             });
             pageSlide = Vector2.zero;
             pageTilt = 0;
+            ReleaseVideos(leaving);
             Destroy(leaving.Root.gameObject);
             leaving = null;
             hurry = false;
@@ -395,7 +439,7 @@ namespace Wanxi.ComicTemplate {
             }
             hint.enabled = WaitingForInput;
             if (WaitingForInput) {
-                var c = hint.color;
+                var c = hintInk;
                 c.a = .45f + .4f * Mathf.Sin(Time.unscaledTime * 4f);
                 hint.color = c;
                 hint.rectTransform.anchoredPosition = new Vector2(-46 + 5 * Mathf.Sin(Time.unscaledTime * 4f), 40);
@@ -423,13 +467,21 @@ namespace Wanxi.ComicTemplate {
             Copy(border, pv.Border.Corners);
             Copy(border, pv.Shadow.Corners, new Vector2(7, -9));
             Copy(picture, pv.Picture.Corners);
+            Copy(picture, pv.Backing.Corners);
             var cover = ScaleRect(pv.Cover, pv.Centre, scale);
             cover.position += offset;
 
             float b = pv.Brightness;
-            var tint = new Color(b, b, b * (.94f + .06f * b), alpha);
-            pv.Picture.color = pv.Data.image != null ? tint : new Color(.82f * b, .8f * b, .78f * b, alpha);
+            // Earlier panels either darken, or (white-ground line art) fade back into the paper.
+            var tint = timing.dimToPaper ? new Color(1, 1, 1, alpha * b) : new Color(b, b, b * (.94f + .06f * b), alpha);
+            float paperAlpha = alpha;
+            if (pv.FadeAsUnit) {
+                paperAlpha = 1 - tint.a;
+                tint.a = 1;
+            }
+            pv.Picture.color = pv.Data.image != null ? tint : new Color(.82f, .8f, .78f, alpha);
             pv.Border.color = WithAlpha(data.ink, alpha);
+            pv.Backing.color = WithAlpha(data.paper, paperAlpha);
             pv.Shadow.color = new Color(0, 0, 0, .2f * alpha);
 
             // Parallax from where the camera is relative to the panel (incl. the hold drift).
@@ -444,16 +496,56 @@ namespace Wanxi.ComicTemplate {
                     // Unclipped: fills the whole image rect, fades in once the panel has landed.
                     SetRect(l.Quad.Corners, new Rect(cover.position - l.Quad.UvShift, cover.size));
                     l.Quad.UvShift = Vector2.zero;
-                    l.Quad.color = new Color(b, b, b, Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.7f, 1, e)));
+                    l.Quad.color = new Color(tint.r, tint.g, tint.b, tint.a * Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.7f, 1, e)));
                 } else {
                     Copy(picture, l.Quad.Corners);
                     l.Quad.color = tint;
                 }
                 l.Quad.Refresh();
             }
+            if (pv.Overlay != null) {
+                // Same transform as the picture: scale about the panel centre, entry offset, parallax.
+                pv.Overlay.anchoredPosition = pv.Centre + (pv.Cover.center - pv.Centre) * scale + offset - pv.Picture.UvShift;
+                pv.Overlay.localScale = Vector3.one * scale;
+                if (!pv.FadeAsUnit) pv.OverlayGroup.alpha = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.85f, 1, e));
+            }
             pv.Shadow.Refresh();
             pv.Border.Refresh();
+            pv.Backing.Refresh();
             pv.Picture.Refresh();
+        }
+
+        // Plays the panel's clip into a texture of its own; the still image stays up until the first frame.
+        // Game-time playback, so the settings notebook (timeScale 0) pauses it too.
+        void StartVideo(PanelView pv) {
+            var clip = pv.Data.video;
+            var player = pv.Holder.gameObject.AddComponent<VideoPlayer>();
+            player.playOnAwake = false;
+            player.source = VideoSource.VideoClip;
+            player.clip = clip;
+            player.audioOutputMode = VideoAudioOutputMode.None;
+            player.renderMode = VideoRenderMode.RenderTexture;
+            player.isLooping = false;
+            player.skipOnDrop = true;
+            player.timeUpdateMode = VideoTimeUpdateMode.GameTime;
+            pv.Movie = new RenderTexture((int)clip.width, (int)clip.height, 0, RenderTextureFormat.ARGB32) { name = "Comic panel video" };
+            player.targetTexture = pv.Movie;
+            player.sendFrameReadyEvents = true;
+            player.frameReady += (source, frame) => {
+                if (pv.Picture != null) pv.Picture.Texture = pv.Movie;
+                source.sendFrameReadyEvents = false;
+            };
+            player.prepareCompleted += source => source.Play();
+            player.Prepare();
+            pv.Video = player;
+        }
+
+        static void ReleaseVideos(PageView page) {
+            if (page == null) return;
+            foreach (var pv in page.Panels) {
+                if (pv.Video != null) pv.Video.Stop();
+                if (pv.Movie != null) { pv.Movie.Release(); Destroy(pv.Movie); pv.Movie = null; }
+            }
         }
 
         // Collapses the far side of the quad onto its entry edge, so the panel wipes in along slanted edges.
@@ -536,7 +628,11 @@ namespace Wanxi.ComicTemplate {
             if (DestroyOnFinish) Destroy(gameObject);
         }
 
-        void OnDestroy() => EscapeRouter.ClearFallback(this);
+        void OnDestroy() {
+            EscapeRouter.ClearFallback(this);
+            ReleaseVideos(current);
+            ReleaseVideos(leaving);
+        }
 
         // ---------- small UI helpers ----------
 
