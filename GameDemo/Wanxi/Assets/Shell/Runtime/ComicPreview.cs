@@ -22,9 +22,8 @@ namespace Wanxi.Game {
             public readonly bool Comparison;
             public readonly ActionBeat[] Actions;
             public readonly bool Choice;
-            public readonly string Cutscene;   // played full-screen with the comic cutscene template
             public Spread(string title, string[] art, string clip = null, int videoPanel = 0,
-                bool comparison = false, ActionBeat[] actions = null, bool choice = false, string cutscene = null) {
+                bool comparison = false, ActionBeat[] actions = null, bool choice = false) {
                 Title = title;
                 Art = art;
                 Clip = clip;
@@ -32,7 +31,6 @@ namespace Wanxi.Game {
                 Comparison = comparison;
                 Actions = actions;
                 Choice = choice;
-                Cutscene = cutscene;
             }
         }
 
@@ -58,8 +56,6 @@ namespace Wanxi.Game {
         static Spread Still(string title, params string[] art) => new Spread(title, art);
         static Spread Film(string title, string clip, params string[] art) => new Spread(title, art, clip);
         static Spread Compare(string title, params string[] art) => new Spread(title, art, comparison: true);
-        // A comic page sequence (see ChapterComics); the poster stays underneath as the page's art.
-        static Spread Comic(string title, string cutscene, string poster) => new Spread(title, new[] { poster }, cutscene: cutscene);
         static Spread Do(string title, string art, bool choice, params ActionBeat[] actions) =>
             new Spread(title, new[] { art }, actions: actions, choice: choice);
 
@@ -193,10 +189,7 @@ namespace Wanxi.Game {
             Pages[index].Art[0] == "27" && Pages[index].Actions == null;
         static bool IsDiary(Spread spread) => spread.Art[0].StartsWith("Diary", StringComparison.Ordinal);
         bool IsTape => Pages[index].Art[0] == "SealedBox";
-        bool IsCutscene => Pages[index].Cutscene != null;
-        Wanxi.ComicTemplate.IComicSequence cutscene;
-        bool cutsceneDone;
-        bool CanAdvance => IsCutscene ? cutsceneDone : IsDiary(Pages[index]) && !DemoChapterFlow.UseLegacyValidation ? diaryFinished :
+        bool CanAdvance => IsDiary(Pages[index]) && !DemoChapterFlow.UseLegacyValidation ? diaryFinished :
             IsNoteIntro ? noteIntroFinished : IsArgumentTiming ? argument != null && argument.Finished : IsTape ? tapeOpened : IsFridge ? fridgeReadyToAdvance :
             Pages[index].Actions == null || actionStage[index] == Pages[index].Actions.Length;
         internal string CurrentAct => act.Id;
@@ -225,19 +218,27 @@ namespace Wanxi.Game {
                 if (act.Id == "conflict")
                     Pages = new[] { Still("Unread Messages", "26"), Still("At Odds", "27"), diary };
                 if (act.Id == "argument") Pages = new[] { Still("At Odds", "27"), diary };
-                // Chapter 6 reads as two comic sequences instead of mixed stills, films and buttons.
-                if (act.Id == "growth") Pages = new[] { Comic("Growing Apart", ChapterComics.Growth, "28") };
-                if (act.Id == "reunion") Pages = new[] { Comic("Meeting Again", ChapterComics.Reunion, "33A") };
+                if (act.Id == "reunion")
+                    Pages = new[] {
+                        act.Pages[0], act.Pages[1], act.Pages[2],
+                        Still("Game Expo · On Stage", "ExpoLin"),
+                        Still("Game Expo · In the Crowd", "ExpoXia"),
+                        Still("After the Show", "PhoneSleep"),
+                        Still("A New Message", "PhoneMessage")
+                    };
             }
-            // Each note on the fridge opens one memory as a comic sequence (fish → cake → dress).
             if (DailyFridge) Pages = new[] {
                 Still("The First Note", "14", "15"),
                 Still("The Fridge", "FridgeClean"),
-                Comic("Watching the Fish", ChapterComics.DailyFish, "13"),
+                Still("Watching the Fish", "12", "13"),
+                Film("A School of Fish", "FishMove", "Aquarium", "Fish"),
                 Still("The Fridge", "FridgeClean"),
-                Comic("Getting Ready", ChapterComics.DailyCake, "18"),
+                Still("Getting Ready", "18"),
+                Still("Fresh from the Oven", "19"),
                 Still("The Fridge", "FridgeClean"),
-                Comic("Trying On a Dress", ChapterComics.DailyDress, "20")
+                Still("Trying On a Dress", "20", "21"),
+                Film("The Hem", "DressMove", "22"),
+                Still("Lin Wan's Reply", "22A")
             };
             LeanTween.init(2000);
             if (Camera.main != null) Camera.main.backgroundColor = Paper;
@@ -399,7 +400,6 @@ namespace Wanxi.Game {
             if (Intro != null && !Intro.Finished) return;
             if (EscapeRouter.ConsumedThisFrame) return;
             if (paused || ending || index < 0) return;
-            if (cutscene != null) return; // the comic sequence reads its own clicks, keys and wheel
             if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.RightArrow)) Advance();
             else if (Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.LeftArrow)) Move(-1);
             else Scroll(Input.mouseScrollDelta.y);
@@ -471,7 +471,6 @@ namespace Wanxi.Game {
         }
 
         void Home() {
-            StopCutscene();
             GameShell.ReturnToChapters = true;
             SceneManager.LoadScene("MainMenu");
         }
@@ -479,8 +478,6 @@ namespace Wanxi.Game {
         void Show(int pageIndex, int direction) {
             if (sequence != null) StopCoroutine(sequence);
             StopVideo();
-            StopCutscene();
-            cutsceneDone = false;
             if (outgoing != null) {
                 outgoing.gameObject.SetActive(false);
                 Destroy(outgoing.gameObject);
@@ -528,9 +525,6 @@ namespace Wanxi.Game {
             if (IsChat) {
                 BuildChat();
                 return;
-            } else if (IsCutscene) {
-                frames.Add(AddPanel(art[0], Vector2.zero, new Vector2(1172, 654)));
-                StartCutscene(spread);
             } else if (IsNoteIntro) {
                 frames.Add(AddPanel("14", Vector2.zero, new Vector2(1172, 654)));
             } else if (IsTape) {
@@ -708,9 +702,7 @@ namespace Wanxi.Game {
             layer.localScale = Vector3.one * (size.x / 804);
             if (phone) {
                 layer.localEulerAngles = new Vector3(0, 0, 24.2f);
-                // Cover the tallest printed strokes while keeping the English baseline unchanged.
-                var paper = GameArt.Rect("Message background", layer, Vector2.up, new Vector2(262, 64))
-                    .gameObject.AddComponent<Image>();
+                var paper = layer.gameObject.AddComponent<Image>();
                 paper.color = GameArt.Hex("FFE7DA");
                 paper.raycastTarget = false;
             } else {
@@ -906,36 +898,7 @@ namespace Wanxi.Game {
         void OnDestroy() {
             ChapterPause.Changed -= PausePlayback;
             StopVideo();
-            StopCutscene();
         }
-
-        // Comic sequence over the whole screen; when it ends the chapter moves straight on.
-        void StartCutscene(Spread spread) {
-            int page = index;
-            Action done = () => {
-                cutscene = null;
-                if (this == null || index != page) return;
-                cutsceneDone = true;
-                next.interactable = CanAdvance;
-                Advance();
-            };
-            if (ChapterComics.Reel(spread.Cutscene, out var reel)) {
-                cutscene = ComicReel.Play(reel, done);
-                return;
-            }
-            var player = Wanxi.ComicTemplate.ComicCutscenePlayer.Play(ChapterComics.Load(spread.Cutscene), done);
-            player.Decorate = (host, panel) => LocalizeArtwork(host, panel.id);
-            cutscene = player;
-        }
-
-        void StopCutscene() {
-            if (cutscene == null) return;
-            var running = cutscene as Component;
-            cutscene = null;
-            if (running != null) Destroy(running.gameObject);
-        }
-
-        internal Wanxi.ComicTemplate.IComicSequence Cutscene => cutscene;
     }
 
     sealed class GalleryDrawingDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler {

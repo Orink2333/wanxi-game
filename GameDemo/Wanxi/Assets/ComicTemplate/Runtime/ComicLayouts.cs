@@ -29,8 +29,7 @@ namespace Wanxi.ComicTemplate {
             switch (layout) {
                 case ComicLayout.Single: return 1;
                 case ComicLayout.TwoStacked:
-                case ComicLayout.TwoSide:
-                case ComicLayout.TwoStagger: return 2;
+                case ComicLayout.TwoSide: return 2;
                 case ComicLayout.ThreeHero:
                 case ComicLayout.ThreeSide:
                 case ComicLayout.ThreeStrips: return 3;
@@ -65,17 +64,6 @@ namespace Wanxi.ComicTemplate {
                     var d = V(.5f, 1);
                     quads.Add(new[] { bottom, left, top, d });
                     quads.Add(new[] { bottom, d, top, right });
-                    break;
-                }
-                case ComicLayout.TwoStagger: {
-                    // Two near-16:9 panels: upper left, then lower right overlapping its corner,
-                    // so wide illustrations keep almost all of their picture.
-                    var aBottom = new Line(new Vector2(0, .41f), Vector2.right);
-                    var aRight = V(.63f, 1);
-                    var bTop = new Line(new Vector2(0, .59f), Vector2.right);
-                    var bLeft = V(.37f, 1);
-                    quads.Add(new[] { aBottom, left, top, aRight });
-                    quads.Add(new[] { bottom, bLeft, bTop, right });
                     break;
                 }
                 case ComicLayout.ThreeHero: {

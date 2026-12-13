@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Video;
 
 namespace Wanxi.ComicTemplate {
     // 漫画过场模板的数据。美术组只需要：新建一个 ComicCutscene（右键 Create > Wanxi > 漫画过场），
@@ -12,7 +11,6 @@ namespace Wanxi.ComicTemplate {
         [Tooltip("页面纸色（格子之间的缝）")] public Color paper = new Color32(0xF6, 0xEE, 0xE3, 0xFF);
         [Tooltip("格子描边颜色")] public Color ink = new Color32(0x2D, 0x24, 0x22, 0xFF);
         [Tooltip("屏幕底色（翻页时露出）")] public Color backdrop = new Color32(0x1E, 0x19, 0x18, 0xFF);
-        [Tooltip("翻页方向：向左甩开，或向上滚走（适合竖向阅读的章节）")] public ComicTurn turn = ComicTurn.Left;
         public ComicTiming timing = new ComicTiming();
         public List<ComicPage> pages = new List<ComicPage>();
 
@@ -29,13 +27,7 @@ namespace Wanxi.ComicTemplate {
         [InspectorName("上一大 + 下两小")] ThreeHero,
         [InspectorName("左一大 + 右两小")] ThreeSide,
         [InspectorName("三竖条")] ThreeStrips,
-        [InspectorName("四格")] Four,
-        [InspectorName("错落两格（接近 16:9）")] TwoStagger
-    }
-
-    public enum ComicTurn {
-        [InspectorName("向左甩开")] Left,
-        [InspectorName("向上滚走")] Up
+        [InspectorName("四格")] Four
     }
 
     public enum ComicEnter {
@@ -67,8 +59,6 @@ namespace Wanxi.ComicTemplate {
     [Serializable]
     public sealed class ComicPanel {
         [Tooltip("这一格的 16:9 横版图")] public Texture2D image;
-        [Tooltip("可选：格子落定后在格内播放的短视频，播完停在最后一帧；image 作为封面")] public VideoClip video;
-        [Tooltip("可选：给程序用的编号（例如原图名），用于在图上叠加译文或修补")] public string id = "";
         [Tooltip("可选：抠好的透明图层（人物、前景），按深度做视差")] public List<ComicLayer> layers = new List<ComicLayer>();
         public ComicEnter enter = ComicEnter.Auto;
         public ComicImpact impact = ComicImpact.None;
@@ -92,7 +82,6 @@ namespace Wanxi.ComicTemplate {
         [Tooltip("翻到下一页")] public float pageSeconds = .65f;
         [Tooltip("自动播放每格默认停留")] public float autoHold = 1.8f;
         [Tooltip("旧格子变暗到的亮度")] [Range(.2f, 1)] public float dimTo = .6f;
-        [Tooltip("旧格子褪向纸色而不是变暗（适合白底线稿）")] public bool dimToPaper;
         [Tooltip("视差强度（像素）")] public float parallax = 26f;
         [Tooltip("格子之间的缝（像素）")] public float gutter = 14f;
         [Tooltip("格子描边（像素）")] public float border = 4f;
