@@ -377,7 +377,8 @@ namespace Wanxi.Game {
             var glassMask = Raw("Mirror glass", mirror, new Vector2(0, 20), new Vector2(1080, 740), ArchMask);
             glassMask.color = Color.white;
             glassMask.gameObject.AddComponent<Mask>().showMaskGraphic = true;
-            var reply = Raw("22 her reply", glassMask.rectTransform, Vector2.zero, new Vector2(1040, 700), Load("22"));
+            // Hold the first frame of DressMove until playback starts. Still 22 already shows the reaction bubble.
+            var reply = Raw("22 her reply", glassMask.rectTransform, Vector2.zero, new Vector2(1040, 700), Load("DressOpening"));
             Cover(reply, new Vector2(1040, 700), 1, new Vector2(.5f, .5f));
             var glint = Img("Glint", glassMask.rectTransform, Vector2.zero, new Vector2(150, 900), new Color(1, 1, 1, .38f));
             glint.rectTransform.localEulerAngles = new Vector3(0, 0, -21.5f);

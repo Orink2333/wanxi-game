@@ -708,7 +708,9 @@ namespace Wanxi.Game {
             layer.localScale = Vector3.one * (size.x / 804);
             if (phone) {
                 layer.localEulerAngles = new Vector3(0, 0, 24.2f);
-                var paper = layer.gameObject.AddComponent<Image>();
+                // Cover the tallest printed strokes while keeping the English baseline unchanged.
+                var paper = GameArt.Rect("Message background", layer, Vector2.up, new Vector2(262, 64))
+                    .gameObject.AddComponent<Image>();
                 paper.color = GameArt.Hex("FFE7DA");
                 paper.raycastTarget = false;
             } else {

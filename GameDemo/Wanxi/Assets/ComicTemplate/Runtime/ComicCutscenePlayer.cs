@@ -78,6 +78,7 @@ namespace Wanxi.ComicTemplate {
             public ComicPanel Data;
             public RectTransform Holder, Overlay;
             public CanvasGroup OverlayGroup;
+            public bool FadeAsUnit;
             public VideoPlayer Video;
             public RenderTexture Movie;
             public Vector2[] Final, FinalBorder;
@@ -242,7 +243,11 @@ namespace Wanxi.ComicTemplate {
                     pv.Overlay = host;
                     pv.OverlayGroup = host.gameObject.AddComponent<CanvasGroup>();
                     pv.OverlayGroup.blocksRaycasts = false;
-                    pv.OverlayGroup.alpha = 0;
+                    // On a full-page pop, the translation must mask the printed text even mid-fade.
+                    // Fade the panel paper off the assembled image instead of fading its layers separately.
+                    pv.FadeAsUnit = slotCount == 1 && pv.Enter == ComicEnter.Pop;
+                    if (pv.FadeAsUnit) pv.Backing.transform.SetAsLastSibling();
+                    pv.OverlayGroup.alpha = pv.FadeAsUnit ? 1 : 0;
                 }
             }
             UpdatePanel(pv);
@@ -469,9 +474,14 @@ namespace Wanxi.ComicTemplate {
             float b = pv.Brightness;
             // Earlier panels either darken, or (white-ground line art) fade back into the paper.
             var tint = timing.dimToPaper ? new Color(1, 1, 1, alpha * b) : new Color(b, b, b * (.94f + .06f * b), alpha);
+            float paperAlpha = alpha;
+            if (pv.FadeAsUnit) {
+                paperAlpha = 1 - tint.a;
+                tint.a = 1;
+            }
             pv.Picture.color = pv.Data.image != null ? tint : new Color(.82f, .8f, .78f, alpha);
             pv.Border.color = WithAlpha(data.ink, alpha);
-            pv.Backing.color = WithAlpha(data.paper, alpha);
+            pv.Backing.color = WithAlpha(data.paper, paperAlpha);
             pv.Shadow.color = new Color(0, 0, 0, .2f * alpha);
 
             // Parallax from where the camera is relative to the panel (incl. the hold drift).
@@ -497,7 +507,7 @@ namespace Wanxi.ComicTemplate {
                 // Same transform as the picture: scale about the panel centre, entry offset, parallax.
                 pv.Overlay.anchoredPosition = pv.Centre + (pv.Cover.center - pv.Centre) * scale + offset - pv.Picture.UvShift;
                 pv.Overlay.localScale = Vector3.one * scale;
-                pv.OverlayGroup.alpha = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.85f, 1, e));
+                if (!pv.FadeAsUnit) pv.OverlayGroup.alpha = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.85f, 1, e));
             }
             pv.Shadow.Refresh();
             pv.Border.Refresh();
