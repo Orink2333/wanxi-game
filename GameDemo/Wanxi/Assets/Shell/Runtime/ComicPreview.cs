@@ -463,11 +463,7 @@ namespace Wanxi.Game {
             StopVideo();
             if (sequence != null) StopCoroutine(sequence);
             chapterInput.gameObject.SetActive(false);
-            var sheet = GameArt.Rect("Ending", chapterInput.transform.parent, Vector2.zero, new Vector2(800, 330));
-            HandText("Ending title", sheet, "Dusk & Night", new Vector2(0, 80), new Vector2(660, 120), 55);
-            var button = GameArt.Button("return", sheet, "Chapters", new Vector2(0, -74),
-                new Vector2(240, 62), Home, true, 27);
-            button.GetComponentInChildren<Text>().font = GameArt.ChineseHand;
+            SceneManager.LoadScene(Wanxi.Credits.CreditsDemo.SceneName);
         }
 
         void Home() {

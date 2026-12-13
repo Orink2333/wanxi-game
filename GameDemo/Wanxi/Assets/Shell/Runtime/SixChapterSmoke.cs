@@ -41,7 +41,15 @@ namespace Wanxi.Game {
 
             yield return PlayComics("daily", "conflict", "growth", "reunion");
             if (!passed) yield break;
-            if (!Require(GameObject.Find("Ending") != null, "Finale did not show ending")) yield break;
+            if (!Require(SceneManager.GetActiveScene().name == Wanxi.Credits.CreditsDemo.SceneName,
+                "Reunion did not open the end credits")) yield break;
+            var credits = FindObjectOfType<Wanxi.Credits.CreditsRoll>();
+            if (!Require(credits != null, "Credits roll missing after reunion")) yield break;
+            float deadline = Time.realtimeSinceStartup + 8;
+            while (credits.Elapsed <= 0 && Time.realtimeSinceStartup < deadline) yield return null;
+            if (!Require(credits.Elapsed > 0 && credits.Headings.Count > 0,
+                "Credits did not start scrolling after reunion")) yield break;
+            Debug.Log($"WANXI_SIX_CREDITS_PASS {credits.Headings.Count} sections, song {credits.Music?.length:0.0}s");
             if(!Require(TitleDesk.Current==TitleDesk.Before,"Opening desk missing after ending"))yield break;
             Debug.Log("WANXI_TITLE_FLOW_PASS");
             Debug.Log("WANXI_SIX_CHAPTERS_PASS");
@@ -134,7 +142,7 @@ namespace Wanxi.Game {
                     id=="growth" || id=="reunion" ? TitleDesk.Solo : TitleDesk.Before;
                 if(!Require(TitleDesk.Current==expectedDesk,"Wrong title desk during "+id))yield break;
                 var comic = FindObjectOfType<ComicPreview>();
-                while (comic != null && comic.isActiveAndEnabled && GameObject.Find("Ending") == null) {
+                while (comic != null && comic.isActiveAndEnabled) {
                     // Comic sequences (chapter 4 memories, chapter 6): auto-play fast, shoot each held panel.
                     var pages = comic.Cutscene;
                     if (pages != null) {
