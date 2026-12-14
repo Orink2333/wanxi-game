@@ -15,8 +15,9 @@ Shader "Wanxi/StudioDrawing" {
    v vert(a i){v o;o.local=i.vertex;o.vertex=UnityObjectToClipPos(i.vertex);o.uv=i.uv;o.color=i.color;return o;}
    fixed4 frag(v i):SV_Target {fixed4 c=tex2D(_MainTex,_ArtRect.xy+i.uv*_ArtRect.zw);float reveal=tex2D(_Reveal,i.uv).r;
     float edge=smoothstep(0,.07,min(min(i.uv.x,1-i.uv.x),min(i.uv.y,1-i.uv.y)));
-    float3 paper=tex2D(_MainTex,float2(.82,_ArtRect.y+i.uv.y*_ArtRect.w)).rgb;
-    c.rgb=lerp(c.rgb,max(c.rgb,paper),edge*(1-reveal)*.85);
+    float strokeInk=smoothstep(.015,.185,1-c.r);
+    c.rgb=float3(.23,.13,.085);
+    c.a=strokeInk*edge*lerp(.16,1,reveal);
     c*=i.color;
     #ifdef UNITY_UI_CLIP_RECT
     c.a*=UnityGet2DClipping(i.local.xy,_ClipRect);

@@ -14,7 +14,7 @@ namespace Wanxi.Game {
   public Texture RevealTexture=>mask;
   public Vector2 LastUV {get;private set;}
   readonly List<Vector2> points=new List<Vector2>();
-  ScratchCardGrid grid;RenderTexture mask,scratch;Material painting,brush,pencilInk,paperPatch;RectTransform paper;Vector2 previous;bool inside,ready;
+  ScratchCardGrid grid;RenderTexture mask,scratch;Material painting,brush;RectTransform paper;Vector2 previous;bool inside,ready;
   const float Radius=.105f;
   public void Build(StudioChapter chapter,RawImage board,Rect artRect){
    Chapter=chapter;paper=(RectTransform)transform;revealedAt=.50f;
@@ -23,7 +23,7 @@ namespace Wanxi.Game {
    mask=CreateMask();scratch=CreateMask();Clear(mask,Color.black);Clear(scratch,Color.black);
    painting=new Material(Shader.Find("Wanxi/StudioDrawing"));painting.SetTexture("_Reveal",mask);
    brush=new Material(Shader.Find("Wanxi/StudioPencilBrush"));brush.SetFloat("_Radius",Radius);brush.SetFloat("_Aspect",paper.rect.width/paper.rect.height);
-   var image=GetComponent<RawImage>();image.texture=board.texture;image.material=painting;
+   var image=GetComponent<RawImage>();image.texture=Resources.Load<Texture2D>("StudioLife/lily-drawing-board");image.material=painting;
    painting.SetVector("_ArtRect",new Vector4(artRect.x,artRect.y,artRect.width,artRect.height));
    ready=true;
    if(Chapter.State.sketchPoints!=null&&Chapter.State.sketchPoints.Length>0){
@@ -31,29 +31,20 @@ namespace Wanxi.Game {
    }else if(Chapter.State.strokes==2){Clear(mask,Color.white);}
   }
   void BuildPencil(RawImage board) {
-   var shader = Resources.Load<Shader>("StudioLife/DrawingPencil");
-   pencilInk = new Material(shader);
-   paperPatch = new Material(shader);
-   paperPatch.SetFloat("_Patch", 1f);
-   var crop = new Rect(1092f/1672, 147f/941, 350f/1672, 246f/941);
-   var size = board.rectTransform.sizeDelta;
-   var origin = (crop.center - Vector2.one * .5f) * size;
-   var clean = Layer("Paper at the resting pencil position", paperPatch);
-   clean.rectTransform.anchoredPosition = origin;
-   var image = Layer("Drawing pencil", pencilInk);
-   pencil = image.rectTransform;
-   var tip = new Vector2(1152f/1672, 1f - 591f/941);
-   pencil.pivot = (tip - crop.min) / crop.size;
-   pencil.anchoredPosition = (tip - Vector2.one * .5f) * size;
-
-   RawImage Layer(string name, Material material) {
-    var graphic = GameArt.Rect(name, board.transform.parent, origin, crop.size * size).gameObject.AddComponent<RawImage>();
-    graphic.texture = board.texture;
-    graphic.uvRect = crop;
-    graphic.material = material;
-    graphic.raycastTarget = false;
-    return graphic;
-   }
+   var bounds=board.rectTransform;
+   bounds.gameObject.AddComponent<RectMask2D>();
+   var hand=GameArt.Rect("Drawing hand",bounds,Vector2.zero,bounds.sizeDelta).gameObject.AddComponent<RawImage>();
+   hand.texture=Resources.Load<Texture2D>("StudioLife/hand");
+   hand.raycastTarget=false;
+   pencil=hand.rectTransform;
+   pencil.pivot=new Vector2(850f/2276,1-784f/1280);
+   pencil.anchoredPosition=(pencil.pivot-Vector2.one*.5f)*bounds.sizeDelta;
+   // Extend the cuff to the edge of the shot even on the topmost strokes.
+   var sleeve=GameArt.Rect("Sleeve",pencil,new Vector2(0,-204),new Vector2(1440,408)).gameObject.AddComponent<RawImage>();
+   sleeve.texture=hand.texture;
+   sleeve.uvRect=new Rect(0,.001f,1,.002f);
+   sleeve.rectTransform.anchorMin=sleeve.rectTransform.anchorMax=new Vector2(.5f,0);
+   sleeve.raycastTarget=false;
   }
   Vector2 PaperPosition(Vector2 uv) => paper.anchoredPosition + (uv - Vector2.one * .5f) * paper.sizeDelta;
   static RenderTexture CreateMask(){var t=new RenderTexture(512,512,0,RenderTextureFormat.ARGB32){filterMode=FilterMode.Bilinear,wrapMode=TextureWrapMode.Clamp};t.Create();return t;}
@@ -61,9 +52,9 @@ namespace Wanxi.Game {
   public override float GetRevealProgress()=>grid.Valid?grid.GetVisitedPercent():0;
   bool Allowed=>ready&&Chapter.InteractiveReady&&Chapter.PageIndex==2;
   bool UV(PointerEventData e,out Vector2 p){RectTransformUtility.ScreenPointToLocalPointInRectangle(paper,e.position,e.pressEventCamera??Camera.main,out var local);p=(local-paper.rect.min)/paper.rect.size;return p.x>=0&&p.x<=1&&p.y>=0&&p.y<=1;}
-  public void OnPointerDown(PointerEventData e){if(!Allowed||e.button!=PointerEventData.InputButton.Left||!UV(e,out var uv))return;Pressed=true;previous=uv;points.Add(new Vector2(-1,-1));DrawTo(uv);}
+  public void OnPointerDown(PointerEventData e){if(!Allowed||e.button!=PointerEventData.InputButton.Left||!UV(e,out var uv))return;Pressed=true;GameSfx.Play("drawing_start", .30f, .18f);previous=uv;points.Add(new Vector2(-1,-1));DrawTo(uv);}
   public void OnDrag(PointerEventData e){if(!Pressed||!Allowed)return;if(UV(e,out var uv)){DrawTo(uv);}else {previous=new Vector2(-1,-1);}}
-  public void OnPointerUp(PointerEventData e){if(!Pressed)return;Pressed=false;Chapter.SaveDrawing(points.ToArray(),GetRevealProgress());}
+  public void OnPointerUp(PointerEventData e){if(!Pressed)return;Pressed=false;GameSfx.EndDrawing();pencil.anchoredPosition=PaperPosition(new Vector2(1.08f,.12f));Chapter.SaveDrawing(points.ToArray(),GetRevealProgress());}
   void DrawTo(Vector2 uv){if(previous.x<0)previous=uv;Paint(previous,uv);points.Add(uv);previous=LastUV=uv;Chapter.PencilMoved();
    if(pencil!=null){pencil.anchoredPosition=PaperPosition(uv);pencil.localRotation=Quaternion.Euler(0,0,Mathf.Clamp((uv.x-.5f)*6,-3,3));}
    OnRevealProgressChanged();Chapter.DrawingProgress(GetRevealProgress());
@@ -73,7 +64,7 @@ namespace Wanxi.Game {
   }
   public void OnPointerEnter(PointerEventData e){inside=true;}
   public void OnPointerExit(PointerEventData e){inside=false;}
-  void Update(){if(Pressed&&!Allowed){Pressed=false;Chapter.SaveDrawing(points.ToArray(),GetRevealProgress());}if(!GameSettings.Testing&&inside&&!Pressed&&Allowed&&UV(new PointerEventData(EventSystem.current){position=Input.mousePosition},out var uv)&&pencil!=null)pencil.anchoredPosition=Vector2.Lerp(pencil.anchoredPosition,PaperPosition(uv),1-Mathf.Exp(-18*Time.unscaledDeltaTime));}
-  void OnDestroy(){foreach(var t in new[]{mask,scratch})if(t!=null){t.Release();Destroy(t);}if(painting!=null)Destroy(painting);if(brush!=null)Destroy(brush);if(pencilInk!=null)Destroy(pencilInk);if(paperPatch!=null)Destroy(paperPatch);}
+  void Update(){if(Pressed&&!Allowed){Pressed=false;GameSfx.EndDrawing();pencil.anchoredPosition=PaperPosition(new Vector2(1.08f,.12f));Chapter.SaveDrawing(points.ToArray(),GetRevealProgress());}if(!GameSettings.Testing&&inside&&!Pressed&&Allowed&&UV(new PointerEventData(EventSystem.current){position=Input.mousePosition},out var uv)&&pencil!=null)pencil.anchoredPosition=Vector2.Lerp(pencil.anchoredPosition,PaperPosition(uv),1-Mathf.Exp(-18*Time.unscaledDeltaTime));}
+  void OnDestroy(){GameSfx.EndDrawing();foreach(var t in new[]{mask,scratch})if(t!=null){t.Release();Destroy(t);}if(painting!=null)Destroy(painting);if(brush!=null)Destroy(brush);}
  }
 }

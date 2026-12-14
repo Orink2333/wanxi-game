@@ -28,12 +28,16 @@ namespace Wanxi.Game {
   public bool UsedPrewarmedDesk {get;private set;}
   public readonly Vector2 HomePosition=new Vector2(-561.80435f,411.73913f);
   public readonly Vector2 FocusPosition=new Vector2(35,-2);
-  public void Build(CanvasGroup controls){
+  bool paused;
+  public void Build(CanvasGroup controls,bool chapter=false){
+   paused=chapter;
    foreach(var p in JsonUtility.FromJson<Atlas>(Resources.Load<TextAsset>("SettingsBook/catalog").text).entries)parts[p.id]=p;
    UsedPrewarmedDesk=SettingsDeskCache.Ready;SettingsDeskCache.Prepare();Texture=SettingsDeskCache.Atlas;CleanPlate=SettingsDeskCache.Plate;BookCutout=SettingsDeskCache.Cutout;cleanDesk=SettingsDeskCache.Clean;softDesk=SettingsDeskCache.Blurred;GetComponentInParent<Canvas>().additionalShaderChannels|=AdditionalCanvasShaderChannels.TexCoord1;
+   if(!paused){
    Scatter=gameObject.AddComponent<DeskScatter>();Scatter.Build(transform);
    BuildHomeGhost();
    DeskBridge=GameArt.Rect("Original desk notebook seamless bridge",transform,Vector2.zero,new Vector2(1600,900)).gameObject.AddComponent<DeskNotebookBridge>();DeskBridge.Source=SettingsDeskCache.Home;DeskBridge.raycastTarget=false;bookExtract=new Material(Shader.Find("Wanxi/DeskBookExtract"));bookExtract.SetTexture("_Cutout",BookCutout);bookExtract.SetTexture("_Atlas",Texture);var c=parts["cover"];var r=parts["rings"];bookExtract.SetVector("_Cover",new Vector4(c.x,c.y,c.w,c.h));bookExtract.SetVector("_Rings",new Vector4(r.x,r.y,r.w,r.h));bookExtract.SetFloat("_RingHeight",120/r.aspect);DeskBridge.material=bookExtract;
+   }
    Root=GameArt.Rect("Flying approved notebook",transform,FocusPosition,new Vector2(560,746));
    bookOpacity=Root.gameObject.AddComponent<CanvasGroup>();
    Picture("cover",Root,Vector2.zero,560,"Pink rear cover");
@@ -53,6 +57,15 @@ namespace Wanxi.Game {
   BoundNotebookLeaf Leaf(string name,Transform parent,bool back){var rt=GameArt.Rect(name,parent,new Vector2(-250,0),new Vector2(528,710));rt.pivot=new Vector2(0,.5f);var leaf=rt.gameObject.AddComponent<BoundNotebookLeaf>();leaf.raycastTarget=false;return leaf;}
   public void SetFlight(float p){
    // When a staged layout is in use the old baked desk would flash during the flight.
+   if(paused){
+    Flight=Mathf.Clamp01(p);
+    float f=Mathf.SmoothStep(0,1,Flight);
+    bookOpacity.alpha=Mathf.Clamp01(f*4);
+    Root.anchoredPosition=Vector2.Lerp(new Vector2(-100,650),FocusPosition,f);
+    Root.localScale=Vector3.one*Mathf.Lerp(.68f,1,f);
+    Root.localRotation=Quaternion.Euler(0,0,7*(1-f));
+    return;
+   }
    var layout=GameShell.Instance.Layout;
    if(layout!=null){
     Flight=Mathf.Clamp01(p);
@@ -76,13 +89,13 @@ namespace Wanxi.Game {
   void Arrange(RectTransform page){
    Move(page,"settings heading",new Vector2(0,273),new Vector2(440,60),32);
    Move(page,"settings-back",new Vector2(-155,318),new Vector2(110,42),18);
-   var back=GameShell.Instance.Buttons["settings-back"];foreach(var im in back.GetComponentsInChildren<Image>())if(im.transform!=back.transform)im.rectTransform.anchoredPosition=new Vector2(-43,0);
+   var back=page.Find("settings-back");foreach(var im in back.GetComponentsInChildren<Image>())if(im.transform!=back.transform)im.rectTransform.anchoredPosition=new Vector2(-43,0);
    Move(page,"settings-close",new Vector2(219,318),new Vector2(31,31));
    foreach(string id in new[]{"display","audio","reading"})Move(page,"tab-"+id,new Vector2(id=="display"?-150:id=="audio"?0:150,385),new Vector2(120,40),21);
    var audio=page.Find("audio settings");var reading=page.Find("reading settings");var display=page.Find("display settings");
    CompactSlider(audio,"music",145);CompactSlider(audio,"effects",15);CompactSlider(reading,"textSpeed",145);
    foreach(var im in audio.GetComponentsInChildren<Image>())if(im.name.Contains("Music")){im.rectTransform.anchoredPosition=new Vector2(-194,145);im.rectTransform.sizeDelta=new Vector2(25,25);}
-   Move(audio,"audio hint",new Vector2(0,-210),new Vector2(420,85),18);
+   Move(audio,"audio hint",new Vector2(0,paused?-154:-210),new Vector2(420,85),18);
    Move(reading,"reading hint",new Vector2(0,-75),new Vector2(440,150),18);
    Move(display,"fullscreen label",new Vector2(0,145),new Vector2(400,40),22);display.Find("fullscreen label").GetComponent<Text>().alignment=TextAnchor.MiddleCenter;
    Move(display,"fullscreen",new Vector2(0,85),new Vector2(360,55),22);

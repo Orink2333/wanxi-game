@@ -52,6 +52,23 @@ namespace Wanxi.Game {
             Debug.Log($"WANXI_SIX_CREDITS_PASS {credits.Headings.Count} sections, song {credits.Music?.length:0.0}s");
             if(!Require(TitleDesk.Current==TitleDesk.Before,"Opening desk missing after ending"))yield break;
             Debug.Log("WANXI_TITLE_FLOW_PASS");
+            if (!Require(EscapeRouter.Dispatch() && InGameSettings.IsOpen && ChapterPause.IsPaused, "Credits notebook did not open")) yield break;
+            float clock = credits.SongClock;
+            while (InGameSettings.Current.Busy) yield return null;
+            if (!Require(Mathf.Abs(credits.SongClock-clock)<.05f, "Credits moved under settings")) yield break;
+            EscapeRouter.Dispatch();
+            while (InGameSettings.IsOpen) yield return null;
+            yield return new WaitForSecondsRealtime(.45f);
+            if (!Require(!ChapterPause.IsPaused && credits.SongClock>clock, "Credits did not resume")) yield break;
+            Debug.Log("WANXI_CREDITS_NOTEBOOK_PASS");
+            credits.Speed=80;
+            while (!credits.AtEnd) yield return null;
+            credits.RequestFinish();
+            while (GameObject.Find("credits-home")==null) yield return null;
+            GameObject.Find("credits-home").GetComponent<Button>().onClick.Invoke();
+            while (GameShell.Instance==null || !GameShell.Instance.Ready) yield return null;
+            if (!Require(GameShell.Instance.ActivePage=="home" && TitleDesk.Current==TitleDesk.Before, "Credits home failed")) yield break;
+            Debug.Log("WANXI_CREDITS_HOME_PASS");
             Debug.Log("WANXI_SIX_CHAPTERS_PASS");
             Debug.Log($"WANXI_SIX_SMOKE_PASS {Screen.width}x{Screen.height}");
             Application.Quit(0);
@@ -73,7 +90,12 @@ namespace Wanxi.Game {
             while (GameShell.Instance.ActivePage != "chapters" || !GameShell.Instance.Ready) yield return null;
             Capture("cards");
             yield return new WaitForSecondsRealtime(.22f);
-            GameShell.Instance.Buttons["chapter-" + id].onClick.Invoke();
+            var card = GameShell.Instance.Buttons["chapter-" + id];
+            card.GetComponent<PinnedPhoto>().OnPointerEnter(null);
+            yield return new WaitForSecondsRealtime(.34f);
+            Capture("pin");
+            yield return null;
+            card.onClick.Invoke();
         }
 
         IEnumerator CheckHomeArtwork() {
@@ -110,8 +132,25 @@ namespace Wanxi.Game {
             int page = comic.PageIndex;
             GameObject.Find("comic-next").GetComponent<Button>().onClick.Invoke();
             if (!Require(comic.PageIndex == page, "A paused chapter accepted next")) yield break;
-            GameObject.Find("resume").GetComponent<Button>().onClick.Invoke();
-            if (!Require(!comic.EffectsPaused && comic.PageIndex == page, "Continue did not restore the chapter page")) yield break;
+            var pause = InGameSettings.Current;
+            if (!Require(pause != null, "Settings button did not open the notebook")) yield break;
+            while (pause.Busy) yield return null;
+            Capture("pause-book");
+            yield return new WaitForSecondsRealtime(.2f);
+            var film = pause.GetComponentInChildren<NotebookMovie>();
+            foreach(var tab in new[]{"reading","display"}) {
+                var control = pause.GetComponentsInChildren<Button>().Single(b=>b.name=="tab-"+tab);
+                control.onClick.Invoke();
+                if(!Require(film.Busy,"Pause tab did not begin turn")) yield break;
+                yield return new WaitForSecondsRealtime(.42f);
+                Capture("pause-turn-"+tab);
+                while(film.Busy) yield return null;
+                Capture("pause-"+tab);
+                yield return new WaitForSecondsRealtime(.2f);
+            }
+            GameObject.Find("ingame-resume").GetComponent<Button>().onClick.Invoke();
+            while (pause.Busy) yield return null;
+            if(!Require(!ChapterPause.IsPaused && comic.PageIndex==page,"Notebook resume"))yield break;
             Debug.Log("WANXI_SIX_SETTINGS_PASS");
 
             yield return PlayComics("meeting");
@@ -222,7 +261,7 @@ namespace Wanxi.Game {
                             }
                         }
                         if (!Require(comic.PageIndex == sealedPage + 1 &&
-                            GameObject.Find("Story beat").GetComponent<Text>().text == "Lin Wan Opens the Box",
+                            GameObject.Find("Story beat") == null && comic.CurrentBeat == "Knight Opens the Box",
                             "Tearing the tape did not reveal the inside-box shot")) yield break;
                         Debug.Log("WANXI_BOX_TAPE_PASS");
                         yield return new WaitForSecondsRealtime(.55f);
@@ -251,8 +290,8 @@ namespace Wanxi.Game {
                         if (!Require(fridge.IsPlaced(item.Index), "Correct drop did not attach")) yield break;
                         yield return new WaitForSecondsRealtime(.85f);
                         string[] titles = { "Watching the Fish", "Getting Ready", "Trying On a Dress" };
-                        var beat = GameObject.Find("Story beat").GetComponent<Text>();
-                        if (!Require(beat.text == titles[fridgeRound], "Flashbacks did not play in order")) yield break;
+                        var beat = comic.CurrentBeat;
+                        if (!Require(beat == titles[fridgeRound], "Flashbacks did not play in order")) yield break;
                         Debug.Log("WANXI_FRIDGE_PASS " + titles[fridgeRound]);
                         fridgeRound++;
                         continue;

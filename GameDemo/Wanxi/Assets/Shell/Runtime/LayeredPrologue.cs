@@ -57,7 +57,7 @@ namespace Wanxi.Game {
             questionHug=LayeredArt.Image("hug",frames[4],new Vector2(0,-65),470);
             questionBubble=LayeredArt.Image("question",frames[4],new Vector2(-275,285),112);
             questionHeart=LayeredArt.Image("heart",frames[4],new Vector2(335,170),110);
-            questionLine=Line(frames[4],"Florist: Are you two together?");jokeLine=Line(frames[4],"Xia Xi: We're a couple.");
+            questionLine=Line(frames[4],"Florist: Are you two a couple?");jokeLine=Line(frames[4],"Duska: We're a couple.");
             detailFrame=LayeredArt.Image("detail-frame",frames[5],new Vector2(0,30),540);
             var closeup=GameArt.Rect("Embrace close-up crop",frames[5],new Vector2(0,30),new Vector2(1120,500));closeup.gameObject.AddComponent<RectMask2D>();
             detail=LayeredArt.Image("detail",closeup,Vector2.zero,500);detailHeart=LayeredArt.Image("heart",frames[5],new Vector2(480,280),95);
@@ -69,7 +69,14 @@ namespace Wanxi.Game {
         }
         static Text Line(Transform parent,string text){var line=GameArt.Text("Approved story dialogue",parent,text,new Vector2(0,-355),new Vector2(1150,54),27,GameArt.Blue);line.font=GameArt.ChineseHand;return line;}
         public void Enter(int panel){if(panel<0||panel>=Count)return;ActivePanel=panel;Apply(panel,progress[panel],progress[panel],false);}
-        public void Scroll(float wheel){float speed=ActivePanel==1?.075f:.22f;float p=Mathf.Clamp01(target[ActivePanel]-wheel*speed);target[ActivePanel]=p>.9999f?1:p<.0001f?0:p;}
+        public void Scroll(float wheel){float speed=ActivePanel==1?.075f:.22f;float p=Mathf.Clamp01(target[ActivePanel]-wheel*speed);// The turn and embrace are actions, not poses at which the reader can park.
+            if(ActivePanel==4){
+                if (wheel < 0 && target[ActivePanel] < .39f && p >= .39f) p = .39f;
+                else if (wheel < 0 && target[ActivePanel] >= .39f && target[ActivePanel] < .75f) p = .75f;
+                else if (wheel > 0 && target[ActivePanel] > .39f && p < .75f) p = .39f;
+                if(p>.79f && p<1)p=wheel<0?1:.79f;
+            }
+            target[ActivePanel]=p>.9999f?1:p<.0001f?0:p;}
         void Update(){
             if(chapter==null||chapter.PanelIndex>=Count||!chapter.Ready)return;
             int i=ActivePanel;float before=progress[i],p=GameSettings.Data.reduceMotion?target[i]:Mathf.SmoothDamp(before,target[i],ref velocity[i],Mathf.Lerp(.16f,.085f,GameSettings.Data.textSpeed),4.8f,Mathf.Min(.05f,Time.unscaledDeltaTime));
@@ -102,7 +109,9 @@ namespace Wanxi.Game {
                     walk.rectTransform.anchoredPosition=new Vector2(Mathf.Lerp(-1100,-300,Soft(enter)),-75+bob);Opacity(walk,Part(p,0,.08f));
                     walk.rectTransform.localEulerAngles=new Vector3(0,0,GameSettings.Data.reduceMotion?0:Mathf.Sin(travel*Mathf.PI*15)*1.1f);
                     street.rectTransform.anchoredPosition=new Vector2(290-travel*690,30);Opacity(street,Part(p,.22f,.38f));
-                    walkingShop.rectTransform.anchoredPosition=new Vector2(Mathf.Lerp(1240,400,Soft(Part(p,.58f,1))),-20);Opacity(walkingShop,Part(p,.56f,.67f));Cue(before,p,.03f,emit);break;
+                    walkingShop.rectTransform.anchoredPosition=new Vector2(Mathf.Lerp(1240,400,Soft(Part(p,.58f,1))),-20);Opacity(walkingShop,Part(p,.56f,.67f));if (emit && Mathf.FloorToInt(p*16) != Mathf.FloorToInt(before*16))
+                        GameSfx.Play("flower_street_steps", .39f, .16f);
+                    break;
                 }
                 case 2:{
                     float store=Part(p,0,.30f),clerk=Part(p,.32f,.62f),people=Part(p,.65f,1);float y=Mathf.Lerp(-800,-20,Soft(store));
@@ -118,7 +127,7 @@ namespace Wanxi.Game {
                     LinFacingFront=linTurn>=.5f;XiaFacingFront=xiaTurn>=.5f;
                     TurnCard(linCard,linBack,linFront,linTurn,hug,-1);TurnCard(xiaCard,xiaBack,xiaFront,xiaTurn,hug,1);
                     questionHug.rectTransform.localScale=new Vector3(-1,1,1)*Mathf.LerpUnclamped(.96f,1,Spring(hug));Opacity(questionHug,hug);
-                    Pop(questionBubble,ask);Opacity(questionBubble,ask*(1-Part(p,.63f,.78f)));Pop(questionHeart,Part(p,.84f,1));
+                    Pop(questionBubble,ask);Opacity(questionBubble,ask*(1-Part(p,.63f,.75f)));Pop(questionHeart,Part(p,.84f,1));
                     TextOpacity(questionLine,ask*(1-Part(p,.60f,.73f)));TextOpacity(jokeLine,Part(p,.75f,.90f));Cue(before,p,.28f,emit,.6f);Cue(before,p,.79f,emit);break;
                 }
                 case 5:{float t=Part(p,0,.55f);Opacity(detailFrame,t*4);Opacity(detail,t*4);detail.rectTransform.localScale=new Vector3(-1,1,1)*Mathf.Lerp(.94f,1,Soft(t));Pop(detailHeart,Part(p,.59f,1));Cue(before,p,.62f,emit,.7f);break;}

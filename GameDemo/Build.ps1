@@ -30,6 +30,7 @@ Copy-Item -LiteralPath (Join-Path $wanxiProject 'Assets\ThirdParty\LeanTween\Lic
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Research\Arcweave-LICENSE.txt') -Destination (Join-Path $wanxiDestination 'Licenses\Arcweave-template-MIT.txt') -Force
 Copy-Item -LiteralPath (Join-Path $wanxiProject 'Assets\ThirdParty\FancyScrollView\LICENSE') -Destination (Join-Path $wanxiDestination 'Licenses\FancyScrollView-MIT.txt') -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Research\Audio\Pencil-CC0.txt') -Destination (Join-Path $wanxiDestination 'Licenses\Pencil-CC0.txt') -Force
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'SFX-Credits.md') -Destination (Join-Path $wanxiDestination 'Licenses\SFX-Credits.md') -Force
 Copy-Item -LiteralPath (Join-Path $wanxiProject 'Assets\Resources\Fonts\OFL.txt') -Destination (Join-Path $wanxiDestination 'Licenses\LXGWWenKaiLite-OFL.txt') -Force
 Write-Output ('Ready: '+(Join-Path $wanxiDestination 'Wanxi.exe'))
 Copy-Item -LiteralPath (Join-Path $wanxiProject 'Assets\ThirdParty\ScratchCard\LICENSE.md') -Destination (Join-Path $wanxiDestination 'Licenses\ScratchCard-MIT.txt') -Force

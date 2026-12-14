@@ -28,7 +28,7 @@ namespace Wanxi.Game {
    LilyPaper = GameArt.Rect("Lily drawing in flight", overlay, Vector2.zero, new Vector2(1600,900)).gameObject.AddComponent<LilyPaperSurface>();
    LilyPaper.Initialize();
    LilyPaper.gameObject.SetActive(false);
-   var info=GameArt.Rect("Photo caption",overlay,new Vector2(0,-335),new Vector2(650,85));caption=info.gameObject.AddComponent<CanvasGroup>();caption.blocksRaycasts=false;nameLabel=GameArt.Text("Photo owner",info,"Lin Wan",new Vector2(0,15),new Vector2(500,40),25,GameArt.Hex("6A4960"));nameLabel.font=GameArt.ChineseHand;GameArt.Text("Photo return hint",info,"Click outside to close",new Vector2(0,-25),new Vector2(500,32),17,GameArt.Plum);
+   var info=GameArt.Rect("Photo caption",overlay,new Vector2(0,-335),new Vector2(650,85));caption=info.gameObject.AddComponent<CanvasGroup>();caption.blocksRaycasts=false;nameLabel=GameArt.Text("Photo owner",info,"Knight",new Vector2(0,15),new Vector2(500,40),25,GameArt.Hex("6A4960"));nameLabel.font=GameArt.ChineseHand;GameArt.Text("Photo return hint",info,"Click outside to close",new Vector2(0,-25),new Vector2(500,32),17,GameArt.Plum);
    SetPose(0);overlay.gameObject.SetActive(false);
    EscapeRouter.Register(this,EscapeRouter.FocusPriority,()=>IsOpen,Close);
   }
@@ -51,7 +51,7 @@ namespace Wanxi.Game {
    if (!showLily) {
     Surface.Select(index);
     clearing.SetLifted(index == 0 ? 2 : 9);
-    nameLabel.text = index == 0 ? "Lin Wan" : "Xia Xi";
+    nameLabel.text = index == 0 ? "Knight" : "Duska";
    }
 
    IsOpen = true;

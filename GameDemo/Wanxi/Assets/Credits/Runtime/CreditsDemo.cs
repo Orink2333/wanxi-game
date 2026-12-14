@@ -24,6 +24,10 @@ namespace Wanxi.Credits {
         void Start() {
             GameSettings.Load();
             Application.targetFrameRate = 60;
+            EscapeRouter.SetFallback(this, () => InGameSettings.Toggle(() => {
+                GameShell.ReturnToChapters = true;
+                SceneManager.LoadScene("MainMenu");
+            }));
             Begin();
         }
 
@@ -51,61 +55,73 @@ namespace Wanxi.Credits {
 
         // ---------- automated check (-wanxi-credits-test) ----------
 
-        IEnumerator Validate(CreditsRoll r) {
-            Application.runInBackground = true;
-            Directory.CreateDirectory(Path.GetFullPath("GameDemo/QA-StudioLife"));
-            r.Muted = true;
-            r.Speed = 16;
-            yield return null;
-            yield return null;
-            var data = r.Data;
-            if (r.Music == null) { Fail(2, "Ending song not found: Resources/" + data.music); yield break; }
-            float expected = Mathf.Max(20, r.Music.length - data.startDelay - data.holdSeconds);
-            if (Mathf.Abs(r.ScrollSeconds - expected) > .05f) { Fail(3, $"Scroll lasts {r.ScrollSeconds:0.00}s, expected {expected:0.00}s from the song."); yield break; }
-            if (Wanxi.Demo.WanxiMusic.Duck > .001f) { Fail(4, "The game score was not faded out for the credits."); yield break; }
-
-            // Fast-forward at normal speed: the list runs about 4x, the song is turned down, and on
-            // release the song jumps back in step with the list.
-            r.Speed = 1;
-            yield return new WaitForSecondsRealtime(.8f);
-            if (Mathf.Abs(r.SongTime - r.SongClock) > .5f) { Fail(12, $"Song at {r.SongTime:0.00}s but credits at {r.SongClock:0.00}s before fast-forward."); yield break; }
-            float before = r.SongClock, t0 = Time.realtimeSinceStartup;
-            r.FastForward = true;
-            yield return new WaitForSecondsRealtime(1.5f);
-            float rate = (r.SongClock - before) / (Time.realtimeSinceStartup - t0);
-            if (rate < 2.8f) { Fail(13, $"Fast-forward ran at {rate:0.0}x, expected about {CreditsRoll.FastRate}x."); yield break; }
-            r.FastForward = false;
-            yield return new WaitForSecondsRealtime(.8f);
-            if (Mathf.Abs(r.SongTime - r.SongClock) > .5f) { Fail(14, $"After fast-forward the song is at {r.SongTime:0.00}s but credits at {r.SongClock:0.00}s."); yield break; }
-            bool fastChecked = true;
-            r.Speed = 16;
-
-            var seen = new bool[r.Headings.Count];
-            int shot = 0;
-            float[] marks = { .02f, .25f, .5f, .75f };
-            float deadline = Time.realtimeSinceStartup + 60;
-            while (!r.AtEnd && Time.realtimeSinceStartup < deadline) {
+        IEnumerator ObserveHeadings(CreditsRoll r, bool[] seen) {
+            while (r != null && !r.AtEnd) {
                 for (int i = 0; i < r.Headings.Count; i++) {
                     var h = r.Headings[i];
                     float y = h.parent is RectTransform p ? p.anchoredPosition.y + h.anchoredPosition.y : 0;
                     if (Mathf.Abs(y) < r.Top - 40) seen[i] = true;
                 }
+                yield return null;
+            }
+        }
+
+        IEnumerator Validate(CreditsRoll r) {
+            Application.runInBackground = true;
+            Directory.CreateDirectory(Path.GetFullPath("GameDemo/QA-StudioLife"));
+            r.Muted = true;
+            r.Speed = 1;
+            yield return null;
+            yield return null;
+            var data = r.Data;
+            var seen = new bool[r.Headings.Count];
+            StartCoroutine(ObserveHeadings(r, seen));
+            if (r.Music == null) { Fail(2, "Ending song not found: Resources/" + data.music); yield break; }
+            float expected = Mathf.Max(20, r.Music.length - data.startDelay - data.holdSeconds);
+            if (Mathf.Abs(r.ScrollSeconds - expected) > .05f) { Fail(3, $"Scroll lasts {r.ScrollSeconds:0.00}s, expected {expected:0.00}s from the song."); yield break; }
+            if (Wanxi.Demo.WanxiMusic.Duck > .001f) { Fail(4, "The game score was not faded out for the credits."); yield break; }
+
+            yield return new WaitForSecondsRealtime(3f);
+            float before = r.Elapsed, audioStart = r.SongTime, volume = r.MusicVolume;
+            float t0 = Time.realtimeSinceStartup;
+            r.FastForward = true;
+            yield return new WaitForSecondsRealtime(1.5f);
+            float dt = Time.realtimeSinceStartup - t0;
+            float rate = (r.Elapsed - before) / dt;
+            if (rate < 2.8f || Mathf.Abs(r.SongTime - audioStart - dt) > .5f ||
+                Mathf.Abs(r.MusicVolume - volume) > .001f) {
+                Fail(13, "Fast-forward changed the music or did not speed up the roll.");
+                yield break;
+            }
+            r.FastForward = false;
+            audioStart = r.SongTime;
+            t0 = Time.realtimeSinceStartup;
+            yield return new WaitForSecondsRealtime(.8f);
+            if (Mathf.Abs(r.SongTime - audioStart - (Time.realtimeSinceStartup - t0)) > .5f ||
+                Mathf.Abs(r.MusicVolume - volume) > .001f) {
+                Fail(14, "Music jumped or changed volume when fast-forward ended.");
+                yield break;
+            }
+            r.Speed = 16;
+
+            
+            int shot = 0;
+            float[] marks = { .02f, .25f, .5f, .75f };
+            float deadline = Time.realtimeSinceStartup + 60;
+            while (!r.AtEnd && Time.realtimeSinceStartup < deadline) {
                 if (shot < marks.Length && r.Elapsed >= marks[shot] * r.ScrollSeconds)
                     ScreenCapture.CaptureScreenshot(Path.GetFullPath($"GameDemo/QA-StudioLife/credits-{shot++}.png"));
                 yield return null;
             }
             if (!r.AtEnd) { Fail(5, "The roll did not reach the closing card in time."); yield break; }
-            if (!fastChecked) { Fail(11, "Fast-forward was not exercised before the end."); yield break; }
             for (int i = 0; i < seen.Length; i++)
                 if (!seen[i]) { Fail(6, "A section heading never crossed the screen: " + data.sections[i].zh); yield break; }
             yield return null;
             if (Mathf.Abs(r.ClosingY) > 1.5f) { Fail(7, $"Closing card stopped at {r.ClosingY:0.0}, not the centre."); yield break; }
             ScreenCapture.CaptureScreenshot(Path.GetFullPath("GameDemo/QA-StudioLife/credits-closing.png"));
-            float wait = Time.realtimeSinceStartup + 10;
-            while (!r.SongOver && Time.realtimeSinceStartup < wait) yield return null;
-            if (!r.SongOver) { Fail(8, "The closing card never offered to return."); yield break; }
+            if (r.SongOver) { Fail(8, "Music ended when the accelerated roll finished."); yield break; }
             r.RequestFinish();
-            wait = Time.realtimeSinceStartup + 5;
+            float wait = Time.realtimeSinceStartup + 5;
             while (!r.IsFinished && Time.realtimeSinceStartup < wait) yield return null;
             if (!r.IsFinished) { Fail(9, "Credits did not finish after the click."); yield break; }
             if (Mathf.Abs(Wanxi.Demo.WanxiMusic.Duck - 1) > .001f) { Fail(10, "The game score was not restored after the credits."); yield break; }

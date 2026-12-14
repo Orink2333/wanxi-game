@@ -219,6 +219,7 @@ namespace Wanxi.Game {
         // =====================================================================
 
         IEnumerator Fish() {
+            GameSfx.Bed(this, "aquarium_bubbles", .16f, () => !IsFinished);
             var light = Gradient(GameArt.Hex("D3E2DF"), GameArt.Hex("EEF4F2"));
             owned.Add(light);
             var sky = Raw("Water light", root, Vector2.zero, Page, light);
@@ -426,6 +427,7 @@ namespace Wanxi.Game {
             yield return Click();
             // Tilt up from the shoes to the hem.
             To("cy", 253.5f, 1.3f); To("cz", 1.58f, 1.3f);
+            GameSfx.Play("dress_rustle", .27f);
             To("rev21", 1, .9f, Linear, .35f); To("swing", 1, 1.8f, Linear, .35f);
             yield return Wait(1.3f);
             To("cz", 1.63f, 6, Linear);
@@ -515,6 +517,7 @@ namespace Wanxi.Game {
                 yield return Click();
                 this["off"] += this["creep"]; this["creep"] = 0;
                 current = i;
+                if (i == 1) GameSfx.Bed(this, "office_keyboard", .23f, () => current == 1, false);
                 To("off", i * spacing, 1.15f); To("cool", i / 4f, 1.15f);
                 yield return Wait(1.15f);
             }
@@ -524,6 +527,7 @@ namespace Wanxi.Game {
             To("off", 4 * spacing, .5f); To("cz", 2.11f, 1.5f);
             yield return Wait(1.5f);
             gallery = true;
+            GameSfx.Bed(this, "gallery_ambience", .14f, () => !IsFinished);
             StartVideo(frames[4].art, "GalleryMove");
             To("galZ", 1.06f, 9, Linear, 4.6f);
             yield return Wait(4.6f);

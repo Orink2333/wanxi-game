@@ -48,6 +48,7 @@ namespace Wanxi.Game {
             WritingSound = gameObject.AddComponent<OpeningWritingSound>();
             WritingSound.Initialize();
             began = Time.unscaledTime;
+            if (!ManualPreview) GameSfx.Play("chapter_transition", .24f);
             SetPreview(0);
         }
 

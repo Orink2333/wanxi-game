@@ -30,6 +30,7 @@ namespace Wanxi.ComicTemplate {
         // the panel's picture. Children added to it (translated captions, patches) move, scale and
         // parallax with the picture and fade in once the panel has landed.
         public Action<RawImage, ComicPanel> Decorate;
+        public Action<ComicPanel> OnReveal;
 
         // State, readable by tests and by the chapter that started the cutscene.
         public bool IsPlaying { get; private set; }
@@ -318,11 +319,11 @@ namespace Wanxi.ComicTemplate {
                     camZoom = Mathf.LerpUnclamped(z0, tz, e);
                 } else { camCentre = tc; camZoom = tz; }
                 pv.Reveal = Mathf.Clamp01((elapsed - delay) / enterSeconds);
-                if (!impactDone && pv.Reveal >= .78f) { impactDone = true; Impact(pv); }
+                if (!impactDone && pv.Reveal >= .78f) { impactDone = true; OnReveal?.Invoke(pv.Data); Impact(pv); }
                 yield return null;
             }
             pv.Reveal = 1;
-            if (!impactDone) Impact(pv);
+            if (!impactDone) { OnReveal?.Invoke(pv.Data); Impact(pv); }
             camCentre = tc; camZoom = tz;
             PanelsShown++;
             hurry = false;

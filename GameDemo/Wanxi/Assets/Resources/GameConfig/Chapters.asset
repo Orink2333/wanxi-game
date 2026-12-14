@@ -14,12 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   chapters:
   - id: studio
-    title: Lin Wan Lives Alone
+    title: Swift
     subtitle: Tidy up and make a sketch.
     scene: StudioLife
     playable: 1
   - id: flower
-    title: Growing Closer
+    title: Freesia
     subtitle: Pick flowers together to brighten up the apartment.
     scene: FlowerShop
     playable: 1

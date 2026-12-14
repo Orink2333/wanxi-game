@@ -2,7 +2,7 @@
 
 === arrival ===
 With the holiday coming up, they want flowers for the table in their shared apartment. # stage:arrival
-Xia Xi: Shall we pick them together? # stage:arrival
+Duska: Shall we pick them together? # stage:arrival
 -> pick
 
 === pick ===
@@ -10,10 +10,10 @@ Choose from six kinds of flowers and add your favorites to the bouquet on the ri
 -> question
 
 === question ===
-Florist: Are you two together? # stage:dialogue
-Xia Xi smiles and pulls Lin Wan closer. # stage:closer
-Xia Xi: We're a couple. # stage:joke
-Lin Wan freezes, lost for words. # stage:blush
+Florist: Are you two a couple? # stage:dialogue
+Duska smiles and pulls Knight closer. # stage:closer
+Duska: We're a couple. # stage:joke
+Knight freezes, lost for words. # stage:blush
 -> wrapping
 
 === wrapping ===

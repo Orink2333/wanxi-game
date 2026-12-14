@@ -64,7 +64,7 @@ namespace Wanxi.Game {
             new Spread(title, new[] { art }, actions: actions, choice: choice);
 
         internal static readonly Act[] Acts = {
-            new Act(2, "meeting", "First Meeting", "08", new[] {
+            new Act(2, "meeting", "Ripple", "08", new[] {
                 Still("On Either Side", "01", "02"),
                 Still("A Cat at the Door", "03"),
                 Still("The Two of Them", "04", "05"),
@@ -75,18 +75,18 @@ namespace Wanxi.Game {
                     new ActionBeat("Lift the lid", "Footsteps approach the door.", "07")),
                 Still("At the Door", "07", "08"),
                 Do("A Brush at the Wrong Door", "09", false,
-                    new ActionBeat("Take the brush", "Xia Xi hands Lin Wan the brush that went to the wrong address.", "10"),
-                    new ActionBeat("Introduce yourself", "I'm Lin Wan. I live here.", "11"),
-                    new ActionBeat("Shake hands", "They shake hands at the door. Lin Wan puts the brush away.", "08"))
+                    new ActionBeat("Take the brush", "Duska hands Knight the brush that went to the wrong address.", "10"),
+                    new ActionBeat("Introduce yourself", "I'm Knight. I live here.", "11"),
+                    new ActionBeat("Shake hands", "They shake hands at the door. Knight puts the brush away.", "08"))
             }),
-            new Act(4, "romance", "Falling in Love", "23", new[] {
+            new Act(4, "romance", "Freesia", "23", new[] {
                 Still("Dusk on the Rooftop", "23"),
                 Do("Their Postcard", "24", false,
                     new ActionBeat("Turn it over", "There's an empty chair on the postcard."),
-                    new ActionBeat("Answer Xia Xi", "Lin Wan says she'd like to give dating a try, too."),
+                    new ActionBeat("Answer Duska", "Knight says she'd like to give dating a try, too."),
                     new ActionBeat("Take her hand", "Now they both know how the other feels.", "25"))
             }),
-            new Act(5, "daily", "Everyday Joys", "13", new[] {
+            new Act(5, "daily", "Romance", "13", new[] {
                 Still("Watching the Fish", "12", "13"),
                 Film("A School of Fish", "FishMove", "Aquarium", "Fish"),
                 Still("The First Fridge Note", "14", "15"),
@@ -98,17 +98,17 @@ namespace Wanxi.Game {
                     new ActionBeat("Set the table", "The cake is ready to share.", "19")),
                 Still("Trying On a Dress", "20", "21"),
                 Film("The Hem", "DressMove", "22"),
-                Still("Lin Wan's Reply", "22A")
+                Still("Knight's Reply", "22A")
             }),
-            new Act(6, "conflict", "Crossed Wires", "26", new[] {
+            new Act(6, "conflict", "Tide", "26", new[] {
                 Do("Clashing Plans", "26", false,
                     new ActionBeat("Check your plans", "They were going to meet this evening."),
                     new ActionBeat("Check the deadline", "The illustration is due just when they're supposed to meet.")),
                 Do("Ask to reschedule", "26", true,
-                    new ActionBeat("After the deadline", "Lin Wan texts, “Can we meet after I turn in my work?” No reply yet."),
-                    new ActionBeat("Tomorrow evening", "Lin Wan texts, “How about tomorrow evening?” No reply yet."))
+                    new ActionBeat("After the deadline", "Knight texts, “Can we meet after I turn in my work?” No reply yet."),
+                    new ActionBeat("Tomorrow evening", "Knight texts, “How about tomorrow evening?” No reply yet."))
             }),
-            new Act(7, "argument", "The Argument", "27", new[] {
+            new Act(7, "argument", "Tide", "27", new[] {
                 Still("At Odds", "27"),
                 Do("A Moment of Silence", "27", false,
                     new ActionBeat("Hear her out", "At last, they both say what's been weighing on them."),
@@ -116,7 +116,7 @@ namespace Wanxi.Game {
                     new ActionBeat("Put things away", "The room falls quiet. Only the diary is left on the desk.", "Diary1")),
                 Still("Diary", "Diary1", "Diary2", "Diary3", "Diary4", "Diary5")
             }),
-            new Act(8, "growth", "Growing Apart", "28", new[] {
+            new Act(8, "growth", "Echo", "28", new[] {
                 Still("Separate Days", "28", "29"),
                 Film("Back at the Desk", "DrawMove", "28"),
                 Film("A Busy Office", "OfficeMove", "29"),
@@ -124,14 +124,14 @@ namespace Wanxi.Game {
                 Film("A Cup of Coffee", "CoffeeMove", "30"),
                 Film("The Presentation", "ReportMove", "31"),
                 Do("Preparing for the Show", "32", false,
-                    new ActionBeat("Choose the lily", "Lin Wan picks up the lily drawing."),
+                    new ActionBeat("Choose the lily", "Knight picks up the lily drawing."),
                     new ActionBeat("Hang the drawing", "The lily has a place of its own.", "33")),
                 Film("At the Gallery", "GalleryMove", "32"),
                 Compare("The Same Lily", "32", "33")
             }),
-            new Act(9, "reunion", "Meeting Again", "33", new[] {
+            new Act(9, "reunion", "Echo", "33", new[] {
                 Compare("An Invitation", "33A", "33B"),
-                Compare("Lin Wan's Expression", "33C", "33D"),
+                Compare("Knight's Expression", "33C", "33D"),
                 Compare("Alone in a Crowd", "33E", "33F"),
                 Do("Together Again", "33", true,
                     new ActionBeat("Keep talking", "They agree to meet again and catch up on each other's lives."),
@@ -154,7 +154,8 @@ namespace Wanxi.Game {
         }
 
         RectTransform panels;
-        Text title, number;
+        Text number;
+        internal string CurrentBeat => Pages[index].Title;
         Button previous, next, replay;
         RectTransform strip;
         CanvasGroup stripOpacity;
@@ -216,7 +217,7 @@ namespace Wanxi.Game {
                 int box = Array.FindIndex(Pages, page => page.Art[0] == "06");
                 var meeting = new List<Spread>(Pages);
                 meeting[box] = Still("A Parcel of Art Supplies", "SealedBox");
-                meeting.Insert(box + 1, Still("Lin Wan Opens the Box", "06"));
+                meeting.Insert(box + 1, Still("Knight Opens the Box", "06"));
                 Pages = meeting.ToArray();
                 Pages[Pages.Length - 1] = Still("A Brush at the Wrong Door", "09", "10", "11");
             }
@@ -258,7 +259,6 @@ namespace Wanxi.Game {
             chapterInput = page.gameObject.AddComponent<CanvasGroup>();
             panels = GameArt.Rect("Page viewport", page, new Vector2(0, -4), new Vector2(1272, 694));
             panels.gameObject.AddComponent<RectMask2D>();
-            title = HandText("Story beat", page, "", new Vector2(0, 383), new Vector2(620, 55), 36);
             number = HandText("Page number", page, "", new Vector2(0, -388), new Vector2(430, 40), 22);
             actionResult = HandText("Action result", page, "", new Vector2(0, -341), new Vector2(1050, 40), 20);
             GameArt.Button("comic-home", page, "Chapters", new Vector2(-590, 383), new Vector2(150, 48), Home, false, 22);
@@ -267,7 +267,7 @@ namespace Wanxi.Game {
             nextLabel = next.GetComponentInChildren<Text>();
             replay = GameArt.Button("comic-replay", page, "Replay", new Vector2(570, 383), new Vector2(120, 48), () => Show(index, 0), false, 22);
             GameArt.Button("comic-settings", page, "Settings", new Vector2(425, 383),
-                new Vector2(110, 48), () => SetPaused(true), false, 22);
+                new Vector2(110, 48), OpenSettings, false, 22);
             var sound = gameObject.AddComponent<WanxiSound>();
             sound.Initialize(!DemoChapterFlow.UseLegacyValidation);
             void ApplyAudio() {
@@ -292,10 +292,7 @@ namespace Wanxi.Game {
             if (!DemoChapterFlow.UseLegacyValidation) {
                 EscapeRouter.Register(this, EscapeRouter.PopupPriority, () => paused && !ChapterPause.IsPaused,
                     () => SetPaused(false));
-                EscapeRouter.SetFallback(this, () => {
-                    if (!ending && index >= 0 && (Intro == null || Intro.Finished))
-                        InGameSettings.Toggle(Home);
-                });
+                EscapeRouter.SetFallback(this, OpenSettings);
                 ChapterPause.Changed += PausePlayback;
             }
             int chapterNumber = 0;
@@ -411,6 +408,15 @@ namespace Wanxi.Game {
             else if (wheel > 0) Move(-1);
         }
 
+        void OpenSettings() {
+            if (ending || index < 0 || (Intro != null && !Intro.Finished)) return;
+            if (DemoChapterFlow.UseLegacyValidation) {
+                SetPaused(true);
+                return;
+            }
+            InGameSettings.Toggle(Home);
+        }
+
         void SetPaused(bool value) {
             if (ending || paused == value || ChapterPause.IsPaused) return;
             PausePlayback(value);
@@ -473,6 +479,7 @@ namespace Wanxi.Game {
         }
 
         void Show(int pageIndex, int direction) {
+            if (direction != 0) GameSfx.PageTurn(direction > 0);
             if (sequence != null) StopCoroutine(sequence);
             StopVideo();
             StopCutscene();
@@ -494,6 +501,8 @@ namespace Wanxi.Game {
             }
             ResetReading();
             index = pageIndex;
+            if (act.Id == "romance" && index == 0)
+                GameSfx.Bed(this, "rooftop_wind", .14f, () => index == 0);
             fridge = null;
             argument = null;
             noteIntroFinished = false;
@@ -501,10 +510,9 @@ namespace Wanxi.Game {
             VisibleMessageCount = 0;
             pageChange = Time.unscaledTime + (direction == 0 ? 0 : GameSettings.Duration(.29f));
             var spread = Pages[index];
-            title.text = spread.Title;
             number.text = $"{act.Title}  ·  {index + 1}/{Pages.Length}";
             bool transition = act.Id == "romance" && !DemoChapterFlow.UseLegacyValidation;
-            title.enabled = number.enabled = !transition;
+            number.enabled = !transition;
             previous.gameObject.SetActive(!transition && !DailyFridge && !IsArgumentTiming);
             previous.interactable = index > 0;
             next.gameObject.SetActive(!transition && !IsFridge && !IsArgumentTiming);
@@ -549,7 +557,7 @@ namespace Wanxi.Game {
                 fridge = strip.gameObject.AddComponent<FridgeMemory>();
                 fridge.Build(frame.Art, fridgePlaced,
                     () => !paused && !ending && IsFridge && Time.unscaledTime >= pageChange,
-                    () => paused, () => pop.Pop(.46f), () => {
+                    () => paused, () => GameSfx.Play("fridge_magnet", .34f), () => {
                         fridgeReadyToAdvance = true;
                         Advance();
                     });
@@ -677,24 +685,6 @@ namespace Wanxi.Game {
                 paper.raycastTarget = false;
                 return;
             }
-            if (id == "ExpoLin") {
-                // Turn the first I of DISIGN into an E, keeping the hand-drawn top and bottom strokes.
-                // Positions are in the 1840 x 1035 illustration, measured from the top left.
-                var sign = GameArt.Rect("English caption", target.transform, Vector2.zero, new Vector2(1840, 1035));
-                sign.localScale = Vector3.one * (size.x / 1840f);
-                void Stroke(string name, float x, float y, float width, float height, float angle, Color color) {
-                    var rect = GameArt.Rect(name, sign, new Vector2(x - 920, 517.5f - y), new Vector2(width, height));
-                    rect.localEulerAngles = new Vector3(0, 0, angle);
-                    var line = rect.gameObject.AddComponent<Image>();
-                    line.color = color;
-                    line.raycastTarget = false;
-                }
-                Stroke("Wall", 1327, 326, 21, 87, 0, GameArt.Hex("F5C2A7"));
-                var ink = GameArt.Hex("CFA38D");
-                Stroke("Stem", 1312, 329, 12, 101, 10, ink);
-                Stroke("Middle arm", 1330, 323, 43, 12, 15, ink);
-                return;
-            }
             bool phone = id == "PhoneMessage";
             if (!phone && !id.StartsWith("Diary", StringComparison.Ordinal)) return;
             var center = phone ? new Vector2(535, 118) : new Vector2(180, 70);
@@ -716,8 +706,8 @@ namespace Wanxi.Game {
                 paper.uvRect = new Rect(242f / 804, 1 - 85f / 452, 120f / 804, 30f / 452);
                 paper.raycastTarget = false;
             }
-            var label = HandText("Ink", layer, phone ? "Xia Xi: Amazing!" : "MM / DD",
-                Vector2.zero, layer.sizeDelta, phone ? 26 : 20);
+            var label = HandText("Ink", layer, phone ? "A message from Duska" : "MM / DD",
+                Vector2.zero, layer.sizeDelta, phone ? 21 : 20);
             if (phone) label.color = GameArt.Hex("B48672");
             label.raycastTarget = false;
         }
@@ -786,6 +776,7 @@ namespace Wanxi.Game {
                 Advance();
             } else if (spread.Art[0] == "27" && !IsArgumentTiming) yield return Messages(frames[0]);
             else if (IsDiary(spread)) {
+                GameSfx.Bed(this, "diary_write", .25f, () => index >= 0 && Pages[index] == spread && !diaryFinished, false);
                 for (int i = 1; i < spread.Art.Length; i++) {
                     yield return WaitInChapter(.48f);
                     SetArt(frames[0].Art, spread.Art[i], frames[0].ImageArea.sizeDelta);
@@ -921,6 +912,10 @@ namespace Wanxi.Game {
             }
             var player = Wanxi.ComicTemplate.ComicCutscenePlayer.Play(ChapterComics.Load(spread.Cutscene), done);
             player.Decorate = (host, panel) => LocalizeArtwork(host, panel.id);
+            player.OnReveal = panel => {
+                if (panel.id == "PhoneMessage") GameSfx.Play("final_notification", .32f);
+                if (panel.id == "19") GameSfx.Play("tableware", .22f);
+            };
             cutscene = player;
         }
 

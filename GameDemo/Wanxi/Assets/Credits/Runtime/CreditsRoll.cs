@@ -15,9 +15,8 @@ namespace Wanxi.Credits {
     // The list scrolls up at a steady speed chosen so the closing card arrives centred exactly
     // `holdSeconds` before the song ends; game pictures drift up more slowly beside the names.
     // Fast-forward: the ▶▶ button (or F) toggles 4x speed; holding the mouse, Space, Enter or → speeds
-    // up while held. The song is turned down while fast-forwarding and, on release, jumps to the
-    // point that matches the list, so music and names stay in step. Once the closing card is centred
-    // a click returns; when the song has ended a "Click to return" line appears.
+    // up while held. Music plays independently at its normal pace.
+    // Once the closing card is centred, a click returns.
     // The game's continuous score is faded out for the credits and restored afterwards.
     // Honours Wanxi.Game.ChapterPause (the settings notebook pauses scroll and song).
     public sealed class CreditsRoll : MonoBehaviour {
@@ -48,8 +47,9 @@ namespace Wanxi.Credits {
         // Toggled by the ▶▶ button or F; holding the mouse / Space / Enter / → also fast-forwards.
         public bool FastForward { get; set; }
         public bool IsFastForwarding => boost > 1.05f;
-        // Where the credits are on the song's timeline, and where the song actually is.
+        // The music clock advances at normal speed and stops while the game is paused.
         public float SongClock { get; private set; }
+        internal float MusicVolume => source != null ? source.volume : 0;
         public float SongTime => source != null && Music != null ? source.time : SongClock;
 
         static readonly Color Paper = new Color32(248, 239, 227, 255);
@@ -70,7 +70,7 @@ namespace Wanxi.Credits {
         Text fastLabel;
         Image fade;
         AudioSource source;
-        float halfHeight, start, distance, closingCentre, boost = 1, volume;
+        float halfHeight, start, distance, closingCentre, boost = 1, scrollClock;
         bool finishRequested;
 
         public void RequestFinish() { if (AtEnd || SongOver) finishRequested = true; }
@@ -106,25 +106,24 @@ namespace Wanxi.Credits {
             source.loop = false;
             source.spatialBlend = 0;
             source.clip = Music;
-            volume = GameSettings.Data.music * .72f;
-            source.volume = volume;
+            source.volume = GameSettings.Data.music * .72f;
             source.mute = Muted || GameSettings.Testing;
             if (Music != null) source.Play();
         }
 
         IEnumerator Run() {
             Place();
-            // One clock drives everything: startDelay, then the scroll, then the closing hold.
+            // Only the visual scroll clock is multiplied during fast-forward.
             while (!AtEnd) {
                 bool live = !ChapterPause.IsPaused;
                 if (live && Input.GetKeyDown(KeyCode.F)) FastForward = !FastForward;
                 bool fast = live && (FastForward || Input.GetMouseButton(0) || Input.GetKey(KeyCode.Space) ||
                                      Input.GetKey(KeyCode.Return) || Input.GetKey(KeyCode.RightArrow));
                 boost = Mathf.MoveTowards(boost, fast ? FastRate : 1, ChapterPause.Delta * 12);
-                SongClock += ChapterPause.Delta * Speed * boost;
-                Elapsed = Mathf.Clamp(SongClock - data.startDelay, 0, ScrollSeconds);
+                scrollClock += ChapterPause.Delta * Speed * boost;
+                Elapsed = Mathf.Clamp(scrollClock - data.startDelay, 0, ScrollSeconds);
                 AtEnd = Elapsed >= ScrollSeconds;
-                SyncMusic();
+                UpdateMusic();
                 RefreshFastButton();
                 Place();
                 yield return null;
@@ -134,12 +133,9 @@ namespace Wanxi.Credits {
             fastGroup.alpha = 0;
             fastGroup.interactable = fastGroup.blocksRaycasts = false;
             // The closing card waits for the end of the song, or for a click.
-            float total = Music != null ? SongSeconds : data.startDelay + ScrollSeconds + data.holdSeconds;
             while (!finishRequested) {
-                SongClock += ChapterPause.Delta * Speed;
-                if (!SongOver && SongClock >= total - .05f) SongOver = true;
-                SyncMusic();
-                hintGroup.alpha = Mathf.MoveTowards(hintGroup.alpha, SongOver ? 1 : 0, ChapterPause.Delta * 1.5f);
+                UpdateMusic();
+                hintGroup.alpha = Mathf.MoveTowards(hintGroup.alpha, 1, ChapterPause.Delta * 1.5f);
                 if (!ChapterPause.IsPaused && (Input.GetMouseButtonDown(0) || Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return)))
                     finishRequested = true;
                 yield return null;
@@ -159,15 +155,11 @@ namespace Wanxi.Credits {
             Destroy(gameObject);
         }
 
-        // Song turned down while fast-forwarding; afterwards it jumps to where the names are.
-        void SyncMusic() {
-            if (source == null || Music == null) return;
-            bool fast = IsFastForwarding;
-            source.volume = Mathf.MoveTowards(source.volume, volume * (fast ? .22f : 1), Time.unscaledDeltaTime * volume * 2.5f);
-            if (fast || ChapterPause.IsPaused || Mathf.Abs(Speed - 1) > .001f) return;   // test runs skip the resync
-            float want = Mathf.Clamp(SongClock, 0, Music.length - .05f);
-            if (Mathf.Abs(source.time - want) > .35f) source.time = want;
-            if (!source.isPlaying && SongClock < Music.length - .1f) source.Play();
+        void UpdateMusic() {
+            SongClock += ChapterPause.Delta;
+            if (!ChapterPause.IsPaused)
+                SongOver = Music != null ? !source.isPlaying : SongClock >= SongSeconds;
+            source.volume = Mathf.MoveTowards(source.volume, GameSettings.Data.music * .72f, Time.unscaledDeltaTime * 1.2f);
         }
 
         void RefreshFastButton() {
@@ -192,7 +184,7 @@ namespace Wanxi.Credits {
             float s = Travel(ScrollSeconds > 0 ? Mathf.Clamp01(Elapsed / ScrollSeconds) : 1);
             roll.anchoredPosition = new Vector2(0, start + distance * s);
             art.anchoredPosition = new Vector2(0, start + distance * s * ArtDepth);
-            artGroup.alpha = 1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.8f, .95f, s));
+            artGroup.alpha = 1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.955f, 1f, s));
         }
 
         // ---------- layout ----------
@@ -328,12 +320,28 @@ namespace Wanxi.Credits {
             Label(roll, data.closing.zh, 34, Plum, new Vector2(0, y - 22));
             Label(roll, data.closing.en, 21, Soft, new Vector2(0, y - 62));
             y -= 84;
+            var closingLogo = Resources.Load<Texture2D>("GameArt/logo");
+            if (closingLogo != null) {
+                // The hand-drawn mark occupies the centre of the original title artwork.
+                var logoImage = Raw("Closing logo", roll, new Vector2(0, y - 110), new Vector2(320, 200), closingLogo);
+                logoImage.uvRect = new Rect(.335f, .32f, .31f, .335f);
+                y -= 235;
+            }
             closingCentre = (cardTop + y) / 2;
             // The roll keeps zero height, so its centre (where children are anchored) is its top edge.
             return y;
         }
 
         void Person(CreditPerson p, Vector2 at, Color tint) {
+            bool member = true;
+            switch (p.zh) {
+                case "孙瑞阳": tint = new Color32(111, 155, 201, 255); break;
+                case "程子漠": tint = new Color32(232, 172, 121, 255); break;
+                case "江婉孜": tint = new Color32(184, 159, 213, 255); break;
+                default: member = false; break;
+            }
+            // Darken the member colours for legible text on the paper background.
+            Color nameInk = member ? Color.Lerp(tint, Ink, .48f) : Ink;
             // Round picture, or the first character of the name on a coloured disc.
             var ring = Img("Ring", roll, at + new Vector2(0, -52), new Vector2(104, 104), new Color(Plum.r, Plum.g, Plum.b, .45f), Ring);
             var disc = Img("Picture", roll, at + new Vector2(0, -52), new Vector2(92, 92), tint, Disc);
@@ -347,8 +355,8 @@ namespace Wanxi.Credits {
                 string initial = string.IsNullOrEmpty(p.zh) ? (string.IsNullOrEmpty(p.en) ? "?" : p.en.Substring(0, 1)) : p.zh.Substring(0, 1);
                 Label(disc.rectTransform, initial, 40, Color.white, Vector2.zero, 92);
             }
-            Label(roll, p.zh, 28, Ink, at + new Vector2(0, -126), 280);
-            Label(roll, p.en, 18, Soft, at + new Vector2(0, -158), 280);
+            Label(roll, p.zh, 28, nameInk, at + new Vector2(0, -126), 280);
+            Label(roll, p.en, 18, member ? nameInk : Soft, at + new Vector2(0, -158), 280);
             string role = string.IsNullOrEmpty(p.roleZh) ? p.roleEn : string.IsNullOrEmpty(p.roleEn) ? p.roleZh : p.roleZh + " · " + p.roleEn;
             if (!string.IsNullOrEmpty(role)) Label(roll, role, 16, Plum, at + new Vector2(0, -188), 280);
         }
@@ -362,15 +370,16 @@ namespace Wanxi.Credits {
             }
             int n = list.Count;
             for (int i = 0; i < n; i++) {
-                float y = -(i + .5f) / n * distance * ArtDepth * .9f - 120;
-                float x = (i % 2 == 0 ? -1 : 1) * (560 + (i * 37 % 40) - 20);
-                var frame = Box("Polaroid", art, new Vector2(x, y), new Vector2(300, 222));
+                // Keep every image on the same scroll clock, including the last one.
+                float y = -Mathf.Lerp(620, distance * ArtDepth - halfHeight - 235, (i + .5f) / n);
+                float x = (i % 2 == 0 ? -1 : 1) * (580 + (i * 37 % 20) - 10);
+                var size = Fit(list[i].width, list[i].height, new Vector2(330, 308));
+                var card = size + new Vector2(24, 52);
+                var frame = Box("Polaroid", art, new Vector2(x, y), card);
                 frame.localEulerAngles = new Vector3(0, 0, (i % 2 == 0 ? 1 : -1) * (2.5f + i % 3));
-                Img("Shadow", frame, new Vector2(5, -8), new Vector2(300, 222), new Color(.3f, .2f, .17f, .16f));
-                Img("Card", frame, Vector2.zero, new Vector2(300, 222), new Color32(255, 253, 248, 255));
-                var pic = Raw("Picture", frame, new Vector2(0, 20), new Vector2(276, 155), list[i]);
-                float a = (float)list[i].width / list[i].height, want = 276f / 155f;
-                pic.uvRect = a > want ? new Rect((1 - want / a) / 2, 0, want / a, 1) : new Rect(0, (1 - a / want) / 2, 1, a / want);
+                Img("Shadow", frame, new Vector2(5, -8), card, new Color(.3f, .2f, .17f, .16f));
+                Img("Card", frame, Vector2.zero, card, new Color32(255, 253, 248, 255));
+                Raw("Picture", frame, new Vector2(0, 14), size, list[i]);
             }
         }
 

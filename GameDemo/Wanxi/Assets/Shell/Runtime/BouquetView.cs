@@ -9,7 +9,8 @@ namespace Wanxi.Game {
         RectTransform flowerLayer,decorLayer,botanicalClip;RawImage back,lining,front,bow;
         Material lip;
         StemPlacement[] placements;
-        public bool NestedInPaper => wrapping>.99f && lip.GetVector("_Cone").z>0 && VisibleStemFloor < -30 &&
+        public bool InVase {get;private set;}
+        public bool NestedInPaper => !InVase && wrapping>.99f && lip.GetVector("_Cone").z>0 && VisibleStemFloor < -30 &&
             lining.transform.GetSiblingIndex()<botanicalClip.GetSiblingIndex() &&
             botanicalClip.GetSiblingIndex()<front.transform.GetSiblingIndex();
         float wrapping;bool hasBow;
@@ -26,6 +27,23 @@ namespace Wanxi.Game {
             lip=new Material(StoryArt.FloristEdges);
             front.material=lip;
             bow=StoryArt.Image("bow",Root,new Vector2(0,-148),new Vector2(110,68),"Cotton tie");Root.localScale=Vector3.one*scale;SetWrapping(wrap?1:0);
+        }
+        public void SingleCone(){back.gameObject.SetActive(false);}
+        public void FitVase(){
+            InVase=true;
+            SingleCone();
+            lining.gameObject.SetActive(false);
+            front.gameObject.SetActive(false);
+            // The vase rim sits 37 canvas units below the bunch. Narrow, submerged
+            // continuations sit behind a translucent crop of the original glass.
+            for(int i=-2;i<=2;i++){
+                var stem=GameArt.Rect("Stem inside glass",Root,new Vector2(i*10,-90),new Vector2(5,260));
+                stem.pivot=new Vector2(.5f,1);
+                stem.localRotation=Quaternion.Euler(0,0,i*4);
+                var paint=stem.gameObject.AddComponent<Image>();
+                paint.color=GameArt.Hex(i%2==0?"818650":"56613A");
+                paint.raycastTarget=false;
+            }
         }
         public void Render(BouquetState state){
             foreach(var s in Stems)Destroy(s.gameObject);Stems.Clear();for(int i=0;i<decorLayer.childCount;i++)Destroy(decorLayer.GetChild(i).gameObject);
@@ -53,7 +71,7 @@ namespace Wanxi.Game {
                 if((state.decorations&(1<<bit))==0)continue;string id=bit==0?"foliage":bit==1?"filler":"statice";
                 for(int i=0;i<2;i++){float h=bit==0?280:305;var t=StoryArt.Texture(id);var leaf=StoryArt.Image(id,decorLayer,new Vector2((i==0?-1:1)*(bit==0?65:87),bit==0?-30:12),new Vector2(h*TeamArt.Aspect(id,t),h)).rectTransform;leaf.localEulerAngles=new Vector3(0,0,(i==0?1:-1)*(13+bit*7));leaf.SetAsFirstSibling();}
             }
-            hasBow=(state.decorations&8)!=0;bow.gameObject.SetActive(hasBow);SetWrapping(wrapping);
+            hasBow=(state.decorations&8)!=0;bow.gameObject.SetActive(hasBow&&!InVase);SetWrapping(wrapping);
         }
         public void SetWrapping(float value){
             wrapping=Mathf.Clamp01(value);
@@ -61,7 +79,7 @@ namespace Wanxi.Game {
             front.rectTransform.localEulerAngles=lining.rectTransform.localEulerAngles=new Vector3(0,0,Mathf.Lerp(-15,0,wrapping));
             front.rectTransform.anchoredPosition=lining.rectTransform.anchoredPosition=new Vector2(Mathf.Lerp(55,0,wrapping),-76);
             bow.color=new Color(1,1,1,hasBow?wrapping:0);
-            VisibleStemFloor=Mathf.Lerp(-250,-54,wrapping);
+            VisibleStemFloor=InVase?-100:Mathf.Lerp(-250,-54,wrapping);
             float center=(VisibleStemFloor+400)/2;
             botanicalClip.anchoredPosition=new Vector2(0,center);
             botanicalClip.sizeDelta=new Vector2(650,400-VisibleStemFloor);
@@ -72,8 +90,12 @@ namespace Wanxi.Game {
             for(int i=0;i<Stems.Count;i++){
                 var pose=placements[i];
                 float angle=Mathf.Clamp(pose.angle*.85f,-31,31);
-                float y=pose.position.y*.48f;
+                float y=InVase?0:pose.position.y*.48f;
                 float tieX=pose.position.x*.48f-Mathf.Sin(angle*Mathf.Deg2Rad)*(48+y);
+                if(InVase){
+                    angle=Mathf.Clamp(angle*.5f+(i==0?17:-17),-29,29);
+                    tieX=(i==0?-7:7)-Mathf.Tan(angle*Mathf.Deg2Rad)*126;
+                }
                 var stem=Stems[i];
                 stem.anchoredPosition=Vector2.Lerp(pose.position,new Vector2(tieX,y),wrapping);
                 stem.localEulerAngles=Vector3.forward*Mathf.Lerp(pose.angle,angle,wrapping);

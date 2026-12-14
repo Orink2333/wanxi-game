@@ -13,137 +13,424 @@
     },
     "sections": [
         {
-            "zh": "制作人",
-            "en": "Producer",
+            "zh": "主策划",
+            "en": "Lead Designer",
+            "people": [
+                {
+                    "zh": "程子漠",
+                    "en": "Tommy",
+                    "avatar": "",
+                    "roleZh": "",
+                    "roleEn": ""
+                }
+            ],
+            "avatars": true
+        },
+        {
+            "zh": "叙事设计",
+            "en": "Narrative Designer",
+            "people": [
+                {
+                    "zh": "程子漠",
+                    "en": "Tommy",
+                    "avatar": "",
+                    "roleZh": "",
+                    "roleEn": ""
+                },
+                {
+                    "zh": "孙瑞阳",
+                    "en": "Donny",
+                    "avatar": "",
+                    "roleZh": "",
+                    "roleEn": ""
+                },
+                {
+                    "zh": "江婉孜",
+                    "en": "Angela",
+                    "avatar": "",
+                    "roleZh": "",
+                    "roleEn": ""
+                }
+            ],
+            "avatars": true
+        },
+        {
+            "zh": "对白设计",
+            "en": "Dialogue Writer",
+            "people": [
+                {
+                    "zh": "程子漠",
+                    "en": "Tommy",
+                    "avatar": "",
+                    "roleZh": "",
+                    "roleEn": ""
+                }
+            ],
+            "avatars": true
+        },
+        {
+            "zh": "交互设计",
+            "en": "Interaction Designer",
+            "people": [
+                {
+                    "zh": "程子漠",
+                    "en": "Tommy",
+                    "avatar": "",
+                    "roleZh": "",
+                    "roleEn": ""
+                },
+                {
+                    "zh": "孙瑞阳",
+                    "en": "Donny",
+                    "avatar": "",
+                    "roleZh": "",
+                    "roleEn": ""
+                }
+            ],
+            "avatars": true
+        },
+        {
+            "zh": "用户体验",
+            "en": "UX Designer",
+            "people": [
+                {
+                    "zh": "程子漠",
+                    "en": "Tommy",
+                    "avatar": "",
+                    "roleZh": "",
+                    "roleEn": ""
+                }
+            ],
+            "avatars": true
+        },
+        {
+            "zh": "主美术",
+            "en": "Lead Artist",
             "avatars": true,
             "people": [
                 {
-                    "zh": "成员姓名（待填）",
-                    "en": "Member Name (TBD)",
+                    "zh": "江婉孜",
+                    "en": "Angela",
+                    "avatar": "",
                     "roleZh": "",
-                    "roleEn": "",
-                    "avatar": ""
+                    "roleEn": ""
                 }
             ]
         },
         {
-            "zh": "策划与剧本",
-            "en": "Design & Story",
-            "avatars": true,
-            "people": [
-                {
-                    "zh": "成员姓名（待填）",
-                    "en": "Member Name (TBD)",
-                    "roleZh": "",
-                    "roleEn": "",
-                    "avatar": ""
-                }
-            ]
-        },
-        {
-            "zh": "美术",
-            "en": "Art",
-            "avatars": true,
+            "zh": "插画与分镜",
+            "en": "Illustration & Storyboards",
             "people": [
                 {
                     "zh": "孙瑞阳",
-                    "en": "Sun Ruiyang",
-                    "roleZh": "插画与分镜",
-                    "roleEn": "Illustration & storyboards",
-                    "avatar": ""
+                    "en": "Donny",
+                    "avatar": "",
+                    "roleZh": "",
+                    "roleEn": ""
                 },
                 {
-                    "zh": "成员姓名（待填）",
-                    "en": "Member Name (TBD)",
+                    "zh": "江婉孜",
+                    "en": "Angela",
+                    "avatar": "",
                     "roleZh": "",
-                    "roleEn": "",
-                    "avatar": ""
+                    "roleEn": ""
+                },
+                {
+                    "zh": "程子漠",
+                    "en": "Tommy",
+                    "avatar": "",
+                    "roleZh": "",
+                    "roleEn": ""
                 }
-            ]
+            ],
+            "avatars": true
         },
         {
-            "zh": "程序",
-            "en": "Programming",
-            "avatars": true,
+            "zh": "角色设计",
+            "en": "Character Designer",
             "people": [
                 {
-                    "zh": "成员姓名（待填）",
-                    "en": "Member Name (TBD)",
+                    "zh": "江婉孜",
+                    "en": "Angela",
+                    "avatar": "",
                     "roleZh": "",
-                    "roleEn": "",
-                    "avatar": ""
+                    "roleEn": ""
                 }
-            ]
+            ],
+            "avatars": true
         },
         {
-            "zh": "音乐与音效",
-            "en": "Music & Sound",
-            "avatars": true,
+            "zh": "场景设计",
+            "en": "Environment Artist",
+            "people": [
+                {
+                    "zh": "江婉孜",
+                    "en": "Angela",
+                    "avatar": "",
+                    "roleZh": "",
+                    "roleEn": ""
+                }
+            ],
+            "avatars": true
+        },
+        {
+            "zh": "道具设计",
+            "en": "Prop Artist",
+            "people": [
+                {
+                    "zh": "江婉孜",
+                    "en": "Angela",
+                    "avatar": "",
+                    "roleZh": "",
+                    "roleEn": ""
+                },
+                {
+                    "zh": "程子漠",
+                    "en": "Tommy",
+                    "avatar": "",
+                    "roleZh": "",
+                    "roleEn": ""
+                }
+            ],
+            "avatars": true
+        },
+        {
+            "zh": "界面设计",
+            "en": "UI Designer",
+            "people": [
+                {
+                    "zh": "江婉孜",
+                    "en": "Angela",
+                    "avatar": "",
+                    "roleZh": "",
+                    "roleEn": ""
+                },
+                {
+                    "zh": "孙瑞阳",
+                    "en": "Donny",
+                    "avatar": "",
+                    "roleZh": "",
+                    "roleEn": ""
+                }
+            ],
+            "avatars": true
+        },
+        {
+            "zh": "动画导演",
+            "en": "Animation Director",
             "people": [
                 {
                     "zh": "孙瑞阳",
-                    "en": "Sun Ruiyang",
-                    "roleZh": "作曲",
-                    "roleEn": "Composer",
-                    "avatar": ""
-                },
-                {
-                    "zh": "成员姓名（待填）",
-                    "en": "Member Name (TBD)",
-                    "roleZh": "音效",
-                    "roleEn": "Sound effects",
-                    "avatar": ""
+                    "en": "Donny",
+                    "avatar": "",
+                    "roleZh": "",
+                    "roleEn": ""
                 }
-            ]
+            ],
+            "avatars": true
         },
         {
-            "zh": "指导老师",
-            "en": "Advisor",
-            "avatars": true,
+            "zh": "宣传片剪辑",
+            "en": "Trailer Editor",
             "people": [
                 {
-                    "zh": "老师姓名（待填）",
-                    "en": "Advisor Name (TBD)",
+                    "zh": "孙瑞阳",
+                    "en": "Donny",
+                    "avatar": "",
                     "roleZh": "",
-                    "roleEn": "",
-                    "avatar": ""
+                    "roleEn": ""
                 }
-            ]
+            ],
+            "avatars": true
+        },
+        {
+            "zh": "玩法程序",
+            "en": "Gameplay Programmer",
+            "people": [
+                {
+                    "zh": "孙瑞阳",
+                    "en": "Donny",
+                    "avatar": "",
+                    "roleZh": "",
+                    "roleEn": ""
+                }
+            ],
+            "avatars": true
+        },
+        {
+            "zh": "界面程序",
+            "en": "UI Programmer",
+            "people": [
+                {
+                    "zh": "程子漠",
+                    "en": "Tommy",
+                    "avatar": "",
+                    "roleZh": "",
+                    "roleEn": ""
+                }
+            ],
+            "avatars": true
+        },
+        {
+            "zh": "技术美术",
+            "en": "Technical Artist",
+            "people": [
+                {
+                    "zh": "程子漠",
+                    "en": "Tommy",
+                    "avatar": "",
+                    "roleZh": "",
+                    "roleEn": ""
+                }
+            ],
+            "avatars": true
+        },
+        {
+            "zh": "声音总监",
+            "en": "Audio Director",
+            "people": [
+                {
+                    "zh": "孙瑞阳",
+                    "en": "Donny",
+                    "avatar": "",
+                    "roleZh": "",
+                    "roleEn": ""
+                }
+            ],
+            "avatars": true
+        },
+        {
+            "zh": "作曲",
+            "en": "Composer",
+            "people": [
+                {
+                    "zh": "孙瑞阳",
+                    "en": "Donny",
+                    "avatar": "",
+                    "roleZh": "",
+                    "roleEn": ""
+                }
+            ],
+            "avatars": true
+        },
+        {
+            "zh": "编曲",
+            "en": "Arranger",
+            "people": [
+                {
+                    "zh": "孙瑞阳",
+                    "en": "Donny",
+                    "avatar": "",
+                    "roleZh": "",
+                    "roleEn": ""
+                }
+            ],
+            "avatars": true
+        },
+        {
+            "zh": "配音与录音",
+            "en": "Voice & Recording",
+            "people": [
+                {
+                    "zh": "程子漠",
+                    "en": "Tommy",
+                    "avatar": "",
+                    "roleZh": "",
+                    "roleEn": ""
+                }
+            ],
+            "avatars": true
         },
         {
             "zh": "片尾曲",
             "en": "Ending Song",
-            "avatars": false,
             "people": [
                 {
-                    "zh": "「結び」 Ayumu Imazu",
-                    "en": "\"Musubi\" by Ayumu Imazu",
+                    "zh": "《結び》 伴奏版",
+                    "en": "“Musubi” by Ayumu Imazu (Instrumental)",
+                    "avatar": "",
                     "roleZh": "",
-                    "roleEn": "",
-                    "avatar": ""
+                    "roleEn": ""
                 }
-            ]
+            ],
+            "avatars": false
         },
         {
             "zh": "特别鸣谢",
             "en": "Special Thanks",
-            "avatars": false,
             "people": [
                 {
-                    "zh": "（待填）",
-                    "en": "(TBD)",
+                    "zh": "王栋老师",
+                    "en": "Mr. Richardo",
+                    "avatar": "",
                     "roleZh": "",
-                    "roleEn": "",
-                    "avatar": ""
+                    "roleEn": ""
+                },
+                {
+                    "zh": "李游老师",
+                    "en": "You Li",
+                    "avatar": "",
+                    "roleZh": "",
+                    "roleEn": ""
+                },
+                {
+                    "zh": "卫改兰老师",
+                    "en": "April",
+                    "avatar": "",
+                    "roleZh": "",
+                    "roleEn": ""
+                },
+                {
+                    "zh": "所有同学及老师",
+                    "en": "All students and teachers",
+                    "avatar": "",
+                    "roleZh": "",
+                    "roleEn": ""
                 },
                 {
                     "zh": "所有试玩并给出意见的朋友",
                     "en": "Everyone who played and gave feedback",
+                    "avatar": "",
                     "roleZh": "",
-                    "roleEn": "",
-                    "avatar": ""
+                    "roleEn": ""
                 }
-            ]
+            ],
+            "avatars": false
+        },
+        {
+            "zh": "音效来源",
+            "en": "Sound Effects",
+            "people": [
+                {
+                    "zh": "Freesound   /   sfx.akalan.dev   /   BigSoundBank",
+                    "en": "CC0   ·   Pencil #1 by Joseph SARDIN and other sounds",
+                    "avatar": "",
+                    "roleZh": "",
+                    "roleEn": ""
+                },
+                {
+                    "zh": "Quick Pencil Writing 1   /   Frostnox",
+                    "en": "Freesound   ·   CC BY 4.0   ·   Level, peak and encoding edits",
+                    "avatar": "",
+                    "roleZh": "",
+                    "roleEn": ""
+                },
+                {
+                    "zh": "翻页拟音由团队合成",
+                    "en": "Additional page turns synthesized in-house",
+                    "avatar": "",
+                    "roleZh": "",
+                    "roleEn": ""
+                },
+                {
+                    "zh": "完整署名与来源",
+                    "en": "Licenses/SFX-Credits.md   +   Pencil-CC0.txt",
+                    "avatar": "",
+                    "roleZh": "",
+                    "roleEn": ""
+                }
+            ],
+            "avatars": false
         },
         {
             "zh": "字体与工具",
@@ -189,14 +476,25 @@
         }
     ],
     "artwork": [
-        "ComicPreview/12",
-        "ComicPreview/18",
-        "ComicPreview/21",
-        "ComicPreview/22",
-        "ComicPreview/30",
-        "ComicPreview/32",
-        "ComicPreview/33D",
-        "ComicPreview/ExpoXia"
+        "Credits/Outtakes/01",
+        "Credits/Outtakes/02",
+        "Credits/Outtakes/03",
+        "Credits/Outtakes/04",
+        "Credits/Outtakes/05",
+        "Credits/Outtakes/06",
+        "Credits/Outtakes/07",
+        "Credits/Outtakes/08",
+        "Credits/Outtakes/09",
+        "Credits/Outtakes/10",
+        "ComicPreview/ExpoXia",
+        "ComicPreview/ExpoLin",
+        "Credits/Outtakes/13",
+        "Credits/Outtakes/14",
+        "Credits/Outtakes/15",
+        "Credits/Outtakes/16",
+        "Credits/Outtakes/17",
+        "Credits/Outtakes/18",
+        "Credits/Outtakes/19"
     ],
     "closing": {
         "zh": "感谢游玩",

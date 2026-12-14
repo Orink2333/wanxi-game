@@ -54,6 +54,7 @@ namespace Wanxi.Game {
             if (pointer != e.pointerId || !canDrag() || !Read(e, out float along)) return;
             float travel = reverse ? 1f - along : along;
             if (travel > progress + .28f) return;
+            if (progress == 0 && travel > 0) GameSfx.Play("parcel_tape", .24f);
             progress = Mathf.Max(progress, Mathf.Clamp01(travel));
             ink.SetFloat("_Progress", progress);
             if (progress < .93f) return;

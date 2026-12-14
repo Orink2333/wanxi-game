@@ -70,10 +70,7 @@ namespace Wanxi.Game {
         State=new BouquetState(BouquetState.TestPriorAffection??(config!=null&&config.previousAffection));
         sound=gameObject.AddComponent<WanxiSound>();sound.Initialize(!GameSettings.Testing);sound.MusicVolume=GameSettings.Data.music;sound.EffectsVolume=GameSettings.Data.effects;sound.Mood("roof","stay");
         EscapeRouter.Register(this, EscapeRouter.PopupPriority, () => Paused, () => SetPaused(false));
-        EscapeRouter.SetFallback(this, () => {
-            if (Ready && !GameSettings.Testing && !draggingStem)
-                InGameSettings.Toggle(() => { GameShell.ReturnToChapters = true; GoHome(); });
-        });
+        EscapeRouter.SetFallback(this, OpenSettings);
         Build();PanelIndex=0;UpdateNavigation();
     }
     void Build(){
@@ -99,7 +96,7 @@ namespace Wanxi.Game {
         Pager.Draggable=false;Pager.Inertia=false;Pager.MovementType=MovementType.Clamped;Pager.SetTotalCount(frames.Count);Pager.OnValueChanged(RenderScroll);Pager.JumpTo(0);
         overlay=GameArt.Rect("Navigation overlay",c.transform,Vector2.zero,new Vector2(1600,900));
         Icon("previous",overlay,0,new Vector2(-755,-390),Previous,54);forward=Icon("next",overlay,4,new Vector2(755,-390),Next,60);
-        Icon("pause",overlay,3,new Vector2(755,390),()=>SetPaused(true),52);
+        Icon("pause",overlay,3,new Vector2(755,390),OpenSettings,52);
         for(int i=0;i<frames.Count;i++){var dot=StoryArt.Image("knob-quiet",overlay,new Vector2((i-(frames.Count-1)/2f)*18,-428),new Vector2(8,8));dots.Add(dot);}
         BuildPause(c.transform);
         Intro=gameObject.AddComponent<ChapterOpening>();Intro.Build(c.transform, 3, null, GameSettings.Testing);
@@ -116,8 +113,21 @@ namespace Wanxi.Game {
     }
     BouquetView NewBouquet(Transform parent,Vector2 p,float scale,bool wrapping){var go=new GameObject("Bouquet renderer");var v=go.AddComponent<BouquetView>();v.Build(parent,p,scale,wrapping);bouquets.Add(v);return v;}
     void Caption(int frame,string line,bool onJoke=false){var p=GameArt.Rect("Story dialogue",frames[frame],new Vector2(0,-350),new Vector2(850,64));var bg=p.gameObject.AddComponent<Image>();bg.color=new Color(1,.97f,.92f,.84f);bg.raycastTarget=false;GameArt.Text("Dialogue",p,line,Vector2.zero,new Vector2(820,54),25);}
-    void BuildCheckout(){checkout=NewBouquet(frames[10],new Vector2(40,-110),.8f,true);leaving=NewBouquet(frames[11],new Vector2(-56,-210),.34f,true);var grip=new Vector2(-56,-298);var patchSize=new Vector2(146,86);var hands=StoryArt.Image("leaving-front",frames[11],grip,patchSize,"Matching painted hands in front of chosen bouquet",new Rect(.5f+(grip.x-patchSize.x/2)/1440,.5f+(grip.y-patchSize.y/2)/810,patchSize.x/1440,patchSize.y/810));hands.material=new Material(Shader.Find("Wanxi/HandsForeground"));}
-    void BuildEpilogue(){home=NewBouquet(frames[12],new Vector2(427,-15),.37f,true);finish=GameArt.Button("finish",frames[12],DemoChapterFlow.UseLegacyValidation?"Title screen":"Continue",new Vector2(560,-455),new Vector2(250,62),CompleteChapter,true,22);Buttons["finish"]=finish;}
+    void BuildCheckout(){checkout=NewBouquet(frames[10],new Vector2(40,-110),.8f,true);leaving=NewBouquet(frames[11],new Vector2(-56,-210),.34f,true);leaving.SingleCone();var grip=new Vector2(-56,-298);var patchSize=new Vector2(146,86);var hands=StoryArt.Image("leaving-front",frames[11],grip,patchSize,"Matching painted hands in front of chosen bouquet",new Rect(.5f+(grip.x-patchSize.x/2)/1440,.5f+(grip.y-patchSize.y/2)/810,patchSize.x/1440,patchSize.y/810));hands.material=new Material(Shader.Find("Wanxi/HandsForeground"));}
+    void BuildEpilogue(){home=NewBouquet(frames[12],new Vector2(427,20),.38f,true);
+        home.FitVase();
+        var glass=StoryArt.Image("home-sofa",frames[12],new Vector2(427,-79),new Vector2(112,124),"Glass in front of stems",
+            new Rect(.5f+371f/1440,.5f-141f/810,112f/1440,124f/810));
+        glass.color=new Color(1,1,1,.52f);
+        finish=GameArt.Button("finish",frames[12],DemoChapterFlow.UseLegacyValidation?"Title screen":"Continue",new Vector2(560,-455),new Vector2(250,62),CompleteChapter,true,22);Buttons["finish"]=finish;}
+    void OpenSettings() {
+        if (!Ready || draggingStem) return;
+        if (DemoChapterFlow.UseLegacyValidation) {
+            SetPaused(true);
+            return;
+        }
+        InGameSettings.Toggle(() => { GameShell.ReturnToChapters = true; GoHome(); });
+    }
     void BuildPause(Transform parent) {
         chapterSettings = ChapterSettings.Build(parent, () => SetPaused(false), () => {
             Time.timeScale = 1f;
@@ -165,7 +175,7 @@ namespace Wanxi.Game {
         if(PanelIndex>0)Navigate(PanelIndex-1);
     }
 
-    void Navigate(int index){if(Moving||Paused||index<0||index>=frames.Count)return;Moving=true;int target=index;Pager.ScrollTo(target,GameSettings.Duration(config==null?.62f:config.transitionSeconds*.73f),Ease.InOutCubic,()=>{PanelIndex=target;Moving=false;OnEntered();UpdateNavigation();});}
+    void Navigate(int index){if(Moving||Paused||index<0||index>=frames.Count)return;GameSfx.PageTurn(index > PanelIndex);Moving=true;int target=index;Pager.ScrollTo(target,GameSettings.Duration(config==null?.62f:config.transitionSeconds*.73f),Ease.InOutCubic,()=>{PanelIndex=target;Moving=false;OnEntered();UpdateNavigation();});}
     void RenderScroll(float position){for(int i=0;i<frames.Count;i++){float d=position-i;frames[i].anchoredPosition=new Vector2(0,d*PanelSpacing);frames[i].gameObject.SetActive(Mathf.Abs(d)<1.2f);photos[i].anchoredPosition=Vector2.zero;}}
     void OnEntered(){
         if(PanelIndex<LayeredPrologue.Count)Prologue.Enter(PanelIndex);else Aftermath.Enter(PanelIndex);
@@ -192,7 +202,7 @@ namespace Wanxi.Game {
     public void Decorate(int option){if(!Ready||PanelIndex!=9)return;State.decorations^=1<<(option-1);State.arranged=false;RefreshBouquets();BuildStemHandles();sound.Paper();}
     public void ClearDecorations(){if(!Ready||PanelIndex!=9)return;State.decorations=0;State.arranged=false;RefreshBouquets();BuildStemHandles();sound.Paper();}
     public void ResetArrangement(){if(!Ready||PanelIndex!=9)return;State.stems=null;State.decorations=0;State.paperIndex=0;State.arranged=false;State.PrepareArrangement();RefreshBouquets();BuildStemHandles();}
-    public void ConfirmArrangement(){if(!Ready||PanelIndex!=9||State.arranged)return;State.arranged=true;CompletedInteractions++;RefreshOtherBouquets();UpdateOptions();LeanTween.value(arrangement.gameObject,0,1,GameSettings.Duration(.58f)).setEaseInOutSine().setOnUpdate(arrangement.SetWrapping);Pulse(Buttons["confirm-arrangement"].gameObject);sound.Paper(true);}
+    public void ConfirmArrangement(){if(!Ready||PanelIndex!=9||State.arranged)return;GameSfx.Play("flower_wrap", .29f);State.arranged=true;CompletedInteractions++;RefreshOtherBouquets();UpdateOptions();LeanTween.value(arrangement.gameObject,0,1,GameSettings.Duration(.58f)).setEaseInOutSine().setOnUpdate(arrangement.SetWrapping);Pulse(Buttons["confirm-arrangement"].gameObject);sound.Paper(true);}
     void UpdateNavigation(){for(int i=0;i<dots.Count;i++)dots[i].color=i==PanelIndex?new Color(.4f,.42f,.43f,1):new Color(.6f,.6f,.6f,.22f);}
     void Pulse(GameObject go){if(go==null||GameSettings.Data.reduceMotion)return;LeanTween.cancel(go);LeanTween.scale(go,Vector3.one*1.02f,.18f).setEaseOutCubic().setLoopPingPong(1);}
     public Vector2 ControlScreen(string key)=>RectTransformUtility.WorldToScreenPoint(canvas.worldCamera,Buttons[key].transform.position);
